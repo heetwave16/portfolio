@@ -1,0 +1,21 @@
+{
+  "name": "Heet Mehta — Portfolio",
+  "short_name": "Heet Mehta",
+  "description": "1st-year B.Tech CS (AI/ML) student in Pune building developer tools and web apps.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#180E1A",
+  "theme_color": "#180E1A",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

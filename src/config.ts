@@ -1,0 +1,15 @@
+export const SITE_CONFIG = {
+  githubUsername: "heetwave16",
+  fullName: "Heet Mehta",
+  monogram: "HM",
+  email: "heetmehta16@gmail.com",
+  gmailComposeUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=heetmehta16@gmail.com",
+  githubUrl: "https://github.com/heetwave16",
+  linkedinUrl: "https://www.linkedin.com/in/heet-mehta-aab5a2417/",
+  resumePath: "/Heet-Mehta-Resume.pdf",
+  timezone: "Asia/Kolkata",
+  cityLabel: "Pune, IN",
+  apiEndpoint: "/api/github",
+  snapshotFallbackPath: "/data/github-snapshot.json",
+  hoverPreviewDelayMs: 250,
+} as const;

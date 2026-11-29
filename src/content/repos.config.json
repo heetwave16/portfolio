@@ -1,0 +1,73 @@
+{
+  "mode": "all",
+  "includeForks": false,
+  "includeArchived": false,
+  "minStars": 0,
+  "hide": [],
+  "featured": ["HackStack", "slate_vision-cli", "Snugg"],
+  "excludeLanguages": [],
+  "languageAliases": {
+    "PLpgSQL": "SQL"
+  },
+  "overrides": {
+    "HackStack": {
+      "title": "HackStack",
+      "pitch": "Turns a 2–3 sentence hackathon idea into a schema-validated full-stack codebase, live preview, 10-slide pitch deck, and 60-second demo script.",
+      "role": "Lead Engineer · Team Blue10.1 (NST-ADYPU)",
+      "category": "AI",
+      "liveUrl": "https://hack-stack-sooty.vercel.app",
+      "image": "/img/projects/hackstack.png",
+      "problemStatement": "Student hackathon teams spend 40–60% of limited sprint hours wiring boilerplate schemas, API routes, pitch slides, and demo scripts before building their differentiating feature.",
+      "solutionArchitecture": "Next.js App Router studio backed by a provider-neutral AI gateway (OpenRouter / Gemini / OpenAI-compatible allowlist), pre-flight safety & complexity classifier, deterministic JSON repair before Zod validation, Supabase/localStorage autosave, and JSZip starter-repo export.",
+      "techStack": ["Next.js", "TypeScript", "React", "Zod", "Supabase (PostgreSQL)", "Tailwind CSS", "Vitest", "JSZip"],
+      "individualContribution": "Primary engineer on Team Blue10.1 (68 of 69 repository commits, 18 merged PRs): architected the unified StudioResult data contract, AI JSON repair & model-fallback pipeline, specialist agent patch merging, and 4-tab interactive Studio UI."
+    },
+    "slate_vision-cli": {
+      "title": "Slate Vision CLI",
+      "pitch": "Browser-native POSIX terminal visualizer featuring 50+ Unix commands, a 60 FPS force-directed physics filesystem graph, and 39/39 automated test assertions.",
+      "role": "Solo Creator · CLI & Physics Engine",
+      "category": "CLI",
+      "liveUrl": "https://slatevision-cli.vercel.app",
+      "image": "/img/projects/slate_vision-cli.png",
+      "problemStatement": "Command-line beginners struggle to build accurate mental models of POSIX directory trees, pipes, redirection, and file-system mutations when working only with flat terminal text.",
+      "solutionArchitecture": "React 19 + TypeScript single-page application pairing an xterm.js virtual POSIX engine (50+ builtins, pipes, &&/|| chaining, virtual Homebrew) with a real-time force-directed physics graph (Coulomb repulsion + Hooke spring layout), DAG tree canvas, and an automated 39-case TypeScript test harness.",
+      "techStack": ["TypeScript", "React 19", "Vite", "xterm.js", "Framer Motion", "Tailwind CSS", "MIT License"],
+      "individualContribution": "Solo author: designed and implemented the virtual filesystem kernel, shell parser/combinators, interactive physics graph and DAG pan/zoom visualizer, and the 39-assertion verification script."
+    },
+    "Snugg": {
+      "title": "Snugg",
+      "pitch": "Full-stack TypeScript & PostgreSQL web application featuring TanStack Start routing, Supabase persistence, and a mobile-first responsive UI system.",
+      "role": "Co-Creator · Mobile UI System & Database Integration",
+      "category": "Web",
+      "disableLiveUrl": true,
+      "image": "/img/projects/snugg.png",
+      "problemStatement": "Web utilities frequently break ergonomics on narrow mobile viewports when desktop layouts are shrunk down without touch-first navigation or structured component primitives.",
+      "solutionArchitecture": "Full-stack TanStack Start + Vite application using file-based typed routing, React Query state synchronization, Radix UI accessible primitives styled with Tailwind CSS, Zod form validation, and Supabase PostgreSQL tables/migrations.",
+      "techStack": ["TypeScript", "TanStack Start", "React", "Supabase (PostgreSQL)", "Radix UI", "Tailwind CSS", "Zod"],
+      "individualContribution": "Authored 5 of 6 commits including PR #1, overhauling the mobile design system, Android-friendly navigation chrome, and responsive layout ergonomics across views."
+    },
+    "Portfolio": {
+      "title": "Portfolio",
+      "pitch": "Architectural Next.js engineering portfolio pairing scroll-driven chapters, a live GitHub Pulse heatmap, an interactive repository workbench, and dual dark/light themes.",
+      "role": "Solo Designer & Engineer · Next.js & Motion Systems",
+      "category": "Web",
+      "liveUrl": "https://portfolio-12-pi.vercel.app",
+      "image": "/img/projects/portfolio.png",
+      "problemStatement": "Static student portfolios quickly go stale and fail to give recruiters or GSoC mentors verifiable proof of live commit cadence, architecture trade-offs, and open-source PRs.",
+      "solutionArchitecture": "Next.js App Router site with server-reconciled GitHub GraphQL/REST ingestion, Sunday-aligned heatmap modeling, dual dark/light semantic tokens, accessible keyboard dialogs, and unit-tested pure data transforms.",
+      "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Motion", "GSAP", "Lenis", "GitHub API"],
+      "individualContribution": "Solo creator: designed the typographic grid, chapter hero stage, reconciled GitHub telemetry pipeline, and full automated test suite."
+    },
+    "py_game_vault": {
+      "title": "Py Game Vault",
+      "pitch": "Scratch-built Python retro arcade vault (Snake & Tetris) exploring deterministic game loops, 2D coordinate grids, rotation matrices, and collision math without engine abstractions.",
+      "role": "Solo Developer · Core Python Systems",
+      "category": "Games",
+      "image": "/img/projects/py_game_vault.png",
+      "problemStatement": "High-level game engines hide fixed-timestep loop timing, grid collision invariants, and input buffering, making it harder to master low-level state-machine mechanics.",
+      "solutionArchitecture": "Pure Python modules (snake.py, tetris.py) implementing self-contained event loops, discrete 2D grid state arrays, tetromino rotation & wall/floor collision detection, line-clear scoring, and zero external engine boilerplate.",
+      "techStack": ["Python 3", "2D Grid Collision Math", "State Machines", "Keyboard Event Loops"],
+      "individualContribution": "Solo developer: implemented complete playable Snake and Tetris modules from scratch alongside local setup documentation in README.md."
+    }
+  }
+}

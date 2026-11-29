@@ -1,11 +1,30 @@
-<div align="center">
+# Heet Mehta — Portfolio (`heetwave16`)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal engineering portfolio for a 1st-year CS (AI/ML) student, built with Next.js App Router, Tailwind CSS v4, GSAP (ScrollTrigger), Lenis, and live GitHub data.
 
-  <h1>Built with AI Studio</h2>
+## Architecture & Data Flow
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. **Design Tokens (`src/styles/tokens.css`)**: Single source of truth for the five-color palette (`#210124` Midnight Violet, `#0B3C49` Dark Teal, `#DF2A36` Scarlet Rush, `#E6EED6` Beige, `#B3B6B7` Silver), fluid type scale, spacing, motion easings, and `[data-theme="light"]` overrides.
+2. **Content & Repo Config**:
+   - `src/content/content.json` holds all editorial copy and bio variations (`short`, `medium`, `detailed`).
+   - `src/content/repos.config.json` controls repository visibility (`mode`, `includeForks`, `includeArchived`, `hide`, `featured`, and `overrides`).
+3. **GitHub API Route (`app/api/github/route.ts`)**:
+   - Reads optional `GITHUB_TOKEN` from server environment variables (never exposed to the browser) to query GitHub GraphQL.
+   - Falls back to live public GitHub REST + contributions HTML when `GITHUB_TOKEN` is unset.
+   - Falls back to `public/data/github-snapshot.json` if GitHub is unreachable or rate-limited (`?fallback=1` tests this path deterministically).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run snapshot   # Optional: refresh public/data/github-snapshot.json
+npm run dev        # Starts on http://localhost:3000
+```
+
+## Verification
+
+```bash
+npx --yes tsx --test src/lib/github-transform.test.ts
+npm run lint
+npm run build
+```

@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Heet Mehta — CS (AI/ML) Student & Systems Builder",
+    "description": "Portfolio of Heet Mehta (heetwave16), 1st-year CS (AI/ML) student in Pune building AI developer tools, CLI utilities, and full-stack web apps."
+  },
+  "hero": {
+    "kicker": "1st-Year CS (AI/ML) · Pune, IN",
+    "firstName": "Heet",
+    "lastName": "Mehta",
+    "tagline": "Building AI-assisted developer tools, terminal CLIs, and full-stack web products.",
+    "primaryCta": "Email Heet",
+    "secondaryCta": "Resume",
+    "scrollCue": "Scroll to explore"
+  },
+  "whatIBuild": {
+    "eyebrow": "What I Build",
+    "heading": "Four things I build",
+    "items": [
+      {
+        "index": "01",
+        "title": "AI Developer Tooling",
+        "summary": "Schema-validated full-stack generators and pitch workflows that remove boilerplate for hackathon teams.",
+        "repoTarget": "HackStack",
+        "categoryFilter": "AI"
+      },
+      {
+        "index": "02",
+        "title": "Terminal & Vision CLIs",
+        "summary": "Fast TypeScript command-line tools with clean interactive terminal interfaces and predictable outputs.",
+        "repoTarget": "slate_vision-cli",
+        "categoryFilter": "CLI"
+      },
+      {
+        "index": "03",
+        "title": "Full-Stack Web Apps",
+        "summary": "Responsive TypeScript + PostgreSQL applications deployed on Vercel with mobile-first ergonomics.",
+        "repoTarget": "Snugg",
+        "categoryFilter": "Web"
+      },
+      {
+        "index": "04",
+        "title": "Core CS & Game Loops",
+        "summary": "Python arcade systems built from scratch to practice state machines, collision math, and frame timing.",
+        "repoTarget": "py_game_vault",
+        "categoryFilter": "Games"
+      }
+    ]
+  },
+  "pulse": {
+    "eyebrow": "GitHub Pulse",
+    "heading": "Live contribution cadence.",
+    "subtitle": "Weekly commit activity and my most recent push across public repositories.",
+    "lastShippedLabel": "Last shipped",
+    "snapshotNotice": "Showing cached snapshot (GitHub API unavailable or fallback mode)"
+  },
+  "projects": {
+    "eyebrow": "04 · Technical Projects",
+    "heading": "Shipped systems & architecture.",
+    "subtitle": "Each project documents the problem statement, solution architecture, tech stack, individual contribution, and public GitHub documentation.",
+    "emptyState": "No repositories match the active category filter."
+  },
+  "openSource": {
+    "eyebrow": "03 · S&AI Open-Source Contributions",
+    "heading": "S-AI-Projects/awk pull requests.",
+    "subtitle": "All 10 Systems & AI course pull requests (R06-T051 to R06-T060) submitted under @heetwave16 with direct GitHub links, code modifications, and technical rationale.",
+    "zeroStateTitle": "Building in public",
+    "zeroStateBody": "No additional merged pull requests outside S-AI-Projects/awk yet."
+  },
+  "about": {
+    "eyebrow": "01 · About Me",
+    "heading": "1st-year B.Tech CS (AI/ML) at NST-ADYPU, shipping in public.",
+    "bios": {
+      "short": [
+        "I am a 1st-year B.Tech Computer Science (AI & Machine Learning) student at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU), Pune, building AI developer tooling, POSIX/AWK systems, and full-stack TypeScript web apps.",
+        "I am targeting software engineering or applied AI/ML internships, GSoC contributor roles, and high-velocity hackathons where I can own end-to-end architecture and verified tests."
+      ],
+      "medium": [
+        "I am a 1st-year B.Tech Computer Science (Artificial Intelligence & Machine Learning) undergraduate at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU), Pune. My technical focus spans AI-assisted developer tooling, reproducible CLI/AWK verification systems, and schema-validated full-stack TypeScript and PostgreSQL applications.",
+        "Across public repositories and Systems & AI (S&AI) open-source contributions, I have built HackStack for hackathon teams, engineered the browser-native Slate Vision POSIX visualizer, and submitted 10 verified pull requests to S-AI-Projects/awk. My objective is to secure a software engineering or applied AI/ML internship, participate as a GSoC contributor, and ship maintainable, test-backed production code."
+      ],
+      "detailed": [
+        "I am a 1st-year B.Tech Computer Science (AI & Machine Learning) undergraduate at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU) in Pune, India. Instead of keeping coursework in private folders, I learn systems engineering by building, testing, and deploying public tools across TypeScript, Python, PostgreSQL, and GNU AWK.",
+        "On the AI developer tooling side, I led engineering for HackStack (68 of 69 commits, 18 merged PRs) at the CoNSTruct Hackathon—designing a provider-neutral AI gateway with deterministic JSON repair before Zod validation, Supabase autosave, and a 4-tab studio that turns a 2–3 sentence idea into a starter repo, live preview, and pitch deck. Alongside that, I built Slate Vision CLI from scratch with 50+ virtual POSIX commands, a 60 FPS force-directed filesystem graph, and a 39/39 automated terminal verification suite.",
+        "Beyond personal tools, I overhauled the mobile-first design system and Supabase integration for Snugg, implemented Snake and Tetris from scratch in Py Game Vault to master state machines and collision math, and merged PR #1 on parvshah8002-design/Blue10.1 delivering a 3-pane citizen workstation dashboard. Most recently, I authored 10 structured S&AI open-source pull requests (R06-T051 to R06-T060) on S-AI-Projects/awk covering Bats reproducibility, mutation testing, O(1) complexity profiling, and SHA-256 sandboxed verification.",
+        "Right now, I am focused on software engineering and applied AI/ML internships, contributing to open-source communities toward GSoC, and partnering with engineering teams and hackathon squads where test-backed ownership matters."
+      ]
+    },
+    "highlights": [
+      { "label": "Degree & Year", "value": "B.Tech CS (AI/ML) · 1st Year" },
+      { "label": "Base", "value": "Pune, India (IST) · NST-ADYPU" },
+      { "label": "Focus", "value": "AI Tooling · Full-Stack · CLIs" },
+      { "label": "Target", "value": "Internships · GSoC · Hackathons" }
+    ],
+    "timeline": [
+      {
+        "date": "AUG 2026",
+        "title": "Started B.Tech CS (AI/ML) at NST-ADYPU, Pune",
+        "summary": "Began undergraduate studies in Computer Science & AI/ML with a focus on systems, data structures, and shipping public code."
+      },
+      {
+        "date": "SEP – OCT 2026",
+        "title": "Shipped Slate Vision CLI, Snugg & Py Game Vault",
+        "summary": "Built a 50+ command browser POSIX terminal visualizer with 39/39 automated checks, a mobile-first TanStack + Supabase app, and scratch Python arcade loops."
+      },
+      {
+        "date": "OCT – NOV 2026",
+        "title": "Merged Blue10.1 PR #1 & Built HackStack at CoNSTruct",
+        "summary": "Merged a 3-pane Next.js workstation dashboard PR externally, then led HackStack engineering (68 commits, 18 merged PRs) for student hackathon teams."
+      },
+      {
+        "date": "NOV 2026 · NOW",
+        "title": "10 Verified S&AI PRs & Open to Internships / GSoC",
+        "summary": "Submitted R06-T051 through R06-T060 on S-AI-Projects/awk and actively seeking SWE / AI-ML internships, GSoC contributor roles, and hackathons."
+      }
+    ],
+    "process": [
+      {
+        "index": "01",
+        "title": "Understand & Scope",
+        "summary": "Break the problem down to explicit schemas, edge cases, and failure modes before writing UI or glue code."
+      },
+      {
+        "index": "02",
+        "title": "Build in TypeScript & Python",
+        "summary": "Keep core logic pure and decoupled—typed contracts with Zod, clean CLI state machines, and deterministic data flows."
+      },
+      {
+        "index": "03",
+        "title": "Verify & Ship in Public",
+        "summary": "Back every feature with automated checks (Vitest, Python harnesses, Bats) and deploy live with readable source on GitHub."
+      }
+    ],
+    "skillsHeading": "Languages by repository bytes",
+    "skillsCaption": "Measured directly by byte volume across public github.com/heetwave16 repositories."
+  },
+  "contact": {
+    "eyebrow": "06 · Contact",
+    "heading": "Reach me directly.",
+    "lead": "Open to software engineering & AI/ML internships, GSoC, and hackathons.",
+    "emailActionLabel": "Email Heet",
+    "copyActionLabel": "Copy email",
+    "copiedLabel": "Copied",
+    "resumeActionLabel": "Download Resume (PDF)",
+    "availabilityNote": "Target: Internships · GSoC · Hackathons — GitHub handle @heetwave16 matches all S-AI-Projects/awk pull requests."
+  },
+  "footer": {
+    "ctaHeading": "Have a role, OSS issue, or build sprint in mind?",
+    "statusText": "Open to internships & GSoC",
+    "backToTopLabel": "Back to top",
+    "credits": "Updated hourly from GitHub · Typeset in Bricolage Grotesque, Plus Jakarta Sans & JetBrains Mono"
+  }
+}
