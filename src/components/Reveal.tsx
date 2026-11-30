@@ -1,70 +1,111 @@
 "use client";
 
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
+  /** Accepted for call-site compatibility; stagger and delays are intentionally disabled. */
   delay?: number;
   as?: "div" | "li" | "article";
 }
 
 /**
- * Reveals content once, on first view. Content is always rendered visible on
- * the server and stays visible if JavaScript never loads — only elements that
- * start below the fold are hidden, and only after mount.
+ * Reveals content once on first view (opacity 0 -> 1, translateY 8px -> 0,
+ * 200ms ease-out, no delay/stagger). Content renders visible on SSR and stays
+ * visible if JavaScript is disabled or reduced motion is preferred.
  */
 export default function Reveal({
   children,
   className,
-  delay = 0,
   as = "div",
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
-  const [state, setState] = useState<"idle" | "hidden" | "shown">("idle");
+  const revealedRef = useRef(false);
 
   useLayoutEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || revealedRef.current) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    if (typeof IntersectionObserver === "undefined") {
+      revealedRef.current = true;
+      element.classList.remove("reveal-pending");
+      return;
+    }
+
+    const reducedQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (reducedQuery?.matches) {
+      revealedRef.current = true;
+      element.classList.remove("reveal-pending");
+      return;
+    }
 
     const rect = element.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.94) return;
+    if (rect.top < window.innerHeight) {
+      revealedRef.current = true;
+      element.classList.remove("reveal-pending");
+      return;
+    }
 
-    setState("hidden");
+    element.classList.add("reveal-pending");
 
-    const observer = new IntersectionObserver(
+    let observer: IntersectionObserver | null = null;
+
+    const reveal = () => {
+      if (revealedRef.current) return;
+      revealedRef.current = true;
+      element.classList.remove("reveal-pending");
+      observer?.disconnect();
+      window.removeEventListener("hashchange", checkPosition);
+      window.removeEventListener("scrollend", checkPosition);
+      reducedQuery?.removeEventListener("change", onReducedChange);
+    };
+
+    const checkPosition = () => {
+      if (revealedRef.current) return;
+      if (element.getBoundingClientRect().top < window.innerHeight) {
+        reveal();
+      }
+    };
+
+    const onReducedChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        reveal();
+      }
+    };
+
+    observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setState("shown");
-          observer.disconnect();
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            reveal();
+            break;
+          }
         }
       },
-      { rootMargin: "0px 0px -60px 0px" }
+      { threshold: 0 }
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    window.addEventListener("hashchange", checkPosition);
+    window.addEventListener("scrollend", checkPosition);
+    reducedQuery?.addEventListener("change", onReducedChange);
 
-  const style: React.CSSProperties | undefined =
-    state === "hidden"
-      ? { opacity: 0, transform: "translate3d(0, 14px, 0) scale(0.992)" }
-      : state === "shown"
-        ? {
-            opacity: 1,
-            transform: "translate3d(0, 0, 0) scale(1)",
-            transition: `opacity 540ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform 540ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
-          }
-        : undefined;
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("hashchange", checkPosition);
+      window.removeEventListener("scrollend", checkPosition);
+      reducedQuery?.removeEventListener("change", onReducedChange);
+      element.classList.remove("reveal-pending");
+    };
+  }, [className]);
 
   const Tag = as as "div";
+  const mergedClassName = ["reveal", className ?? ""].filter(Boolean).join(" ");
 
   return React.createElement(
     Tag,
-    { ref: ref as React.RefObject<HTMLDivElement>, className, style },
+    { ref: ref as React.RefObject<HTMLDivElement>, className: mergedClassName },
     children
   );
 }

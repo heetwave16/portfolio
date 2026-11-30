@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import KineticRuntime from "@/src/components/KineticRuntime";
 import { buildPortfolioJsonLd, buildPortfolioMetadata } from "@/src/lib/seo";
 import { getThemeInitScript, THEME_COLORS } from "@/src/lib/theme";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  weight: ["700"],
   variable: "--font-bricolage",
   display: "swap",
   preload: true,
@@ -15,7 +14,7 @@ const bricolage = Bricolage_Grotesque({
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-jakarta",
   display: "swap",
 });
@@ -48,7 +47,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning className="min-h-screen antialiased">
-        <KineticRuntime />
         {children}
       </body>
     </html>

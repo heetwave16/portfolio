@@ -12,7 +12,7 @@ export default function ContactSection() {
     <section id="contact" className="section relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="ambient-drift pointer-events-none absolute -bottom-[25%] -right-[10%] h-[460px] w-[460px] rounded-full opacity-45"
+        className="pointer-events-none absolute -bottom-[25%] -right-[10%] h-[460px] w-[460px] rounded-full opacity-45"
         style={{
           background:
             "radial-gradient(circle at center, color-mix(in oklch, var(--teal) 54%, transparent), transparent 70%)",
@@ -20,7 +20,7 @@ export default function ContactSection() {
       />
       <div
         aria-hidden="true"
-        className="ambient-drift-slow pointer-events-none absolute -left-[8%] bottom-[10%] h-[300px] w-[300px] rounded-full opacity-30"
+        className="pointer-events-none absolute -left-[8%] bottom-[10%] h-[300px] w-[300px] rounded-full opacity-30"
         style={{
           background:
             "radial-gradient(circle at center, color-mix(in oklch, var(--brass) 25%, transparent), transparent 70%)",
@@ -30,17 +30,17 @@ export default function ContactSection() {
       <div className="site-wrap relative">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="eyebrow">06 · Contact</p>
-            <h2 data-kinetic-heading="" className="h2 mt-4 max-w-[22ch]">{contact.heading}</h2>
-            <p className="body-copy measure mt-4">{contact.lead}</p>
+            <p className="eyebrow">Contact</p>
+            <h2 className="h2 mt-4 max-w-[22ch]">{contact.heading}</h2>
+            <p className="lead measure mt-4">{contact.lead}</p>
 
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="group mt-8 inline-flex max-w-full items-baseline gap-2.5 break-words font-display text-[clamp(1.25rem,3.8vw,2.75rem)] font-bold leading-tight tracking-[-0.03em] text-[var(--text)] transition-colors hover:text-[var(--accent-text)]"
+              className="type-h3 group mt-8 inline-flex max-w-full items-baseline gap-2.5 break-words text-[var(--text)] transition-colors hover:text-[var(--accent-text)]"
             >
               <span className="min-w-0 break-all sm:break-normal">{SITE_CONFIG.email}</span>
               <ArrowUpRight
-                className="h-[0.58em] w-[0.58em] shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-[0.65em] w-[0.65em] shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
@@ -73,7 +73,7 @@ export default function ContactSection() {
                 <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] py-3">
                   <dt className="type-mono-label text-[var(--text-muted)]">Email</dt>
                   <dd className="min-w-0 truncate">
-                    <a href={`mailto:${SITE_CONFIG.email}`} className="link text-[13px]">
+                    <a href={`mailto:${SITE_CONFIG.email}`} className="link text-[length:var(--text-small)]">
                       {SITE_CONFIG.email}
                     </a>
                   </dd>
@@ -85,7 +85,7 @@ export default function ContactSection() {
                       href={SITE_CONFIG.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link text-[13px]"
+                      className="link text-[length:var(--text-small)]"
                     >
                       @{SITE_CONFIG.githubUsername}
                     </a>
@@ -98,7 +98,7 @@ export default function ContactSection() {
                       href={SITE_CONFIG.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link text-[13px]"
+                      className="link text-[length:var(--text-small)]"
                     >
                       Heet Mehta
                     </a>
@@ -106,15 +106,15 @@ export default function ContactSection() {
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] py-3">
                   <dt className="type-mono-label text-[var(--text-muted)]">Local time</dt>
-                  <dd className="mono text-[12px] text-[var(--text-secondary)]">
+                  <dd className="mono-data text-[var(--text-secondary)]">
                     <LocalTime />
                   </dd>
                 </div>
               </dl>
 
               <div className="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-4">
-                <span className="status-dot status-pulse text-[var(--success)]" aria-hidden="true" />
-                <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                <span className="status-dot text-[var(--success)]" aria-hidden="true" />
+                <span className="text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
                   {footer.statusText}
                 </span>
               </div>

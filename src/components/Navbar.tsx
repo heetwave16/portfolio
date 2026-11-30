@@ -34,8 +34,6 @@ const CASE_STUDY_LINKS = [
   { index: "CS02", label: "Slate Vision CLI Case Study", href: "/projects/slate-vision-cli" },
 ] as const;
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 interface NavbarProps {
   isHome?: boolean;
 }
@@ -44,7 +42,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<string>("top");
-  const progressBarRef = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -57,35 +55,20 @@ export default function Navbar({ isHome = true }: NavbarProps) {
   );
 
   useEffect(() => {
-    let frame = 0;
-    const updateProgress = () => {
-      frame = 0;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${ratio})`;
-        progressBarRef.current.style.opacity = ratio > 0.01 ? "0.9" : "0";
-      }
-      if (isHome && window.scrollY < 100) {
+    const syncScrollState = () => {
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        const next = y > 12;
+        return prev === next ? prev : next;
+      });
+      if (isHome && y < 100) {
         setActive((prev) => (prev === "top" ? prev : "top"));
       }
     };
 
-    const onScroll = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(updateProgress);
-      }
-    };
-
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    syncScrollState();
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", syncScrollState);
   }, [isHome]);
 
   useEffect(() => {
@@ -210,58 +193,63 @@ export default function Navbar({ isHome = true }: NavbarProps) {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 z-[var(--z-nav)] h-[var(--nav-height)]"
-        style={{
-          background: "var(--glass-header)",
-          backdropFilter: "blur(32px) saturate(195%)",
-          WebkitBackdropFilter: "blur(32px) saturate(195%)",
-          borderBottom: "1px solid var(--glass-border)",
-          boxShadow: "0 1px 0 var(--glass-highlight), 0 4px 24px -4px oklch(4% 0.025 320 / 0.18)",
-        }}
+        className="fixed inset-x-0 top-0 z-[var(--z-nav)] h-[var(--nav-height)] transition-[background-color,border-color,box-shadow] duration-200 ease-out"
+        style={
+          scrolled
+            ? {
+                background: "var(--glass-header)",
+                backdropFilter: "blur(32px) saturate(195%)",
+                WebkitBackdropFilter: "blur(32px) saturate(195%)",
+                borderBottom: "1px solid var(--glass-border)",
+                boxShadow:
+                  "0 1px 0 var(--glass-highlight), 0 4px 24px -4px oklch(4% 0.025 320 / 0.18)",
+              }
+            : {
+                background: "transparent",
+                borderBottom: "1px solid transparent",
+                boxShadow: "none",
+              }
+        }
       >
         <div className="site-wrap flex h-full items-center justify-between gap-4">
           <Link
             href={hrefFor("#top")}
-            className="flex min-w-0 items-center gap-3"
+            className="flex shrink-0 items-center"
             aria-label="Heet Mehta — back to top"
           >
-            <span className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.08em] text-[var(--text)]"
+            <span
+              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center font-body text-[length:var(--text-small)] font-semibold text-[var(--text)]"
               style={{
                 borderRadius: "var(--radius-sm)",
                 border: "1px solid var(--glass-border-strong)",
                 background: "var(--glass-bg-strong)",
-                backdropFilter: "blur(16px)",
-                WebkitBackdropFilter: "blur(16px)",
                 boxShadow: "inset 0 1px 0 var(--glass-highlight)",
               }}
             >
               HM
               <span className="absolute -right-[3px] -top-[3px] h-[6px] w-[6px] rounded-full bg-[var(--accent)]" />
             </span>
-            <span className="font-display hidden truncate text-[17px] font-bold tracking-[-0.02em] text-[var(--text)] sm:block">
-              Heet Mehta
-            </span>
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-0.5 lg:flex"
+            className="hidden items-center gap-3 lg:flex xl:gap-5"
           >
             {SECTIONS.map((item) => {
               const target = hrefFor(item.href);
               const isActive = isHome && active === item.href.slice(1);
               const content = (
                 <>
-                  <span className="mono mr-1.5 text-[10px] text-[var(--text-muted)]">
+                  <span className="mr-1.5 text-[var(--text-muted)]">
                     {item.index}
                   </span>
                   <span>{item.label}</span>
                   {isActive ? (
                     <motion.span
-                      layoutId="nav-active-underline"
-                      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
+                      layoutId={reduced ? undefined : "nav-active-underline"}
+                      transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
                       aria-hidden="true"
-                      className="absolute bottom-[4px] left-[10px] right-[10px] h-[1.5px] bg-[var(--accent)]"
+                      className="absolute bottom-[4px] left-[4px] right-[4px] h-[1.5px] bg-[var(--accent)]"
                     />
                   ) : null}
                 </>
@@ -271,7 +259,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                 <a
                   key={item.href}
                   href={target}
-                  className="nav-link"
+                  className="nav-link !px-1"
                   data-active={isActive}
                 >
                   {content}
@@ -280,7 +268,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={target}
-                  className="nav-link"
+                  className="nav-link !px-1"
                   data-active={false}
                 >
                   {content}
@@ -315,10 +303,10 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                 {theme === "dark" ? (
                   <motion.span
                     key="sun"
-                    initial={reduced ? { opacity: 1 } : { rotate: -45, opacity: 0, scale: 0.75 }}
-                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                    exit={reduced ? { opacity: 0 } : { rotate: 45, opacity: 0, scale: 0.75 }}
-                    transition={{ duration: reduced ? 0 : 0.16, ease: EASE }}
+                    initial={reduced ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={reduced ? { opacity: 1 } : { opacity: 0 }}
+                    transition={{ duration: reduced ? 0 : 0.16, ease: "easeOut" }}
                     className="inline-flex"
                   >
                     <Sun className="h-4 w-4" aria-hidden="true" />
@@ -326,10 +314,10 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                 ) : (
                   <motion.span
                     key="moon"
-                    initial={reduced ? { opacity: 1 } : { rotate: 45, opacity: 0, scale: 0.75 }}
-                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                    exit={reduced ? { opacity: 0 } : { rotate: -45, opacity: 0, scale: 0.75 }}
-                    transition={{ duration: reduced ? 0 : 0.16, ease: EASE }}
+                    initial={reduced ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={reduced ? { opacity: 1 } : { opacity: 0 }}
+                    transition={{ duration: reduced ? 0 : 0.16, ease: "easeOut" }}
                     className="inline-flex"
                   >
                     <Moon className="h-4 w-4" aria-hidden="true" />
@@ -349,7 +337,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
               className="btn btn-secondary !min-h-[40px] !gap-2 !px-3"
             >
               <span className="hidden sm:inline">Index</span>
-              <kbd className="mono hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[9px] text-[var(--text-muted)] md:inline">
+              <kbd className="mono-data hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[var(--text-muted)] md:inline">
                 ⌘K
               </kbd>
               {open ? (
@@ -360,17 +348,6 @@ export default function Navbar({ isHome = true }: NavbarProps) {
             </button>
           </div>
         </div>
-
-        <div
-          ref={progressBarRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[var(--accent)]"
-          style={{
-            transform: "scaleX(0)",
-            opacity: 0,
-            willChange: "transform, opacity",
-          }}
-        />
       </header>
 
       <AnimatePresence>
@@ -379,12 +356,12 @@ export default function Navbar({ isHome = true }: NavbarProps) {
             <motion.button
               type="button"
               aria-label="Close navigation menu"
-              initial={{ opacity: 0 }}
+              initial={reduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduced ? 0 : 0.2 }}
+              exit={reduced ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
               onClick={() => closeMenu(true)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-black/60"
             />
 
             <motion.div
@@ -393,17 +370,15 @@ export default function Navbar({ isHome = true }: NavbarProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Site index"
-              initial={reduced ? { opacity: 1 } : { x: 40, opacity: 0 }}
+              initial={reduced ? false : { x: 24, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              exit={reduced ? { opacity: 0 } : { x: 32, opacity: 0 }}
-              transition={{ duration: reduced ? 0 : 0.3, ease: EASE }}
+              exit={reduced ? { opacity: 1 } : { x: 20, opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
               className="relative z-10 flex h-full w-full max-w-[440px] flex-col justify-between overflow-y-auto p-6 shadow-2xl sm:p-8"
               style={{
-                background: "var(--glass-bg-strong)",
-                backdropFilter: "blur(36px) saturate(200%)",
-                WebkitBackdropFilter: "blur(36px) saturate(200%)",
-                borderLeft: "1px solid var(--glass-border-strong)",
-                boxShadow: "inset 1px 0 0 var(--glass-highlight), -24px 0 60px -12px oklch(4% 0.025 320 / 0.3)",
+                background: "var(--bg-elevated)",
+                borderLeft: "1px solid var(--border-strong)",
+                boxShadow: "-24px 0 60px -12px oklch(4% 0.025 320 / 0.3)",
               }}
             >
               <div>
@@ -433,22 +408,22 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Jump to section or case study…"
                     aria-label="Filter sections and case studies"
-                    className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                    className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-9 pr-3 text-[length:var(--text-small)] text-[var(--text)] placeholder:text-[var(--text-muted)]"
                   />
                 </div>
 
                 <nav aria-label="All sections" className="mt-4">
-                  {filteredSections.map((item, idx) => {
+                  {filteredSections.map((item) => {
                     const target = hrefFor(item.href);
                     const rowClass =
                       "group flex min-h-[54px] items-center justify-between gap-4 border-b border-[var(--border)] py-2.5 transition-colors hover:text-[var(--accent-text)]";
                     const inner = (
                       <>
                         <span className="flex items-baseline gap-3">
-                          <span className="mono text-[11px] text-[var(--accent-text)]">
+                          <span className="text-[length:var(--text-small)] font-medium tabular-nums text-[var(--accent-text)]">
                             {item.index}
                           </span>
-                          <span className="font-display text-[24px] font-bold tracking-[-0.03em]">
+                          <span className="type-h3">
                             {item.label}
                           </span>
                         </span>
@@ -460,16 +435,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                     );
 
                     return (
-                      <motion.div
-                        key={item.href}
-                        initial={reduced ? false : { opacity: 0, x: 14 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          duration: reduced ? 0 : 0.24,
-                          delay: reduced ? 0 : idx * 0.03,
-                          ease: EASE,
-                        }}
-                      >
+                      <div key={item.href}>
                         {isHome ? (
                           <a
                             href={target}
@@ -487,13 +453,13 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                             {inner}
                           </Link>
                         )}
-                      </motion.div>
+                      </div>
                     );
                   })}
 
                   {filteredCaseStudies.length > 0 ? (
                     <div className="mt-5">
-                      <p className="mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                      <p className="text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
                         Documented case studies
                       </p>
                       <div className="mt-2">
@@ -502,10 +468,10 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                             key={study.href}
                             href={study.href}
                             onClick={() => closeMenu(false)}
-                            className="group flex min-h-[44px] items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-[14px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+                            className="group flex min-h-[44px] items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-[length:var(--text-small)] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
                           >
                             <span className="flex items-center gap-2.5">
-                              <span className="mono text-[10px] text-[var(--accent-text)]">
+                              <span className="text-[length:var(--text-small)] font-medium tabular-nums text-[var(--accent-text)]">
                                 {study.index}
                               </span>
                               <span>{study.label}</span>
@@ -521,7 +487,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                   ) : null}
 
                   {filteredSections.length === 0 && filteredCaseStudies.length === 0 ? (
-                    <p className="py-6 text-[13px] text-[var(--text-muted)]">
+                    <p className="py-6 text-[length:var(--text-small)] text-[var(--text-muted)]">
                       No matching sections for &ldquo;{query}&rdquo;.
                     </p>
                   ) : null}
@@ -529,7 +495,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
               </div>
 
               <div className="mt-8 border-t border-[var(--border)] pt-6">
-                <p className="mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                <p className="text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
                   Direct line · {SITE_CONFIG.cityLabel}
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
@@ -556,7 +522,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                     href={SITE_CONFIG.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link text-[13px]"
+                    className="link text-[length:var(--text-small)]"
                     onClick={() => closeMenu(false)}
                   >
                     <Github className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
@@ -566,7 +532,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
                     href={SITE_CONFIG.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link text-[13px]"
+                    className="link text-[length:var(--text-small)]"
                     onClick={() => closeMenu(false)}
                   >
                     <Linkedin className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />

@@ -43,13 +43,13 @@ export default function AboutSection() {
                         aria-hidden="true"
                         className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] to-transparent opacity-70"
                       />
-                      <span className="mono text-[10px] text-[var(--brass)]">
+                      <span className="font-body text-[length:var(--text-small)] font-medium tabular-nums text-[var(--brass)]">
                         {principle.index}
                       </span>
-                      <h3 className="mt-2 font-body text-[15px] font-semibold leading-snug text-[var(--text)]">
+                      <h3 className="mt-2 font-body text-[length:var(--text-body)] font-semibold leading-[1.35] text-[var(--text)]">
                         {principle.title}
                       </h3>
-                      <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-muted)]">
+                      <p className="small-copy mt-2">
                         {principle.summary}
                       </p>
                     </div>
@@ -65,19 +65,19 @@ export default function AboutSection() {
                   {about.highlights.map((fact) => (
                     <div
                       key={fact.label}
-                      className="grid grid-cols-1 gap-1 border-t border-[var(--border)] py-3 first:border-t-0 first:pt-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3"
+                      className="grid grid-cols-1 gap-1 border-t border-[var(--border)] py-3 first:border-t-0 first:pt-0 sm:grid-cols-[120px_minmax(0,1fr)] sm:items-baseline sm:gap-3"
                     >
                       <dt className="type-mono-label text-[var(--text-muted)]">
                         {fact.label}
                       </dt>
-                      <dd className="text-[13px] leading-snug text-[var(--text-secondary)]">
+                      <dd className="font-body text-[length:var(--text-small)] leading-[var(--leading-body)] text-[var(--text-secondary)]">
                         {fact.value}
                       </dd>
                     </div>
                   ))}
-                  <div className="grid grid-cols-1 gap-1 border-t border-[var(--border)] py-3 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+                  <div className="grid grid-cols-1 gap-1 border-t border-[var(--border)] py-3 sm:grid-cols-[120px_minmax(0,1fr)] sm:items-baseline sm:gap-3">
                     <dt className="type-mono-label text-[var(--text-muted)]">Local time</dt>
-                    <dd className="mono text-[13px] leading-snug text-[var(--text-secondary)]">
+                    <dd className="mono-data text-[var(--text-secondary)]">
                       <LocalTime />
                     </dd>
                   </div>
@@ -87,7 +87,7 @@ export default function AboutSection() {
               <div className="card mt-4 p-5">
                 <div className="flex items-center justify-between gap-2">
                   <p className="type-mono-label text-[var(--accent-text)]">Trajectory</p>
-                  <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--brass)]">
+                  <span className="type-mono-label text-[var(--brass)]">
                     2026 log
                   </span>
                 </div>
@@ -102,13 +102,13 @@ export default function AboutSection() {
                             : "bg-[var(--accent)]"
                         }`}
                       />
-                      <p className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent-text)]">
+                      <p className="mono-data text-[var(--accent-text)]">
                         {item.date}
                       </p>
-                      <p className="mt-1 text-[13px] font-semibold leading-snug text-[var(--text)]">
+                      <p className="mt-1 font-body text-[length:var(--text-small)] font-semibold leading-[1.45] text-[var(--text)]">
                         {item.title}
                       </p>
-                      <p className="mt-1 text-[12px] leading-relaxed text-[var(--text-muted)]">
+                      <p className="small-copy mt-1">
                         {item.summary}
                       </p>
                     </li>
@@ -116,7 +116,7 @@ export default function AboutSection() {
                 </ol>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="link mt-5 border-t border-[var(--border)] pt-4 text-[13px]"
+                  className="link mt-5 border-t border-[var(--border)] pt-4 text-[length:var(--text-small)]"
                 >
                   Start a conversation
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

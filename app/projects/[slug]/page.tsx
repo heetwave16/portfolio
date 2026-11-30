@@ -1,9 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github } from "lucide-react";
-import KineticThumbnail from "@/src/components/KineticThumbnail";
 import Navbar from "@/src/components/Navbar";
 import SiteFooter from "@/src/components/SiteFooter";
 import { ThemeProvider } from "@/src/components/ThemeProvider";
@@ -56,7 +56,7 @@ export default async function CaseStudyPage({
         <div className="site-wrap py-12 sm:py-16">
           <Link
             href="/#projects"
-            className="mono inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+            className="inline-flex items-center gap-2 text-[length:var(--text-small)] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             All selected work
@@ -66,7 +66,7 @@ export default async function CaseStudyPage({
             <article className="lg:col-span-8">
               <p className="eyebrow">Case study · {study.repoName}</p>
 
-              <h1 data-kinetic-heading="" className="h1 mt-4">{study.name}</h1>
+              <h1 className="h1 mt-4">{study.name}</h1>
 
               <p className="lead measure mt-4 text-[var(--text-secondary)]">
                 {study.oneLiner}
@@ -103,31 +103,30 @@ export default async function CaseStudyPage({
                 </a>
               </div>
 
-              <div className="frame-corners group mt-10" data-kinetic-skew="subtle">
+              <div className="frame-corners mt-10">
                 <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)]">
-                  <div
-                    data-kinetic-curtain="media"
-                    className="relative aspect-[16/10] w-full overflow-hidden"
-                  >
-                    <KineticThumbnail
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image
                       src={study.screenshot}
                       alt={study.screenshotAlt}
+                      fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover object-top"
                     />
                   </div>
                 </div>
               </div>
-              <p className="mono mt-2.5 text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              <p className="mt-2.5 text-[length:var(--text-small)] font-medium leading-[var(--leading-body)] text-[var(--text-muted)]">
                 {study.screenshotAlt}
               </p>
 
               <div className="measure mt-12 space-y-12">
                 <section aria-labelledby="what-it-solves">
                   <h2 id="what-it-solves" className="type-mono-label text-[var(--accent-text)]">
-                    01 · What it solves
+                    What it solves
                   </h2>
-                  <p className="mt-3 text-[17px] leading-[1.7] text-[var(--text-secondary)]">
+                  <p className="body-copy mt-3">
                     {study.whatItSolves}
                   </p>
                 </section>
@@ -137,7 +136,7 @@ export default async function CaseStudyPage({
                     id="decisions-heading"
                     className="type-mono-label text-[var(--accent-text)]"
                   >
-                    02 · Two decisions that mattered
+                    Two decisions that mattered
                   </h2>
                   <div className="mt-5 space-y-5">
                     {study.decisions.map((decision, idx) => (
@@ -145,13 +144,13 @@ export default async function CaseStudyPage({
                         key={decision.title}
                         className="card p-5 sm:p-6"
                       >
-                        <h3 className="font-body text-[17px] font-semibold leading-snug text-[var(--text)]">
-                          <span className="mono mr-2.5 text-[12px] text-[var(--accent-text)]">
+                        <h3 className="h3 text-[var(--text)]">
+                          <span className="mr-2.5 text-[var(--accent-text)]">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
                           {decision.title}
                         </h3>
-                        <p className="mt-2.5 text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                        <p className="body-copy mt-2.5">
                           {decision.body}
                         </p>
                       </div>
@@ -161,9 +160,9 @@ export default async function CaseStudyPage({
 
                 <section aria-labelledby="outcome-heading" className="card p-6">
                   <h2 id="outcome-heading" className="type-mono-label text-[var(--accent-text)]">
-                    03 · Outcome
+                    Outcome
                   </h2>
-                  <p className="mt-3 text-[16px] leading-[1.7] text-[var(--text)]">
+                  <p className="body-copy mt-3 !text-[var(--text)]">
                     {study.outcome}
                   </p>
                 </section>
@@ -174,25 +173,27 @@ export default async function CaseStudyPage({
               <div className="card p-5 lg:sticky lg:top-[calc(var(--nav-height)+24px)]">
                 <p className="type-mono-label text-[var(--accent-text)]">At a glance</p>
                 <dl className="mt-4">
-                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
+                  <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
                     <dt className="type-mono-label text-[var(--text-muted)]">Project</dt>
-                    <dd className="text-[13px] text-[var(--text-secondary)]">{study.name}</dd>
+                    <dd className="text-[length:var(--text-small)] leading-[var(--leading-body)] text-[var(--text-secondary)]">
+                      {study.name}
+                    </dd>
                   </div>
-                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
+                  <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
                     <dt className="type-mono-label text-[var(--text-muted)]">Repository</dt>
-                    <dd className="text-[13px] text-[var(--text-secondary)]">
+                    <dd className="text-[length:var(--text-small)] leading-[var(--leading-body)] text-[var(--text-secondary)]">
                       {study.repoName}
                     </dd>
                   </div>
-                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
+                  <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
                     <dt className="type-mono-label text-[var(--text-muted)]">Stack</dt>
-                    <dd className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                    <dd className="text-[length:var(--text-small)] leading-[var(--leading-body)] text-[var(--text-secondary)]">
                       {study.stack.join(" · ")}
                     </dd>
                   </div>
-                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
+                  <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
                     <dt className="type-mono-label text-[var(--text-muted)]">Status</dt>
-                    <dd className="mono flex items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-[var(--success)]">
+                    <dd className="flex items-center gap-2 text-[length:var(--text-small)] font-medium text-[var(--success)]">
                       <span className="status-dot" aria-hidden="true" />
                       Live
                     </dd>
@@ -205,7 +206,7 @@ export default async function CaseStudyPage({
                       href={study.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link text-[13px]"
+                      className="link text-[length:var(--text-small)]"
                     >
                       Open deployment
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -215,7 +216,7 @@ export default async function CaseStudyPage({
                     href={study.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link text-[13px]"
+                    className="link text-[length:var(--text-small)]"
                   >
                     Read the source
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
