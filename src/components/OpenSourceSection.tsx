@@ -50,10 +50,10 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
                 href={SAI_REPOSITORY.authorPrsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link text-[12px]"
+                className="link text-[length:var(--text-small)]"
               >
                 Verify on GitHub
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           }
@@ -79,8 +79,14 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
                   <p className="small-copy">Contribution data is unavailable right now.</p>
                 )}
                 {payload ? (
-                  <p className="mono mt-4 border-t border-[var(--border)] pt-3 text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
-                    Source · GitHub · as of {formatDate(payload.fetchedAt)}
+                  <p className="mt-4 border-t border-[var(--border)] pt-3 font-body text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
+                    Source · GitHub · as of{" "}
+                    <time
+                      dateTime={payload.fetchedAt}
+                      className="mono-data text-[var(--text-secondary)]"
+                    >
+                      {formatDate(payload.fetchedAt)}
+                    </time>
                   </p>
                 ) : null}
               </div>
@@ -97,16 +103,22 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
                   rel="noopener noreferrer"
                   className="group mt-3 block"
                 >
-                  <p className="font-body text-[15px] font-semibold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent-text)]">
+                  <p className="font-body text-[length:var(--text-body)] font-semibold leading-[1.35] text-[var(--text)] transition-colors group-hover:text-[var(--accent-text)]">
                     {merged.title}
                   </p>
-                  <p className="mono mt-1.5 text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
-                    {merged.repoNameWithOwner} · merged {formatDate(merged.mergedAt)}
+                  <p className="small-copy mt-1.5">
+                    {merged.repoNameWithOwner} · merged{" "}
+                    <time
+                      dateTime={merged.mergedAt}
+                      className="mono-data text-[var(--text-secondary)]"
+                    >
+                      {formatDate(merged.mergedAt)}
+                    </time>
                   </p>
-                  <span className="link mt-3 text-[12px]">
+                  <span className="link mt-3 text-[length:var(--text-small)]">
                     <GitPullRequest className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
                     View pull request
-                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </a>
               ) : (
@@ -120,7 +132,7 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
               href={SAI_REPOSITORY.forkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-interactive mt-4 flex items-center justify-between gap-2 px-4 py-3 text-[12px] text-[var(--text-secondary)] hover:text-[var(--text)]"
+              className="card-interactive mt-4 flex items-center justify-between gap-2 px-4 py-3 font-body text-[length:var(--text-small)] font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
             >
               <span className="flex items-center gap-2">
                 <Github className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
