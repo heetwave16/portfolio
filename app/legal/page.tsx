@@ -23,11 +23,11 @@ const SECTIONS = [
           1st-year B.Tech Computer Science (AI/ML) student at Newton School of Technology — ADYPU,
           Pune, India.
         </p>
-        <p className="text-[13px] text-[var(--text-muted)]">
+        <p className="small-copy">
           Direct inquiries:{" "}
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="link-underline font-mono text-[12px] text-[var(--text)]"
+            className="link-underline text-[var(--text)]"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             {SITE_CONFIG.email}
@@ -45,9 +45,9 @@ const SECTIONS = [
           This portfolio does not run third-party advertising trackers, behavioral profiling
           cookies, or contact-form databases.
         </p>
-        <p className="text-[13px] text-[var(--text-muted)]">
+        <p className="small-copy">
           Your browser stores one local preference: your selected dark or light theme in{" "}
-          <code className="mono text-[12px]">localStorage</code>. Nothing else is persisted
+          <code className="mono-data text-[var(--text-secondary)]">localStorage</code>. Nothing else is persisted
           client-side.
         </p>
       </>
@@ -65,7 +65,7 @@ const SECTIONS = [
             href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline font-mono text-[12px] text-[var(--text)]"
+            className="link-underline text-[var(--text)]"
           >
             github.com/{SITE_CONFIG.githubUsername}
           </a>
@@ -99,7 +99,7 @@ export default function LegalPage() {
         <div className="site-wrap py-12 sm:py-16">
           <Link
             href="/"
-            className="mono inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+            className="inline-flex items-center gap-2 text-[length:var(--text-small)] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to portfolio
@@ -107,8 +107,12 @@ export default function LegalPage() {
 
           <p className="eyebrow mt-8">Legal · Privacy · Licensing</p>
           <h1 className="h1 mt-4">Legal &amp; site notice</h1>
-          <p className="mono mt-3 text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-            Last updated 25 November 2026 · Pune, India
+          <p className="mt-3 text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
+            Last updated{" "}
+            <time dateTime="2026-11-25" className="mono-data">
+              25 November 2026
+            </time>{" "}
+            · Pune, India
           </p>
 
           <div className="mt-12 max-w-[900px] border-t border-[var(--border)]">
@@ -123,10 +127,10 @@ export default function LegalPage() {
                     id={`section-${section.id}`}
                     className="type-mono-label text-[var(--accent-text)]"
                   >
-                    {section.id} · {section.title}
+                    {section.title}
                   </h2>
                 </div>
-                <div className="space-y-3 text-[15px] leading-relaxed text-[var(--text-secondary)] md:col-span-8">
+                <div className="body-copy space-y-3 md:col-span-8">
                   {section.body}
                 </div>
               </section>
