@@ -32,6 +32,8 @@ export default function KineticThumbnail({
         alt={alt}
         fill
         priority={priority}
+        loading={priority ? undefined : "eager"}
+        decoding="async"
         sizes={sizes}
         className={baseImageClass}
       />
@@ -44,6 +46,8 @@ export default function KineticThumbnail({
           src={src}
           alt=""
           fill
+          loading="eager"
+          decoding="async"
           sizes={sizes}
           className={baseImageClass}
         />
@@ -57,6 +61,8 @@ export default function KineticThumbnail({
           src={src}
           alt=""
           fill
+          loading="eager"
+          decoding="async"
           sizes={sizes}
           className={baseImageClass}
         />

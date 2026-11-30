@@ -88,8 +88,6 @@ export default function SelectedWorkSection() {
                   style={{
                     borderColor: "var(--glass-border-strong)",
                     background: "var(--glass-bg-strong)",
-                    backdropFilter: "blur(16px) saturate(165%)",
-                    WebkitBackdropFilter: "blur(16px) saturate(165%)",
                   }}
                 >
                   <div className="flex items-center gap-2.5">

@@ -18,8 +18,15 @@ interface CurtainNode {
   lastScale: string;
 }
 
+interface HeadingNode {
+  element: HTMLElement;
+  isActive: boolean;
+}
+
 function resetRootKineticVars() {
-  const rootStyle = document.documentElement.style;
+  const root = document.documentElement;
+  root.classList.remove("is-kinetic-scrolling");
+  const rootStyle = root.style;
   rootStyle.setProperty("--kinetic-skew", "0deg");
   rootStyle.setProperty("--kinetic-speed", "0");
   rootStyle.setProperty("--kinetic-rgb", "0px");
@@ -28,14 +35,16 @@ function resetRootKineticVars() {
   rootStyle.setProperty("--kinetic-scale-y", "1");
 }
 
-function resetAllCurtains() {
-  const curtains = document.querySelectorAll<HTMLElement>("[data-kinetic-curtain]");
-  curtains.forEach((element) => {
+function resetAllNodes() {
+  document.querySelectorAll<HTMLElement>("[data-kinetic-curtain]").forEach((element) => {
     element.style.clipPath = "";
     const media = element.querySelector<HTMLElement>("[data-kinetic-curtain-media]");
     if (media) {
       media.style.transform = "";
     }
+  });
+  document.querySelectorAll<HTMLElement>("[data-kinetic-heading]").forEach((element) => {
+    delete element.dataset.kineticActive;
   });
 }
 
@@ -47,7 +56,7 @@ export default function KineticScrollController() {
     const enabled = shouldEnableScrollPhysics(reducedMotion);
     if (!enabled) {
       resetRootKineticVars();
-      resetAllCurtains();
+      resetAllNodes();
       return;
     }
 
@@ -55,6 +64,8 @@ export default function KineticScrollController() {
     let lastTime = performance.now();
     let virtualScrollY = window.scrollY;
     let curtains: CurtainNode[] = [];
+    let headings: HeadingNode[] = [];
+    let wasScrolling = false;
 
     let prevSkew = "";
     let prevSpeed = "";
@@ -63,13 +74,12 @@ export default function KineticScrollController() {
     let prevWght = "";
     let prevScaleY = "";
 
-    const collectCurtains = () => {
-      const next: CurtainNode[] = [];
-      const elements = document.querySelectorAll<HTMLElement>("[data-kinetic-curtain]");
-      elements.forEach((element) => {
+    const collectNodes = () => {
+      const nextCurtains: CurtainNode[] = [];
+      document.querySelectorAll<HTMLElement>("[data-kinetic-curtain]").forEach((element) => {
         const rawVariant = element.dataset.kineticCurtain;
         const variant: CurtainVariant = rawVariant === "card" ? "card" : "media";
-        next.push({
+        nextCurtains.push({
           element,
           variant,
           media:
@@ -80,7 +90,16 @@ export default function KineticScrollController() {
           lastScale: "",
         });
       });
-      curtains = next;
+      curtains = nextCurtains;
+
+      const nextHeadings: HeadingNode[] = [];
+      document.querySelectorAll<HTMLElement>("[data-kinetic-heading]").forEach((element) => {
+        nextHeadings.push({
+          element,
+          isActive: element.dataset.kineticActive === "true",
+        });
+      });
+      headings = nextHeadings;
     };
 
     const tick = (now: number) => {
@@ -92,19 +111,27 @@ export default function KineticScrollController() {
 
       const actualScrollY = window.scrollY;
       const vh = window.innerHeight;
-      const rects = curtains.map((node) => node.element.getBoundingClientRect());
+      const curtainRects = curtains.map((node) => node.element.getBoundingClientRect());
+      const headingRects = headings.map((node) => node.element.getBoundingClientRect());
 
-      // 2. Compute phase (spike-free C1-continuous virtual scroll velocity)
+      // 2. Compute phase (C1-continuous virtual scroll velocity)
       const step = stepVirtualScrollVelocity(actualScrollY, virtualScrollY, dtSec);
       virtualScrollY = step.virtualScrollY;
       const { distortion } = step;
+      const isScrolling = !distortion.isSettled;
 
-      const curtainStates = rects.map((rect, idx) =>
+      const curtainStates = curtainRects.map((rect, idx) =>
         computeCurtainProgress(rect.top, rect.height, vh, curtains[idx].variant)
       );
 
       // 3. Write phase
-      const rootStyle = document.documentElement.style;
+      const root = document.documentElement;
+      if (isScrolling !== wasScrolling) {
+        root.classList.toggle("is-kinetic-scrolling", isScrolling);
+        wasScrolling = isScrolling;
+      }
+
+      const rootStyle = root.style;
       const nextSkew = `${distortion.skewDeg}deg`;
       const nextSpeed = String(Number(distortion.speedNorm.toFixed(3)));
       const nextRgb = `${distortion.chromaticOffsetPx}px`;
@@ -137,6 +164,21 @@ export default function KineticScrollController() {
         prevScaleY = nextScaleY;
       }
 
+      // Only activate variable-axis updates on headings near/in viewport
+      for (let i = 0; i < headings.length; i += 1) {
+        const node = headings[i];
+        const rect = headingRects[i];
+        const inRange = isScrolling && rect.bottom >= -120 && rect.top <= vh + 120;
+        if (inRange !== node.isActive) {
+          if (inRange) {
+            node.element.dataset.kineticActive = "true";
+          } else {
+            delete node.element.dataset.kineticActive;
+          }
+          node.isActive = inRange;
+        }
+      }
+
       for (let i = 0; i < curtains.length; i += 1) {
         const node = curtains[i];
         const state = curtainStates[i];
@@ -159,7 +201,7 @@ export default function KineticScrollController() {
         }
       }
 
-      if (!distortion.isSettled) {
+      if (isScrolling) {
         rafId = requestAnimationFrame(tick);
       }
     };
@@ -171,12 +213,11 @@ export default function KineticScrollController() {
       }
     };
 
-    collectCurtains();
+    collectNodes();
     scheduleTick();
 
-    // Ensure late-mounted route children are collected once after paint
     const mountRaf = requestAnimationFrame(() => {
-      collectCurtains();
+      collectNodes();
       scheduleTick();
     });
 
@@ -189,7 +230,7 @@ export default function KineticScrollController() {
       window.removeEventListener("scroll", scheduleTick);
       window.removeEventListener("resize", scheduleTick);
       resetRootKineticVars();
-      resetAllCurtains();
+      resetAllNodes();
     };
   }, [reducedMotion, pathname]);
 

@@ -51,7 +51,7 @@ export interface KineticGuardrailInput {
   touchActive?: boolean;
 }
 
-const VIRTUAL_SCROLL_LAMBDA = 14;
+const VIRTUAL_SCROLL_LAMBDA = 18;
 const MAX_SCROLL_VELOCITY = 2400;
 const VELOCITY_SETTLE_EPSILON = 6;
 const POSITION_SETTLE_EPSILON = 0.35;
@@ -80,7 +80,7 @@ export function damp(
   lambda: number,
   dtSec: number
 ): number {
-  const safeDt = clamp(dtSec, 0, 0.1);
+  const safeDt = clamp(dtSec, 0, 0.15);
   const alpha = 1 - Math.exp(-lambda * safeDt);
   return lerp(current, target, alpha);
 }
@@ -114,13 +114,16 @@ function deriveDistortionFromVelocity(
 ): ScrollDistortionState {
   const velocityNorm = clamp(smoothedVelocity / MAX_SCROLL_VELOCITY, -1, 1);
   const speedNorm = Math.abs(velocityNorm);
+  // Quantize variable font weight to 20-unit steps (700..800) to avoid CPU glyph cache thrashing
+  const rawWeight = BASE_HEADING_WEIGHT + speedNorm * MAX_HEADING_WEIGHT_BOOST;
+  const headingWeight = Math.min(800, Math.round(rawWeight / 20) * 20);
 
   return {
     smoothedVelocity,
     velocityNorm,
     speedNorm,
     skewDeg: Number((velocityNorm * MAX_SKEW_DEG).toFixed(3)),
-    headingWeight: Math.round(BASE_HEADING_WEIGHT + speedNorm * MAX_HEADING_WEIGHT_BOOST),
+    headingWeight,
     headingScaleY: Number((1 + speedNorm * MAX_HEADING_SCALE_Y_BOOST).toFixed(4)),
     chromaticOffsetPx: Number((speedNorm * MAX_CHROMATIC_OFFSET_PX).toFixed(2)),
     chromaticOpacity: Number((speedNorm * MAX_CHROMATIC_OPACITY).toFixed(3)),

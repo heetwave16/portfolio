@@ -12,7 +12,9 @@ import {
 
 const TRAIL_COUNT = 5;
 const TRAIL_RADII = [9.5, 8.2, 7.0, 5.8, 4.6] as const;
-const TRAIL_STIFFNESS = [20, 16, 13, 10.5, 8.5] as const;
+const TRAIL_STIFFNESS = [21, 17, 13.5, 11, 8.8] as const;
+const GOO_STAGE_SIZE = 220;
+const GOO_STAGE_HALF = GOO_STAGE_SIZE / 2;
 
 const MAGNET_SELECTOR =
   'button:not(:disabled), .btn, .btn-icon, .btn-split, .filter-pill, [data-cursor="magnet"]';
@@ -62,6 +64,7 @@ export default function GooeyCursor() {
   const reducedMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
 
+  const gooStageRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
@@ -123,9 +126,15 @@ export default function GooeyCursor() {
     let pointerY = -200;
     let headX = -200;
     let headY = -200;
-    let headW = 20;
-    let headH = 20;
-    let headRadius = 9999;
+    let ringX = -200;
+    let ringY = -200;
+
+    let ringW = 20;
+    let ringH = 20;
+    let ringRadius = 9999;
+    let lastRingW = 0;
+    let lastRingH = 0;
+    let lastRingRadius = -1;
 
     let magnetEl: HTMLElement | null = null;
     let magnetCurrentX = 0;
@@ -133,6 +142,7 @@ export default function GooeyCursor() {
     let hoveredEl: HTMLElement | null = null;
     let hoveredMode: CursorTargetMode = "default";
     let hoveredRadius = 12;
+    let hoveredRect: DOMRect | null = null;
 
     const trail = Array.from({ length: TRAIL_COUNT }, () => ({
       x: -200,
@@ -147,18 +157,33 @@ export default function GooeyCursor() {
       magnetCurrentY = 0;
     };
 
-    const setVisibility = (nextVisible: boolean) => {
-      visible = nextVisible;
-      const opacity = nextVisible ? "1" : "0";
-      if (headRef.current) headRef.current.style.opacity = opacity;
-      if (ringRef.current) ringRef.current.style.opacity = opacity;
-      if (dotRef.current) dotRef.current.style.opacity = opacity;
-      for (const node of trailRefs.current) {
-        if (node) node.style.opacity = nextVisible ? "0.92" : "0";
+    const syncRingBox = (w: number, h: number, radius: number) => {
+      if (!ringRef.current) return;
+      if (w !== lastRingW) {
+        ringRef.current.style.width = `${w.toFixed(1)}px`;
+        lastRingW = w;
+      }
+      if (h !== lastRingH) {
+        ringRef.current.style.height = `${h.toFixed(1)}px`;
+        lastRingH = h;
+      }
+      if (radius !== lastRingRadius) {
+        ringRef.current.style.borderRadius = `${radius.toFixed(1)}px`;
+        lastRingRadius = radius;
       }
     };
 
-    const applyTarget = (resolved: { element: HTMLElement; mode: CursorTargetMode } | null) => {
+    const setVisibility = (nextVisible: boolean) => {
+      visible = nextVisible;
+      const opacity = nextVisible ? "1" : "0";
+      if (gooStageRef.current) gooStageRef.current.style.opacity = opacity;
+      if (ringRef.current) ringRef.current.style.opacity = opacity;
+      if (dotRef.current) dotRef.current.style.opacity = opacity;
+    };
+
+    const applyTarget = (
+      resolved: { element: HTMLElement; mode: CursorTargetMode } | null
+    ) => {
       if (resolved) {
         if (resolved.element !== hoveredEl) {
           if (magnetEl && magnetEl !== resolved.element) {
@@ -167,27 +192,29 @@ export default function GooeyCursor() {
           hoveredEl = resolved.element;
           hoveredMode = resolved.mode;
           hoveredRadius = parseBorderRadius(resolved.element);
+          hoveredRect = resolved.element.getBoundingClientRect();
           magnetEl = resolved.mode === "magnet" ? resolved.element : null;
         }
       } else if (hoveredEl) {
         clearMagnetElement(magnetEl);
         hoveredEl = null;
+        hoveredRect = null;
         magnetEl = null;
         hoveredMode = "default";
       }
     };
+
+    syncRingBox(20, 20, 9999);
 
     const tick = (now: number) => {
       rafId = 0;
       const dtSec = Math.max(0.001, (now - lastTime) / 1000);
       lastTime = now;
 
-      let rect: DOMRect | null = null;
-      if (hoveredEl && hoveredEl.isConnected) {
-        rect = hoveredEl.getBoundingClientRect();
-      } else if (hoveredEl) {
+      if (hoveredEl && !hoveredEl.isConnected) {
         clearMagnetElement(magnetEl);
         hoveredEl = null;
+        hoveredRect = null;
         magnetEl = null;
         hoveredMode = "default";
       }
@@ -196,18 +223,21 @@ export default function GooeyCursor() {
         pointerX,
         pointerY,
         hoveredMode,
-        rect,
+        hoveredRect,
         hoveredRadius
       );
 
       const prevHeadX = headX;
       const prevHeadY = headY;
 
-      headX = damp(headX, targetFrame.targetX, 26, dtSec);
-      headY = damp(headY, targetFrame.targetY, 26, dtSec);
-      headW = damp(headW, targetFrame.width, 18, dtSec);
-      headH = damp(headH, targetFrame.height, 18, dtSec);
-      headRadius = damp(headRadius, targetFrame.borderRadius, 18, dtSec);
+      headX = damp(headX, pointerX, 28, dtSec);
+      headY = damp(headY, pointerY, 28, dtSec);
+      ringX = damp(ringX, targetFrame.targetX, 22, dtSec);
+      ringY = damp(ringY, targetFrame.targetY, 22, dtSec);
+
+      ringW = targetFrame.width;
+      ringH = targetFrame.height;
+      ringRadius = targetFrame.borderRadius;
 
       const dx = headX - prevHeadX;
       const dy = headY - prevHeadY;
@@ -228,7 +258,20 @@ export default function GooeyCursor() {
         magnetEl = null;
       }
 
-      // Liquid metaball trail chain
+      // Position compact 220x220 SVG-filtered stage at headX, headY (99% fewer pixels than full-screen blur!)
+      if (gooStageRef.current) {
+        gooStageRef.current.style.transform = `translate3d(${(headX - GOO_STAGE_HALF).toFixed(2)}px, ${(headY - GOO_STAGE_HALF).toFixed(2)}px, 0)`;
+        gooStageRef.current.style.opacity =
+          visible && hoveredMode === "default" ? "1" : "0";
+      }
+
+      if (headRef.current) {
+        const sx = (1 + stretch) * pressScale;
+        const sy = (1 - stretch * 0.34) * pressScale;
+        headRef.current.style.transform = `translate3d(${GOO_STAGE_HALF - 10}px, ${GOO_STAGE_HALF - 10}px, 0) rotate(${angleDeg.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      }
+
+      // Liquid metaball trail chain inside local 220x220 stage coordinates
       let leadX = headX;
       let leadY = headY;
       let maxTrailDist = 0;
@@ -242,36 +285,18 @@ export default function GooeyCursor() {
         const el = trailRefs.current[i];
         if (el) {
           const r = TRAIL_RADII[i];
-          const trailScale =
-            hoveredMode === "default"
-              ? clamp(0.75 + dist / 40, 0.75, 1.1)
-              : 0.4;
-          el.style.opacity = visible
-            ? hoveredMode === "default"
-              ? "0.92"
-              : "0"
-            : "0";
-          el.style.transform = `translate3d(${(node.x - r).toFixed(2)}px, ${(node.y - r).toFixed(2)}px, 0) scale(${trailScale.toFixed(3)})`;
+          const relX = clamp(node.x - headX + GOO_STAGE_HALF - r, 8, GOO_STAGE_SIZE - r * 2 - 8);
+          const relY = clamp(node.y - headY + GOO_STAGE_HALF - r, 8, GOO_STAGE_SIZE - r * 2 - 8);
+          const trailScale = clamp(0.75 + dist / 40, 0.75, 1.08);
+          el.style.transform = `translate3d(${relX.toFixed(2)}px, ${relY.toFixed(2)}px, 0) scale(${trailScale.toFixed(3)})`;
         }
         leadX = node.x;
         leadY = node.y;
       }
 
-      if (headRef.current) {
-        const sx = (1 + stretch) * pressScale;
-        const sy = (1 - stretch * 0.34) * pressScale;
-        headRef.current.style.width = `${headW.toFixed(1)}px`;
-        headRef.current.style.height = `${headH.toFixed(1)}px`;
-        headRef.current.style.borderRadius = `${headRadius.toFixed(1)}px`;
-        headRef.current.style.transform = `translate3d(${(headX - headW / 2).toFixed(2)}px, ${(headY - headH / 2).toFixed(2)}px, 0) rotate(${angleDeg.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-        headRef.current.dataset.mode = hoveredMode;
-      }
-
+      syncRingBox(ringW, ringH, ringRadius);
       if (ringRef.current) {
-        ringRef.current.style.width = `${headW.toFixed(1)}px`;
-        ringRef.current.style.height = `${headH.toFixed(1)}px`;
-        ringRef.current.style.borderRadius = `${headRadius.toFixed(1)}px`;
-        ringRef.current.style.transform = `translate3d(${(headX - headW / 2).toFixed(2)}px, ${(headY - headH / 2).toFixed(2)}px, 0) scale(${pressScale.toFixed(3)})`;
+        ringRef.current.style.transform = `translate3d(${(ringX - ringW / 2).toFixed(2)}px, ${(ringY - ringH / 2).toFixed(2)}px, 0) scale(${pressScale.toFixed(3)})`;
         ringRef.current.dataset.mode = hoveredMode;
       }
 
@@ -280,14 +305,9 @@ export default function GooeyCursor() {
         dotRef.current.style.transform = `translate3d(${(pointerX - 2.5).toFixed(2)}px, ${(pointerY - 2.5).toFixed(2)}px, 0) scale(${dotScale.toFixed(3)})`;
       }
 
-      const deltaTarget = Math.hypot(
-        headX - targetFrame.targetX,
-        headY - targetFrame.targetY
-      );
-      const deltaSize =
-        Math.abs(headW - targetFrame.width) +
-        Math.abs(headH - targetFrame.height);
-      if (deltaTarget > 0.15 || deltaSize > 0.25 || maxTrailDist > 0.3 || pressed) {
+      const deltaHead = Math.hypot(headX - pointerX, headY - pointerY);
+      const deltaRing = Math.hypot(ringX - targetFrame.targetX, ringY - targetFrame.targetY);
+      if (deltaHead > 0.15 || deltaRing > 0.15 || maxTrailDist > 0.3 || pressed) {
         rafId = requestAnimationFrame(tick);
       }
     };
@@ -307,6 +327,8 @@ export default function GooeyCursor() {
       if (!visible) {
         headX = pointerX;
         headY = pointerY;
+        ringX = pointerX;
+        ringY = pointerY;
         for (const node of trail) {
           node.x = pointerX;
           node.y = pointerY;
@@ -332,15 +354,15 @@ export default function GooeyCursor() {
     const onPointerLeave = () => {
       clearMagnetElement(magnetEl);
       hoveredEl = null;
+      hoveredRect = null;
       magnetEl = null;
       hoveredMode = "default";
       setVisibility(false);
     };
 
     const onScroll = () => {
-      if (!visible) return;
-      const underPointer = document.elementFromPoint(pointerX, pointerY);
-      applyTarget(resolveInteractiveTarget(underPointer));
+      if (!visible || !hoveredEl) return;
+      applyTarget(null);
       scheduleTick();
     };
 
@@ -371,10 +393,16 @@ export default function GooeyCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[var(--z-toast)] overflow-hidden select-none"
     >
-      {/* Liquid SVG gooey metaball layer */}
+      {/* Compact 220x220 liquid SVG gooey stage (pure GPU translation, zero full-screen blur!) */}
       <div
-        className="absolute inset-0"
-        style={{ filter: "url(#gooey-cursor-filter)" }}
+        ref={gooStageRef}
+        className="gooey-stage absolute left-0 top-0 opacity-0"
+        style={{
+          width: `${GOO_STAGE_SIZE}px`,
+          height: `${GOO_STAGE_SIZE}px`,
+          filter: "url(#gooey-cursor-filter)",
+          willChange: "transform, opacity",
+        }}
       >
         {TRAIL_RADII.map((radius, idx) => (
           <div
@@ -382,7 +410,7 @@ export default function GooeyCursor() {
             ref={(el) => {
               trailRefs.current[idx] = el;
             }}
-            className="gooey-trail-node absolute left-0 top-0 rounded-full opacity-0"
+            className="gooey-trail-node absolute left-0 top-0 rounded-full"
             style={{
               width: `${radius * 2}px`,
               height: `${radius * 2}px`,
@@ -391,8 +419,7 @@ export default function GooeyCursor() {
         ))}
         <div
           ref={headRef}
-          data-mode="default"
-          className="gooey-head-blob absolute left-0 top-0 opacity-0"
+          className="gooey-head-blob absolute left-0 top-0 h-[20px] w-[20px] rounded-full"
         />
       </div>
 

@@ -76,7 +76,7 @@ export default function HeroSection({ payload }: HeroSectionProps) {
       <div className="hero-grid" aria-hidden="true" />
       <div
         aria-hidden="true"
-        className="ambient-drift pointer-events-none absolute -right-[12%] -top-[8%] h-[640px] w-[640px] rounded-full opacity-70 blur-[16px]"
+        className="ambient-drift pointer-events-none absolute -right-[12%] -top-[8%] h-[640px] w-[640px] rounded-full opacity-70"
         style={{
           background:
             "radial-gradient(circle at center, color-mix(in oklch, var(--teal) 60%, transparent), transparent 68%)",
@@ -84,7 +84,7 @@ export default function HeroSection({ payload }: HeroSectionProps) {
       />
       <div
         aria-hidden="true"
-        className="ambient-drift-slow pointer-events-none absolute right-[12%] top-[24%] h-[360px] w-[360px] rounded-full opacity-45 blur-[28px]"
+        className="ambient-drift-slow pointer-events-none absolute right-[12%] top-[24%] h-[360px] w-[360px] rounded-full opacity-45"
         style={{
           background:
             "radial-gradient(circle at center, color-mix(in oklch, var(--brass) 24%, transparent), transparent 72%)",
@@ -92,7 +92,7 @@ export default function HeroSection({ payload }: HeroSectionProps) {
       />
       <div
         aria-hidden="true"
-        className="ambient-drift pointer-events-none absolute -left-[10%] top-[38%] h-[420px] w-[420px] rounded-full opacity-35 blur-[24px]"
+        className="ambient-drift pointer-events-none absolute -left-[10%] top-[38%] h-[420px] w-[420px] rounded-full opacity-35"
         style={{
           background:
             "radial-gradient(circle at center, color-mix(in oklch, var(--accent) 22%, transparent), transparent 70%)",

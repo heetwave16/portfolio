@@ -19,6 +19,9 @@ test("computeScrollDistortion scales skew, weight/scaleY, and RGB split with vel
   assert.equal(fastDown.chromaticOffsetPx, 6.5);
   assert.equal(fastDown.chromaticOpacity, 0.85);
 
+  const midDown = computeScrollDistortion(1200, 1200, 0.016);
+  assert.equal(midDown.headingWeight % 20, 0);
+
   const fastUp = computeScrollDistortion(-2400, -2400, 0.016);
   assert.ok(fastUp.skewDeg < -2.0 && fastUp.skewDeg >= -2.4);
   assert.equal(fastUp.headingWeight, 800);

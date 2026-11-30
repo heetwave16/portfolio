@@ -12,7 +12,7 @@ export default function ContactSection() {
     <section id="contact" className="section relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="ambient-drift pointer-events-none absolute -bottom-[25%] -right-[10%] h-[460px] w-[460px] rounded-full opacity-45 blur-[24px]"
+        className="ambient-drift pointer-events-none absolute -bottom-[25%] -right-[10%] h-[460px] w-[460px] rounded-full opacity-45"
         style={{
           background:
             "radial-gradient(circle at center, color-mix(in oklch, var(--teal) 54%, transparent), transparent 70%)",
@@ -20,7 +20,7 @@ export default function ContactSection() {
       />
       <div
         aria-hidden="true"
-        className="ambient-drift-slow pointer-events-none absolute -left-[8%] bottom-[10%] h-[300px] w-[300px] rounded-full opacity-30 blur-[26px]"
+        className="ambient-drift-slow pointer-events-none absolute -left-[8%] bottom-[10%] h-[300px] w-[300px] rounded-full opacity-30"
         style={{
           background:
             "radial-gradient(circle at center, color-mix(in oklch, var(--brass) 25%, transparent), transparent 70%)",
