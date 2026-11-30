@@ -25,8 +25,14 @@ export default function LocalTime({ className }: { className?: string }) {
     return () => window.clearInterval(id);
   }, []);
 
+  const mergedClassName = className
+    ? className.includes("mono-data")
+      ? className
+      : `mono-data ${className}`
+    : "mono-data";
+
   return (
-    <span className={className} suppressHydrationWarning>
+    <span className={mergedClassName} suppressHydrationWarning>
       {time ? `${time} IST` : "--:-- IST"}
     </span>
   );
