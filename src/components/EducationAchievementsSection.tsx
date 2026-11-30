@@ -18,7 +18,7 @@ export default function EducationAchievementsSection() {
           intro={content.education.subtitle}
         />
 
-        <div data-kinetic-skew="subtle" className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="card p-6">
               <div className="flex items-center justify-between gap-3">

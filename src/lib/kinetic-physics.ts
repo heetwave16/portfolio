@@ -4,11 +4,18 @@ export interface ScrollDistortionState {
   speedNorm: number;
   skewDeg: number;
   headingWeight: number;
-  headingWidth: number;
+  headingScaleY: number;
   chromaticOffsetPx: number;
   chromaticOpacity: number;
   isSettled: boolean;
 }
+
+export interface VirtualScrollStep {
+  virtualScrollY: number;
+  distortion: ScrollDistortionState;
+}
+
+export type CurtainVariant = "card" | "media";
 
 export interface CurtainState {
   progress: number;
@@ -44,15 +51,16 @@ export interface KineticGuardrailInput {
   touchActive?: boolean;
 }
 
-const MAX_SCROLL_VELOCITY = 2800;
-const VELOCITY_SETTLE_EPSILON = 8;
-const MAX_SKEW_DEG = 3.0;
+const VIRTUAL_SCROLL_LAMBDA = 14;
+const MAX_SCROLL_VELOCITY = 2400;
+const VELOCITY_SETTLE_EPSILON = 6;
+const POSITION_SETTLE_EPSILON = 0.35;
+const MAX_SKEW_DEG = 2.4;
 const BASE_HEADING_WEIGHT = 700;
 const MAX_HEADING_WEIGHT_BOOST = 100;
-const BASE_HEADING_WIDTH = 100;
-const MAX_HEADING_WIDTH_COMPRESS = 12;
-const MAX_CHROMATIC_OFFSET_PX = 4.5;
-const MAX_CHROMATIC_OPACITY = 0.72;
+const MAX_HEADING_SCALE_Y_BOOST = 0.032;
+const MAX_CHROMATIC_OFFSET_PX = 6.5;
+const MAX_CHROMATIC_OPACITY = 0.85;
 
 export function clamp(value: number, min: number, max: number): number {
   if (Number.isNaN(value)) return min;
@@ -78,9 +86,8 @@ export function damp(
 }
 
 /**
- * Computes damped scroll velocity and derived visual distortions
- * (dynamic skew, variable font weight/width stretching, RGB split).
- * Settles cleanly to zero distortion when velocity decays below epsilon.
+ * Computes damped scroll distortion values from a smooth velocity value.
+ * Width axis stays fixed so headings never jump horizontally or re-wrap.
  */
 export function computeScrollDistortion(
   rawVelocityPxPerSec: number,
@@ -98,6 +105,13 @@ export function computeScrollDistortion(
     smoothedVelocity = 0;
   }
 
+  return deriveDistortionFromVelocity(smoothedVelocity, isSettled);
+}
+
+function deriveDistortionFromVelocity(
+  smoothedVelocity: number,
+  isSettled: boolean
+): ScrollDistortionState {
   const velocityNorm = clamp(smoothedVelocity / MAX_SCROLL_VELOCITY, -1, 1);
   const speedNorm = Math.abs(velocityNorm);
 
@@ -107,9 +121,7 @@ export function computeScrollDistortion(
     speedNorm,
     skewDeg: Number((velocityNorm * MAX_SKEW_DEG).toFixed(3)),
     headingWeight: Math.round(BASE_HEADING_WEIGHT + speedNorm * MAX_HEADING_WEIGHT_BOOST),
-    headingWidth: Number(
-      (BASE_HEADING_WIDTH - speedNorm * MAX_HEADING_WIDTH_COMPRESS).toFixed(2)
-    ),
+    headingScaleY: Number((1 + speedNorm * MAX_HEADING_SCALE_Y_BOOST).toFixed(4)),
     chromaticOffsetPx: Number((speedNorm * MAX_CHROMATIC_OFFSET_PX).toFixed(2)),
     chromaticOpacity: Number((speedNorm * MAX_CHROMATIC_OPACITY).toFixed(3)),
     isSettled,
@@ -117,34 +129,78 @@ export function computeScrollDistortion(
 }
 
 /**
+ * Tracks a virtual damped scroll follower chasing `actualScrollY`.
+ * Produces C1-continuous, spike-free velocity even when wheel/trackpad
+ * events arrive unevenly across frames, and settles cleanly to zero at rest.
+ */
+export function stepVirtualScrollVelocity(
+  actualScrollY: number,
+  prevVirtualScrollY: number,
+  dtSec: number
+): VirtualScrollStep {
+  let virtualScrollY = damp(
+    prevVirtualScrollY,
+    actualScrollY,
+    VIRTUAL_SCROLL_LAMBDA,
+    dtSec
+  );
+  const delta = actualScrollY - virtualScrollY;
+  let velocity = clamp(delta * VIRTUAL_SCROLL_LAMBDA, -MAX_SCROLL_VELOCITY, MAX_SCROLL_VELOCITY);
+
+  const isSettled =
+    Math.abs(delta) < POSITION_SETTLE_EPSILON &&
+    Math.abs(velocity) < VELOCITY_SETTLE_EPSILON;
+
+  if (isSettled) {
+    virtualScrollY = actualScrollY;
+    velocity = 0;
+  }
+
+  return {
+    virtualScrollY,
+    distortion: deriveDistortionFromVelocity(velocity, isSettled),
+  };
+}
+
+/**
  * Computes scroll-scrubbed geometric clip-path reveal progress and inner media
- * scale (1.2x down to 1.0x). Fully reveals once the element enters the upper
- * half of the viewport or has already been scrolled past.
+ * scale (1.2x down to 1.0x).
+ * - "card": completes early (72% viewport height) so headers are never cut mid-screen.
+ * - "media": longer diagonal curtain wipe (48% viewport height) with 1.2x -> 1.0x mask zoom.
  */
 export function computeCurtainProgress(
   rectTop: number,
   rectHeight: number,
-  viewportHeight: number
+  viewportHeight: number,
+  variant: CurtainVariant = "media"
 ): CurtainState {
-  if (viewportHeight <= 0) {
+  if (viewportHeight <= 0 || rectTop + rectHeight <= 0) {
     return { progress: 1, eased: 1, clipPath: "none", imageScale: 1 };
   }
 
-  if (rectTop + rectHeight <= 0) {
-    return { progress: 1, eased: 1, clipPath: "none", imageScale: 1 };
-  }
-
-  const startY = viewportHeight * 0.96;
-  const endY = viewportHeight * 0.44;
+  const startY = viewportHeight * (variant === "card" ? 0.98 : 0.96);
+  const endY = viewportHeight * (variant === "card" ? 0.72 : 0.48);
   const span = Math.max(1, startY - endY);
   const rawProgress = clamp((startY - rectTop) / span, 0, 1);
   const eased = 1 - Math.pow(1 - rawProgress, 3);
 
-  if (eased >= 0.999) {
+  if (eased >= 0.998) {
     return {
       progress: 1,
       eased: 1,
       clipPath: "none",
+      imageScale: 1,
+    };
+  }
+
+  if (variant === "card") {
+    const topInset = Number(((1 - eased) * 14).toFixed(2));
+    const leftTop = Number(((1 - eased) * 18).toFixed(2));
+    const clipPath = `polygon(0% ${leftTop}%, 100% ${topInset}%, 100% 100%, 0% 100%)`;
+    return {
+      progress: Number(rawProgress.toFixed(4)),
+      eased: Number(eased.toFixed(4)),
+      clipPath,
       imageScale: 1,
     };
   }
@@ -169,7 +225,7 @@ export function computeMagneticOffset(
   pointerX: number,
   pointerY: number,
   rect: RectLike,
-  maxPullPx = 10
+  maxPullPx = 6
 ): { x: number; y: number } {
   if (rect.width <= 0 || rect.height <= 0) {
     return { x: 0, y: 0 };
@@ -201,8 +257,8 @@ export function computeCursorTargetFrame(
       mode: "default",
       targetX: pointerX,
       targetY: pointerY,
-      width: 24,
-      height: 24,
+      width: 20,
+      height: 20,
       borderRadius: 9999,
       magnetX: 0,
       magnetY: 0,
@@ -213,16 +269,16 @@ export function computeCursorTargetFrame(
   const centerY = rect.top + rect.height / 2;
 
   if (mode === "magnet") {
-    const pull = computeMagneticOffset(pointerX, pointerY, rect, 9);
-    const snapX = lerp(centerX + pull.x * 0.45, pointerX, 0.22);
-    const snapY = lerp(centerY + pull.y * 0.45, pointerY, 0.22);
+    const pull = computeMagneticOffset(pointerX, pointerY, rect, 6);
+    const snapX = lerp(centerX + pull.x * 0.5, pointerX, 0.16);
+    const snapY = lerp(centerY + pull.y * 0.5, pointerY, 0.16);
 
     return {
       mode: "magnet",
       targetX: snapX,
       targetY: snapY,
-      width: rect.width + 10,
-      height: rect.height + 10,
+      width: rect.width + 8,
+      height: rect.height + 8,
       borderRadius: targetRadius > 0 ? targetRadius + 4 : 9999,
       magnetX: pull.x,
       magnetY: pull.y,

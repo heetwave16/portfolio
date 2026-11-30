@@ -16,7 +16,7 @@ export default function SkillsSection() {
           intro={content.skills.subtitle}
         />
 
-        <div data-kinetic-skew="subtle" className="space-y-12">
+        <div className="space-y-12">
           {SKILL_CATEGORIES.map((group, groupIndex) => (
             <Reveal key={group.id}>
               <div className="card overflow-hidden">

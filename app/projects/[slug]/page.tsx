@@ -63,7 +63,7 @@ export default async function CaseStudyPage({
           </Link>
 
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
-            <article data-kinetic-skew="subtle" className="lg:col-span-8">
+            <article className="lg:col-span-8">
               <p className="eyebrow">Case study · {study.repoName}</p>
 
               <h1 data-kinetic-heading="" className="h1 mt-4">{study.name}</h1>
@@ -103,9 +103,12 @@ export default async function CaseStudyPage({
                 </a>
               </div>
 
-              <div className="frame-corners group mt-10" data-kinetic-curtain="">
+              <div className="frame-corners group mt-10" data-kinetic-skew="subtle">
                 <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)]">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div
+                    data-kinetic-curtain="media"
+                    className="relative aspect-[16/10] w-full overflow-hidden"
+                  >
                     <KineticThumbnail
                       src={study.screenshot}
                       alt={study.screenshotAlt}

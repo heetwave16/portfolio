@@ -83,9 +83,9 @@
   --leading-snug: 1.25;
   --leading-body: 1.65;
 
-  --tracking-display: -0.035em;
-  --tracking-heading: -0.025em;
-  --tracking-mono: 0.14em;
+  --tracking-display: -0.028em;
+  --tracking-heading: -0.02em;
+  --tracking-mono: 0.12em;
 
   /* Layout */
   --container: 1240px;

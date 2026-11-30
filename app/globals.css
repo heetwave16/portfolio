@@ -302,6 +302,7 @@
 .lead {
   font-size: var(--text-lead);
   line-height: 1.5;
+  letter-spacing: -0.01em;
   color: var(--text-secondary);
 }
 
@@ -384,8 +385,8 @@
 
 .card {
   background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   box-shadow:
@@ -395,8 +396,8 @@
 
 .card-interactive {
   background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   box-shadow:
@@ -1226,14 +1227,29 @@
 }
 
 [data-kinetic-skew="subtle"] {
-  transform: skewY(calc(var(--kinetic-skew, 0deg) * 0.52));
+  transform: skewY(calc(var(--kinetic-skew, 0deg) * 0.55));
+}
+
+.display,
+.h1,
+.h2,
+.h3 {
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variation-settings:
+    "wght" 700,
+    "wdth" 100,
+    "opsz" 72;
 }
 
 [data-kinetic-heading] {
   font-variation-settings:
     "wght" var(--kinetic-wght, 700),
-    "wdth" var(--kinetic-wdth, 100);
-  transform: skewY(calc(var(--kinetic-skew, 0deg) * 0.4));
+    "wdth" 100,
+    "opsz" 72;
+  transform:
+    skewY(calc(var(--kinetic-skew, 0deg) * 0.35))
+    scaleY(var(--kinetic-scale-y, 1));
   transform-origin: left center;
   will-change: transform;
 }
@@ -1281,6 +1297,7 @@ html.has-gooey-cursor [contenteditable="true"] {
 .gooey-trail-node {
   background: var(--accent);
   will-change: transform, opacity;
+  transition: opacity 150ms var(--ease-out);
 }
 
 .gooey-head-blob {
@@ -1291,11 +1308,11 @@ html.has-gooey-cursor [contenteditable="true"] {
 
 .gooey-head-blob[data-mode="magnet"],
 .gooey-head-blob[data-mode="wrap"] {
-  background: color-mix(in oklch, var(--accent) 28%, transparent);
+  background: color-mix(in oklch, var(--accent) 20%, transparent);
 }
 
 .gooey-outer-ring {
-  border: 1.5px solid color-mix(in oklch, var(--accent-text) 82%, transparent);
+  border: 1.5px solid color-mix(in oklch, var(--accent-text) 85%, transparent);
   background: transparent;
   will-change: transform, width, height, border-radius, opacity;
   transition:
@@ -1310,7 +1327,7 @@ html.has-gooey-cursor [contenteditable="true"] {
 
 .gooey-outer-ring[data-mode="wrap"] {
   border-color: var(--accent-text);
-  background: color-mix(in oklch, var(--accent) 7%, transparent);
+  background: color-mix(in oklch, var(--accent) 6%, transparent);
 }
 
 .gooey-center-dot {
@@ -1336,7 +1353,7 @@ html.has-gooey-cursor [contenteditable="true"] {
   [data-kinetic-heading],
   .kinetic-curtain-media {
     transform: none !important;
-    font-variation-settings: "wght" 700, "wdth" 100 !important;
+    font-variation-settings: "wght" 700, "wdth" 100, "opsz" 72 !important;
   }
 
   [data-kinetic-curtain] {

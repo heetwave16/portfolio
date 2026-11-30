@@ -18,11 +18,11 @@ export default function KineticRuntime() {
       >
         <defs>
           <filter id="gooey-cursor-filter">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
             <feColorMatrix
               in="blur"
               mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"
               result="goo"
             />
             <feComposite in="SourceGraphic" in2="goo" operator="atop" />

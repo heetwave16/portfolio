@@ -200,7 +200,7 @@ export default function HeroSection({ payload }: HeroSectionProps) {
             className="hero-enter lg:col-span-5 lg:pl-4"
             style={{ "--stagger": 2 } as React.CSSProperties}
           >
-            <div className="mx-auto w-full max-w-[400px] lg:ml-auto lg:mr-0">
+            <div className="mx-auto w-full max-w-[400px] lg:ml-auto lg:mr-0" data-kinetic-skew="subtle">
               <div className="frame-corners group">
                 <div className="portrait-frame aspect-square w-full">
                   <Image

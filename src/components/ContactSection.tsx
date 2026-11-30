@@ -29,7 +29,7 @@ export default function ContactSection() {
 
       <div className="site-wrap relative">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div data-kinetic-skew="subtle" className="lg:col-span-8">
+          <div className="lg:col-span-8">
             <p className="eyebrow">06 · Contact</p>
             <h2 data-kinetic-heading="" className="h2 mt-4 max-w-[22ch]">{contact.heading}</h2>
             <p className="body-copy measure mt-4">{contact.lead}</p>

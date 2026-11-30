@@ -44,7 +44,7 @@ export default function Navbar({ isHome = true }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<string>("top");
-  const [progress, setProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -63,9 +63,12 @@ export default function Navbar({ isHome = true }: NavbarProps) {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      setProgress(ratio);
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+        progressBarRef.current.style.opacity = ratio > 0.01 ? "0.9" : "0";
+      }
       if (isHome && window.scrollY < 100) {
-        setActive("top");
+        setActive((prev) => (prev === "top" ? prev : "top"));
       }
     };
 
@@ -359,11 +362,13 @@ export default function Navbar({ isHome = true }: NavbarProps) {
         </div>
 
         <div
+          ref={progressBarRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[var(--accent)]"
           style={{
-            transform: `scaleX(${progress})`,
-            opacity: progress > 0.01 ? 0.9 : 0,
+            transform: "scaleX(0)",
+            opacity: 0,
+            willChange: "transform, opacity",
           }}
         />
       </header>

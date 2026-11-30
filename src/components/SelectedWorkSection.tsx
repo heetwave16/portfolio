@@ -79,8 +79,8 @@ export default function SelectedWorkSection() {
           {CASE_STUDIES.map((study, index) => (
             <div
               key={study.slug}
-              data-kinetic-curtain=""
-              data-kinetic-skew=""
+              data-kinetic-curtain="card"
+              data-kinetic-skew="subtle"
               className="h-full"
             >
               <article className="group card-interactive relative flex h-full flex-col overflow-hidden">
@@ -115,7 +115,10 @@ export default function SelectedWorkSection() {
                   data-cursor="default"
                   className="block overflow-hidden border-b border-[var(--border)] bg-[var(--bg-elevated)]"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div
+                    data-kinetic-curtain="media"
+                    className="relative aspect-[16/10] w-full overflow-hidden"
+                  >
                     <KineticThumbnail
                       src={study.screenshot}
                       alt={study.screenshotAlt}
@@ -196,7 +199,7 @@ export default function SelectedWorkSection() {
             {SUPPORTING_BUILDS.map((build, idx) => (
               <div
                 key={build.name}
-                data-kinetic-curtain=""
+                data-kinetic-curtain="card"
                 data-kinetic-skew="subtle"
                 className="h-full"
               >

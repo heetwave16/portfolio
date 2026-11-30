@@ -59,7 +59,7 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
           }
         />
 
-        <div data-kinetic-skew="subtle" className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SaiPrLedger
               repoName={SAI_REPOSITORY.name}

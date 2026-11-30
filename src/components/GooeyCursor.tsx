@@ -11,7 +11,8 @@ import {
 } from "@/src/lib/kinetic-physics";
 
 const TRAIL_COUNT = 5;
-const TRAIL_RADII = [9, 7.5, 6, 4.5, 3.2] as const;
+const TRAIL_RADII = [9.5, 8.2, 7.0, 5.8, 4.6] as const;
+const TRAIL_STIFFNESS = [20, 16, 13, 10.5, 8.5] as const;
 
 const MAGNET_SELECTOR =
   'button:not(:disabled), .btn, .btn-icon, .btn-split, .filter-pill, [data-cursor="magnet"]';
@@ -23,6 +24,20 @@ function parseBorderRadius(el: HTMLElement): number {
   const parsed = Number.parseFloat(raw);
   if (Number.isNaN(parsed)) return 10;
   return Math.min(9999, Math.max(4, parsed));
+}
+
+function isOversizedCardTarget(el: HTMLElement): boolean {
+  if (el.dataset.cursor === "magnet" || el.dataset.cursor === "wrap") {
+    return false;
+  }
+  if (
+    el.classList.contains("card") ||
+    el.classList.contains("card-interactive")
+  ) {
+    return true;
+  }
+  const rect = el.getBoundingClientRect();
+  return rect.width > 360 || rect.height > 88;
 }
 
 function resolveInteractiveTarget(
@@ -37,7 +52,7 @@ function resolveInteractiveTarget(
     return { element: magnet, mode: "magnet" };
   }
   const wrap = target.closest<HTMLElement>(WRAP_SELECTOR);
-  if (wrap) {
+  if (wrap && !isOversizedCardTarget(wrap)) {
     return { element: wrap, mode: "wrap" };
   }
   return null;
@@ -108,8 +123,8 @@ export default function GooeyCursor() {
     let pointerY = -200;
     let headX = -200;
     let headY = -200;
-    let headW = 24;
-    let headH = 24;
+    let headW = 20;
+    let headH = 20;
     let headRadius = 9999;
 
     let magnetEl: HTMLElement | null = null;
@@ -139,7 +154,26 @@ export default function GooeyCursor() {
       if (ringRef.current) ringRef.current.style.opacity = opacity;
       if (dotRef.current) dotRef.current.style.opacity = opacity;
       for (const node of trailRefs.current) {
-        if (node) node.style.opacity = nextVisible ? "0.75" : "0";
+        if (node) node.style.opacity = nextVisible ? "0.92" : "0";
+      }
+    };
+
+    const applyTarget = (resolved: { element: HTMLElement; mode: CursorTargetMode } | null) => {
+      if (resolved) {
+        if (resolved.element !== hoveredEl) {
+          if (magnetEl && magnetEl !== resolved.element) {
+            clearMagnetElement(magnetEl);
+          }
+          hoveredEl = resolved.element;
+          hoveredMode = resolved.mode;
+          hoveredRadius = parseBorderRadius(resolved.element);
+          magnetEl = resolved.mode === "magnet" ? resolved.element : null;
+        }
+      } else if (hoveredEl) {
+        clearMagnetElement(magnetEl);
+        hoveredEl = null;
+        magnetEl = null;
+        hoveredMode = "default";
       }
     };
 
@@ -169,40 +203,39 @@ export default function GooeyCursor() {
       const prevHeadX = headX;
       const prevHeadY = headY;
 
-      headX = damp(headX, targetFrame.targetX, 24, dtSec);
-      headY = damp(headY, targetFrame.targetY, 24, dtSec);
-      headW = damp(headW, targetFrame.width, 20, dtSec);
-      headH = damp(headH, targetFrame.height, 20, dtSec);
-      headRadius = damp(headRadius, targetFrame.borderRadius, 20, dtSec);
+      headX = damp(headX, targetFrame.targetX, 26, dtSec);
+      headY = damp(headY, targetFrame.targetY, 26, dtSec);
+      headW = damp(headW, targetFrame.width, 18, dtSec);
+      headH = damp(headH, targetFrame.height, 18, dtSec);
+      headRadius = damp(headRadius, targetFrame.borderRadius, 18, dtSec);
 
       const dx = headX - prevHeadX;
       const dy = headY - prevHeadY;
       const speed = Math.hypot(dx, dy) / dtSec;
-      const stretch = hoveredMode === "default" ? clamp(speed / 2200, 0, 0.45) : 0;
+      const stretch = hoveredMode === "default" ? clamp(speed / 1900, 0, 0.42) : 0;
       const angleDeg =
-        hoveredMode === "default" && speed > 45
+        hoveredMode === "default" && speed > 40
           ? (Math.atan2(dy, dx) * 180) / Math.PI
           : 0;
       const pressScale = pressed ? 0.88 : 1;
 
       if (magnetEl && magnetEl === hoveredEl && hoveredMode === "magnet") {
-        magnetCurrentX = damp(magnetCurrentX, targetFrame.magnetX, 18, dtSec);
-        magnetCurrentY = damp(magnetCurrentY, targetFrame.magnetY, 18, dtSec);
+        magnetCurrentX = damp(magnetCurrentX, targetFrame.magnetX, 16, dtSec);
+        magnetCurrentY = damp(magnetCurrentY, targetFrame.magnetY, 16, dtSec);
         magnetEl.style.transform = `translate3d(${magnetCurrentX.toFixed(2)}px, ${magnetCurrentY.toFixed(2)}px, 0)`;
       } else if (magnetEl && magnetEl !== hoveredEl) {
         clearMagnetElement(magnetEl);
         magnetEl = null;
       }
 
-      // Update trail chain
+      // Liquid metaball trail chain
       let leadX = headX;
       let leadY = headY;
       let maxTrailDist = 0;
       for (let i = 0; i < TRAIL_COUNT; i += 1) {
         const node = trail[i];
-        const stiffness = 24 - i * 3;
-        node.x = damp(node.x, leadX, stiffness, dtSec);
-        node.y = damp(node.y, leadY, stiffness, dtSec);
+        node.x = damp(node.x, leadX, TRAIL_STIFFNESS[i], dtSec);
+        node.y = damp(node.y, leadY, TRAIL_STIFFNESS[i], dtSec);
         const dist = Math.hypot(node.x - leadX, node.y - leadY);
         maxTrailDist = Math.max(maxTrailDist, dist);
 
@@ -210,7 +243,14 @@ export default function GooeyCursor() {
         if (el) {
           const r = TRAIL_RADII[i];
           const trailScale =
-            hoveredMode === "default" ? clamp(dist / 26, 0.35, 1) : 0.4;
+            hoveredMode === "default"
+              ? clamp(0.75 + dist / 40, 0.75, 1.1)
+              : 0.4;
+          el.style.opacity = visible
+            ? hoveredMode === "default"
+              ? "0.92"
+              : "0"
+            : "0";
           el.style.transform = `translate3d(${(node.x - r).toFixed(2)}px, ${(node.y - r).toFixed(2)}px, 0) scale(${trailScale.toFixed(3)})`;
         }
         leadX = node.x;
@@ -219,7 +259,7 @@ export default function GooeyCursor() {
 
       if (headRef.current) {
         const sx = (1 + stretch) * pressScale;
-        const sy = (1 - stretch * 0.38) * pressScale;
+        const sy = (1 - stretch * 0.34) * pressScale;
         headRef.current.style.width = `${headW.toFixed(1)}px`;
         headRef.current.style.height = `${headH.toFixed(1)}px`;
         headRef.current.style.borderRadius = `${headRadius.toFixed(1)}px`;
@@ -244,8 +284,10 @@ export default function GooeyCursor() {
         headX - targetFrame.targetX,
         headY - targetFrame.targetY
       );
-      const deltaSize = Math.abs(headW - targetFrame.width) + Math.abs(headH - targetFrame.height);
-      if (deltaTarget > 0.2 || deltaSize > 0.3 || maxTrailDist > 0.35 || pressed) {
+      const deltaSize =
+        Math.abs(headW - targetFrame.width) +
+        Math.abs(headH - targetFrame.height);
+      if (deltaTarget > 0.15 || deltaSize > 0.25 || maxTrailDist > 0.3 || pressed) {
         rafId = requestAnimationFrame(tick);
       }
     };
@@ -272,24 +314,7 @@ export default function GooeyCursor() {
         setVisibility(true);
       }
 
-      const resolved = resolveInteractiveTarget(event.target);
-      if (resolved) {
-        if (resolved.element !== hoveredEl) {
-          if (magnetEl && magnetEl !== resolved.element) {
-            clearMagnetElement(magnetEl);
-          }
-          hoveredEl = resolved.element;
-          hoveredMode = resolved.mode;
-          hoveredRadius = parseBorderRadius(resolved.element);
-          magnetEl = resolved.mode === "magnet" ? resolved.element : null;
-        }
-      } else if (hoveredEl) {
-        clearMagnetElement(magnetEl);
-        hoveredEl = null;
-        magnetEl = null;
-        hoveredMode = "default";
-      }
-
+      applyTarget(resolveInteractiveTarget(event.target));
       scheduleTick();
     };
 
@@ -313,9 +338,10 @@ export default function GooeyCursor() {
     };
 
     const onScroll = () => {
-      if (visible && hoveredEl) {
-        scheduleTick();
-      }
+      if (!visible) return;
+      const underPointer = document.elementFromPoint(pointerX, pointerY);
+      applyTarget(resolveInteractiveTarget(underPointer));
+      scheduleTick();
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -345,7 +371,7 @@ export default function GooeyCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[var(--z-toast)] overflow-hidden select-none"
     >
-      {/* Liquid SVG gooey layer */}
+      {/* Liquid SVG gooey metaball layer */}
       <div
         className="absolute inset-0"
         style={{ filter: "url(#gooey-cursor-filter)" }}
@@ -370,7 +396,7 @@ export default function GooeyCursor() {
         />
       </div>
 
-      {/* Crisp outer ring that wraps link boundaries & magnet buttons cleanly */}
+      {/* Crisp outer ring wrapping link boundaries & magnet buttons */}
       <div
         ref={ringRef}
         data-mode="default"
