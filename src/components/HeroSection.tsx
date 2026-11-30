@@ -121,7 +121,9 @@ export default function HeroSection({ payload }: HeroSectionProps) {
               className="hero-enter display mt-6"
               style={{ "--stagger": 1 } as React.CSSProperties}
             >
-              Heet Mehta<span className="text-[var(--accent)]">.</span>
+              <span data-kinetic-heading="" className="inline-block">
+                Heet Mehta<span className="text-[var(--accent)]">.</span>
+              </span>
             </h1>
 
             <p

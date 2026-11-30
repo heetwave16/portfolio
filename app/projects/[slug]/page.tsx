@@ -1,9 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import KineticThumbnail from "@/src/components/KineticThumbnail";
 import Navbar from "@/src/components/Navbar";
 import SiteFooter from "@/src/components/SiteFooter";
 import { ThemeProvider } from "@/src/components/ThemeProvider";
@@ -63,10 +63,10 @@ export default async function CaseStudyPage({
           </Link>
 
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
-            <article className="lg:col-span-8">
+            <article data-kinetic-skew="subtle" className="lg:col-span-8">
               <p className="eyebrow">Case study · {study.repoName}</p>
 
-              <h1 className="h1 mt-4">{study.name}</h1>
+              <h1 data-kinetic-heading="" className="h1 mt-4">{study.name}</h1>
 
               <p className="lead measure mt-4 text-[var(--text-secondary)]">
                 {study.oneLiner}
@@ -103,16 +103,14 @@ export default async function CaseStudyPage({
                 </a>
               </div>
 
-              <div className="frame-corners mt-10">
+              <div className="frame-corners group mt-10" data-kinetic-curtain="">
                 <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)]">
-                  <div className="relative aspect-[16/10] w-full">
-                    <Image
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <KineticThumbnail
                       src={study.screenshot}
                       alt={study.screenshotAlt}
-                      fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 66vw"
-                      className="object-cover object-top"
                     />
                   </div>
                 </div>

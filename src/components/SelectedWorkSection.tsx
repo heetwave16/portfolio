@@ -1,11 +1,10 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import content from "@/src/content/content.json";
 import { SITE_CONFIG } from "@/src/config";
 import { CASE_STUDIES } from "@/src/lib/case-studies";
-import Reveal from "./Reveal";
+import KineticThumbnail from "./KineticThumbnail";
 import SectionHeader from "./SectionHeader";
 
 interface SupportingBuild {
@@ -78,7 +77,12 @@ export default function SelectedWorkSection() {
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {CASE_STUDIES.map((study, index) => (
-            <Reveal key={study.slug} delay={index * 0.06}>
+            <div
+              key={study.slug}
+              data-kinetic-curtain=""
+              data-kinetic-skew=""
+              className="h-full"
+            >
               <article className="group card-interactive relative flex h-full flex-col overflow-hidden">
                 <div className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
                   style={{
@@ -108,21 +112,23 @@ export default function SelectedWorkSection() {
 
                 <Link
                   href={`/projects/${study.slug}`}
+                  data-cursor="default"
                   className="block overflow-hidden border-b border-[var(--border)] bg-[var(--bg-elevated)]"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <Image
+                    <KineticThumbnail
                       src={study.screenshot}
                       alt={study.screenshotAlt}
-                      fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     />
                   </div>
                 </Link>
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--text)]">
+                  <h3
+                    data-kinetic-heading=""
+                    className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--text)]"
+                  >
                     <Link
                       href={`/projects/${study.slug}`}
                       className="transition-colors hover:text-[var(--accent-text)]"
@@ -174,7 +180,7 @@ export default function SelectedWorkSection() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </div>
           ))}
         </div>
 
@@ -188,7 +194,12 @@ export default function SelectedWorkSection() {
 
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
             {SUPPORTING_BUILDS.map((build, idx) => (
-              <Reveal key={build.name} delay={idx * 0.05}>
+              <div
+                key={build.name}
+                data-kinetic-curtain=""
+                data-kinetic-skew="subtle"
+                className="h-full"
+              >
                 <article className="card-interactive flex h-full flex-col justify-between p-5">
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -207,7 +218,10 @@ export default function SelectedWorkSection() {
                       )}
                     </div>
 
-                    <h4 className="mt-3 font-display text-[20px] font-bold tracking-[-0.02em] text-[var(--text)]">
+                    <h4
+                      data-kinetic-heading=""
+                      className="mt-3 font-display text-[20px] font-bold tracking-[-0.02em] text-[var(--text)]"
+                    >
                       {build.name}
                     </h4>
                     <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
@@ -248,7 +262,7 @@ export default function SelectedWorkSection() {
                     </div>
                   </div>
                 </article>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>

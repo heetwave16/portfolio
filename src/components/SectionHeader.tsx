@@ -31,7 +31,7 @@ export default function SectionHeader({
         <p className="eyebrow relative">
           {index} · {label}
         </p>
-        <h2 className="h2 relative mt-4">{title}</h2>
+        <h2 data-kinetic-heading="" className="h2 relative mt-4">{title}</h2>
       </div>
       <div className="flex flex-col gap-4">
         {intro ? <p className="body-copy measure">{intro}</p> : null}

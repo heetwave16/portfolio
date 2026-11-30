@@ -1,5 +1,13 @@
 # Portfolio Status
 
+## 2026-11-30 — Kinetic Scroll Physics, Curtain Reveals & Gooey Cursor (`polish` branch)
+- Created branch `polish` and added a unified `requestAnimationFrame` kinetic runtime (`src/components/KineticRuntime.tsx`, `src/components/KineticScrollController.tsx`) driven by pure physics helpers (`src/lib/kinetic-physics.ts`).
+- **Velocity-Based Scroll Physics**: Configured `Bricolage_Grotesque` in `app/layout.tsx` as a variable font (`opsz`, `wdth`, `wght`) and tied damped scroll velocity to dynamic `skewY`, variable heading `wght`/`wdth` stretching (`700–800`, `100–88`), and GPU-composited RGB chromatic aberration (`#kinetic-rgb-red` + `#kinetic-rgb-cyan` in `src/components/KineticThumbnail.tsx`) that settles cleanly to zero distortion at rest.
+- **Clip-Path Curtain Reveals**: Replaced card reveal fades in `src/components/SelectedWorkSection.tsx` and case study hero media in `app/projects/[slug]/page.tsx` with scroll-scrubbed geometric `clip-path: polygon(...)` wipes and synchronized `1.2x` to `1.0x` inner image scaling.
+- **Elastic Gooey Cursor**: Built `src/components/GooeyCursor.tsx` using a custom SVG filter (`feGaussianBlur` + `feColorMatrix`) with a 5-node liquid metaball trail on fast movement, elastic magnetic snapping onto interactive buttons, and smooth boundary wrapping around links.
+- **Guardrails**: Batched DOM reads before writes with automatic RAF idling when settled, disabled cursor on coarse/touch pointers (`(pointer: fine)` + `(hover: hover)` + `pointerType === "touch"` fallback), and respected `prefers-reduced-motion: reduce` across CSS and JS.
+- Added unit tests in `src/lib/kinetic-physics.test.ts` (49 total tests passing across 9 test files via `bun test src/lib/`). `npx tsc --noEmit`, `npm run lint`, and `npm run build` green.
+
 ## 2026-11-30 — Private GitHub Repo & Vercel Production Deployment
 - Created private GitHub repository `heetwave16/portfolio` and updated local `origin` remote from `heetwave16/heetport` to `https://github.com/heetwave16/portfolio.git`.
 - Removed unsupported `"toolbar": false` key from `vercel.json` (`{}`) so Vercel deployment validation succeeds.
