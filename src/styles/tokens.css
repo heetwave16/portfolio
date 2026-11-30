@@ -1,98 +1,199 @@
+/* ==========================================================================
+   Heet Mehta — design tokens
+   One source of truth for color, type, space, radii, motion, and layering.
+   ========================================================================== */
+
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Plum-tinted OKLCH neutrals (chroma 0.008–0.015; zero pure black/grey) */
-  --bg: oklch(14% 0.015 330);
-  --surface: oklch(19% 0.015 330);
-  --surface-2: oklch(22% 0.014 330);
-  --surface-3: oklch(25% 0.013 330);
+  /* Core surfaces — deep midnight aubergine, never flat grey */
+  --bg: oklch(11.5% 0.025 322);
+  --bg-elevated: oklch(15% 0.024 322);
+  --surface: oklch(18% 0.022 322);
+  --surface-2: oklch(22% 0.021 322);
+  --surface-3: oklch(26% 0.02 322);
 
-  --border: oklch(30% 0.015 330);
-  --border-strong: oklch(42% 0.015 330);
+  /* macOS frosted glass surfaces */
+  --glass-bg: oklch(19% 0.024 322 / 0.56);
+  --glass-bg-hover: oklch(24% 0.024 322 / 0.68);
+  --glass-bg-strong: oklch(14.5% 0.026 322 / 0.78);
+  --glass-header: oklch(22% 0.022 322 / 0.5);
+  --glass-border: oklch(98% 0.005 320 / 0.11);
+  --glass-border-strong: oklch(98% 0.005 320 / 0.2);
+  --glass-highlight: oklch(100% 0 0 / 0.12);
+  --glass-shadow: 0 18px 44px -18px oklch(4% 0.025 320 / 0.65);
 
-  --text: oklch(94% 0.008 340);
-  --text-muted: oklch(75% 0.012 330);
+  /* Text — warm parchment white & soft silver */
+  --text: oklch(95.5% 0.012 95);
+  --text-secondary: oklch(80% 0.014 330);
+  --text-muted: oklch(67% 0.014 330);
 
-  /* Dark-mode accent: light-mode red desaturated ~20% & lightened so it never vibrates */
-  --accent: oklch(62% 0.185 21);
-  --accent-hover: oklch(56% 0.185 21);
-  --accent-soft: oklch(62% 0.185 21 / 0.16);
-  --on-accent: oklch(99% 0.005 20);
+  /* Rules */
+  --border: oklch(27% 0.02 326);
+  --border-strong: oklch(37% 0.022 326);
 
-  --status-green: oklch(72% 0.15 152);
-  --shadow-color: oklch(8% 0.015 330 / 0.42);
+  /* Signal — vermilion scarlet + subtle antique brass warmth */
+  --accent: oklch(63% 0.2 22);
+  --accent-hover: oklch(58% 0.2 22);
+  --accent-text: oklch(75% 0.16 22);
+  --accent-soft: oklch(63% 0.2 22 / 0.14);
+  --on-accent: oklch(99% 0.006 85);
+  --brass: oklch(78% 0.085 78);
 
-  /* Heatmap ramp (plum-tinted neutrals stepping into accent red) */
+  /* Supporting tones */
+  --teal: oklch(31% 0.068 196);
+  --teal-text: oklch(79% 0.07 192);
+  --success: oklch(73% 0.14 152);
+  --warning: oklch(79% 0.12 78);
+
+  /* Inverse band (legacy support) */
+  --inverse-bg: oklch(95.5% 0.013 138);
+  --inverse-text: oklch(18% 0.015 330);
+  --inverse-text-muted: oklch(39% 0.014 330);
+  --inverse-border: oklch(80% 0.014 330);
+
+  /* Heatmap */
   --heat-0: oklch(22% 0.014 330);
   --heat-1: oklch(33% 0.065 16);
   --heat-2: oklch(44% 0.115 18);
   --heat-3: oklch(54% 0.16 20);
-  --heat-4: oklch(62% 0.185 21);
+  --heat-4: oklch(63% 0.19 22);
 
-  /* Typography families */
+  --shadow-color: oklch(8% 0.015 330 / 0.42);
+  --shadow-overlay: 0 32px 96px -24px oklch(4% 0.02 330 / 0.75);
+
+  /* Typography */
   --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
   --font-body: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
 
-  /* Locked type scale */
-  --text-h1: clamp(64px, 11vw, 132px);
-  --text-h2: clamp(34px, 4.2vw, 48px);
-  --text-h3: clamp(22px, 2.5vw, 32px);
-  --text-lead: clamp(20px, 2.1vw, 28px);
-  --text-body: 18px;
-  --text-small: 14px;
-  --text-mono: 12px;
+  --text-display: clamp(3.5rem, 8.5vw, 7rem);
+  --text-h1: clamp(2.75rem, 5vw, 4.5rem);
+  --text-h2: clamp(2rem, 3.4vw, 3rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.6rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --text-mono: 0.6875rem;
 
-  /* Layout & 8pt spacing scale */
-  --container-max: 1200px;
-  --nav-height: 64px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --leading-display: 0.94;
+  --leading-tight: 1.06;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.025em;
+  --tracking-mono: 0.14em;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(72px, 9vw, 128px);
+  --nav-height: 68px;
+
+  /* Space scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Legacy aliases */
+  --space-edge: var(--gutter);
+  --space-section: var(--section-y);
+
+  /* Radii — smooth macOS squircle-inspired geometry */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 9999px;
 
-  /* Motion — one language */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --duration-press: 160ms;
-  --duration-tooltip: 160ms;
-  --duration-panel: 240ms;
-  --duration-exit: 180ms;
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 240ms;
+  --dur-3: 480ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Z-index */
-  --z-nav: 60;
+  /* Legacy motion aliases */
+  --duration-fast: var(--dur-1);
+  --duration-base: var(--dur-2);
+  --duration-slow: var(--dur-3);
+  --duration-press: var(--dur-1);
+  --duration-panel: var(--dur-2);
+  --duration-exit: 180ms;
+  --ease-out-expo: var(--ease-out);
+
+  /* Layers */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-nav: 40;
+  --z-overlay: 60;
+  --z-menu: 70;
   --z-modal: 80;
+  --z-toast: 100;
+  --z-grain: 5;
+  --z-content: 1;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Pale mint/plum tinted light neutrals (chroma 0.008–0.015; zero pure white/grey) */
-  --bg: oklch(95.5% 0.013 138);
-  --surface: oklch(92% 0.013 138);
-  --surface-2: oklch(88.5% 0.013 138);
-  --surface-3: oklch(85% 0.012 138);
+  /* Warm alabaster paper, deep aubergine ink */
+  --bg: oklch(96% 0.014 96);
+  --bg-elevated: oklch(98.5% 0.008 96);
+  --surface: oklch(93.5% 0.014 96);
+  --surface-2: oklch(90% 0.014 96);
+  --surface-3: oklch(86% 0.015 96);
 
-  --border: oklch(80% 0.014 330);
-  --border-strong: oklch(64% 0.015 330);
+  /* macOS light frosted glass */
+  --glass-bg: oklch(99% 0.006 96 / 0.68);
+  --glass-bg-hover: oklch(99.5% 0.004 96 / 0.84);
+  --glass-bg-strong: oklch(98% 0.008 96 / 0.84);
+  --glass-header: oklch(95% 0.01 96 / 0.58);
+  --glass-border: oklch(20% 0.025 322 / 0.1);
+  --glass-border-strong: oklch(20% 0.025 322 / 0.18);
+  --glass-highlight: oklch(100% 0 0 / 0.82);
+  --glass-shadow: 0 18px 42px -18px oklch(22% 0.025 322 / 0.14);
 
-  --text: oklch(18% 0.015 330);
-  --text-muted: oklch(39% 0.014 330);
+  --text: oklch(19% 0.028 326);
+  --text-secondary: oklch(34% 0.02 326);
+  --text-muted: oklch(45% 0.016 326);
 
-  /* Saturated editorial crimson for light canvas */
-  --accent: oklch(52% 0.23 22);
-  --accent-hover: oklch(46% 0.23 22);
-  --accent-soft: oklch(52% 0.23 22 / 0.12);
-  --on-accent: oklch(99% 0.005 20);
+  --border: oklch(83% 0.016 96);
+  --border-strong: oklch(69% 0.018 326);
 
-  --status-green: oklch(53% 0.15 150);
-  --shadow-color: oklch(22% 0.015 330 / 0.1);
+  --accent: oklch(51% 0.22 22);
+  --accent-hover: oklch(45% 0.22 22);
+  --accent-text: oklch(46% 0.21 22);
+  --accent-soft: oklch(51% 0.22 22 / 0.1);
+  --on-accent: oklch(99% 0.005 85);
+  --brass: oklch(48% 0.09 72);
 
-  /* Heatmap ramp (light mode) */
-  --heat-0: oklch(88% 0.012 138);
+  --teal: oklch(90% 0.028 195);
+  --teal-text: oklch(36% 0.07 196);
+  --success: oklch(47% 0.13 150);
+  --warning: oklch(54% 0.12 75);
+
+  --inverse-bg: oklch(13.5% 0.018 330);
+  --inverse-text: oklch(95% 0.008 340);
+  --inverse-text-muted: oklch(72% 0.012 330);
+  --inverse-border: oklch(32% 0.015 330);
+
+  --heat-0: oklch(88% 0.012 120);
   --heat-1: oklch(78% 0.075 20);
   --heat-2: oklch(68% 0.14 21);
   --heat-3: oklch(58% 0.195 22);
   --heat-4: oklch(48% 0.22 22);
+
+  --shadow-color: oklch(22% 0.015 330 / 0.1);
+  --shadow-overlay: 0 32px 96px -24px oklch(22% 0.02 330 / 0.22);
 }

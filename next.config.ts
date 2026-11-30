@@ -15,16 +15,9 @@ export default function nextConfig(phase: string): NextConfig {
     typescript: {
       ignoreBuildErrors: false,
     },
-    // Allow access to remote image placeholder.
+    // All imagery is served locally from /public.
     images: {
-      remotePatterns: [
-        {
-          protocol: 'https',
-          hostname: 'picsum.photos',
-          port: '',
-          pathname: '/**', // This allows any path under the hostname
-        },
-      ],
+      remotePatterns: [],
     },
     output: 'standalone',
     transpilePackages: ['motion'],

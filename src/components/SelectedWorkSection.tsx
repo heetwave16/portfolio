@@ -1,291 +1,257 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Github, Maximize2 } from "lucide-react";
-import { getCaseStudyByRepoName } from "@/src/lib/case-studies";
-import type { ProjectCardModel } from "@/src/types/portfolio";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import content from "@/src/content/content.json";
+import { SITE_CONFIG } from "@/src/config";
+import { CASE_STUDIES } from "@/src/lib/case-studies";
+import Reveal from "./Reveal";
+import SectionHeader from "./SectionHeader";
 
-interface SelectedWorkSectionProps {
-  projects: ProjectCardModel[];
-  onSelectProject: (project: ProjectCardModel) => void;
+interface SupportingBuild {
+  name: string;
+  category: string;
+  summary: string;
+  stack: readonly string[];
+  githubUrl: string;
+  liveUrl?: string;
 }
 
-const FLAGSHIP_ORDER = ["hackstack", "slate_vision-cli", "snugg"];
+const SUPPORTING_BUILDS: SupportingBuild[] = [
+  {
+    name: "Snugg",
+    category: "Full-Stack Web",
+    summary:
+      "Full-stack TanStack Start and Supabase app. Rebuilt the mobile design system and navigation; authored 5 of 6 commits.",
+    stack: ["TanStack Start", "Supabase", "Radix UI"],
+    githubUrl: "https://github.com/heetwave16/Snugg",
+  },
+  {
+    name: "WordCanvas3D",
+    category: "AI Visualization",
+    summary:
+      "Browser tool that visualises how text is tokenised and mapped into 2D and 3D embedding space.",
+    stack: ["JavaScript", "Embeddings", "Canvas"],
+    githubUrl: "https://github.com/heetwave16/WordCanvas3D",
+    liveUrl: "https://wordcanvas3d.vercel.app",
+  },
+  {
+    name: "Filee",
+    category: "Local Utility",
+    summary:
+      "Offline-first file converter covering 255 formats through drag and drop, with no upload step.",
+    stack: ["Web", "File APIs"],
+    githubUrl: "https://github.com/heetwave16/Filee",
+    liveUrl: "https://filee.sh",
+  },
+  {
+    name: "Py Game Vault",
+    category: "Core Systems",
+    summary:
+      "Snake and Tetris written from scratch to practise fixed-timestep loops, rotation matrices, and collision math.",
+    stack: ["Python 3", "State machines"],
+    githubUrl: "https://github.com/heetwave16/py_game_vault",
+  },
+];
 
-export default function SelectedWorkSection({
-  projects,
-  onSelectProject,
-}: SelectedWorkSectionProps) {
-  const byId = new Map(projects.map((p) => [p.id.toLowerCase(), p]));
-
-  const flagships = FLAGSHIP_ORDER.map((key) => byId.get(key)).filter(
-    (p): p is ProjectCardModel => Boolean(p)
-  );
-
-  const flagshipIds = new Set(flagships.map((p) => p.id.toLowerCase()));
-  const moreBuilds = projects.filter((p) => !flagshipIds.has(p.id.toLowerCase()));
-
+export default function SelectedWorkSection() {
   return (
-    <section
-      id="projects"
-      aria-labelledby="selected-work-heading"
-      data-testid="selected-work-section"
-      className="border-b border-[var(--border)] bg-[var(--bg)] py-16 lg:py-24"
-    >
-      <div className="site-container">
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col gap-3 md:mb-16 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="type-mono-label mb-3 text-[var(--accent)]">
-              01 · Selected Work
-            </p>
-            <h2 id="selected-work-heading" className="type-h2 text-[var(--text)]">
-              Shipped systems.
-            </h2>
-          </div>
-          <p className="max-w-[44ch] text-[16px] text-[var(--text-muted)]">
-            Three flagship builds followed by smaller experiments. Click any project to inspect full architecture, stack, and live links.
-          </p>
-        </div>
+    <section id="projects" className="section">
+      <div className="site-wrap">
+        <SectionHeader
+          index="04"
+          label="Projects"
+          title={content.projects.heading}
+          intro={content.projects.subtitle}
+          aside={
+            <a
+              href={`${SITE_CONFIG.githubUrl}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link text-[12px]"
+            >
+              All repositories
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
+          }
+        />
 
-        {/* Tier 1: Flagship Alternating Rows */}
-        <div className="space-y-12 lg:space-y-16">
-          {flagships.map((project, index) => {
-            const caseStudy = getCaseStudyByRepoName(project.repoName);
-            const reverseDesktop = index % 2 === 1;
-            const chips = (
-              project.techStack.length > 0
-                ? project.techStack
-                : project.languages.map((l) => l.name)
-            ).slice(0, 4);
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {CASE_STUDIES.map((study, index) => (
+            <Reveal key={study.slug} delay={index * 0.06}>
+              <article className="group card-interactive relative flex h-full flex-col overflow-hidden">
+                <div className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
+                  style={{
+                    borderColor: "var(--glass-border-strong)",
+                    background: "var(--glass-bg-strong)",
+                    backdropFilter: "blur(16px) saturate(165%)",
+                    WebkitBackdropFilter: "blur(16px) saturate(165%)",
+                  }}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex items-center gap-1" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full transition-opacity group-hover:opacity-100 opacity-70" style={{ background: "#FF5F57" }} />
+                      <span className="h-2.5 w-2.5 rounded-full transition-opacity group-hover:opacity-100 opacity-70" style={{ background: "#FFBD2E" }} />
+                      <span className="h-2.5 w-2.5 rounded-full transition-opacity group-hover:opacity-100 opacity-70" style={{ background: "#28C840" }} />
+                    </span>
+                    <span className="mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-text)]">
+                      Case study {String(index + 1).padStart(2, "0")} · {study.repoName}
+                    </span>
+                  </div>
+                  {study.liveUrl ? (
+                    <span className="mono flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[var(--success)]">
+                      <span className="status-dot" aria-hidden="true" />
+                      Live
+                    </span>
+                  ) : null}
+                </div>
 
-            return (
-              <article
-                key={project.id}
-                data-testid={`flagship-card-${project.id}`}
-                className="card-surface overflow-hidden p-5 sm:p-6 lg:p-8"
-              >
-                <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
-                  {/* Screenshot Column */}
-                  <div
-                    className={`lg:col-span-7 ${
-                      reverseDesktop ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      aria-label={`Inspect full details for ${project.title}`}
-                      className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-2)] text-left transition-colors hover:border-[var(--border-strong)]"
+                <Link
+                  href={`/projects/${study.slug}`}
+                  className="block overflow-hidden border-b border-[var(--border)] bg-[var(--bg-elevated)]"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={study.screenshot}
+                      alt={study.screenshotAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </Link>
+
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--text)]">
+                    <Link
+                      href={`/projects/${study.slug}`}
+                      className="transition-colors hover:text-[var(--accent-text)]"
                     >
-                      {project.image ? (
-                        <Image
-                          src={project.image}
-                          alt={`${project.title} application screenshot`}
-                          fill
-                          sizes="(max-width: 1024px) 92vw, 56vw"
-                          referrerPolicy="no-referrer"
-                          className="object-cover object-top"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center p-6 text-sm text-[var(--text-muted)]">
-                          {project.title}
-                        </div>
-                      )}
-                      <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg)]/90 px-2.5 py-1 font-mono-data text-[11px] uppercase tracking-[0.12em] text-[var(--text)] opacity-90 transition-opacity group-hover:opacity-100">
-                        <Maximize2 className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-                        <span>Details</span>
+                      {study.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+                    {study.oneLiner}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {study.stack.map((item) => (
+                      <span key={item} className="chip">
+                        {item}
                       </span>
-                    </button>
+                    ))}
                   </div>
 
-                  {/* Content Column */}
-                  <div
-                    className={`flex flex-col items-start lg:col-span-5 ${
-                      reverseDesktop ? "lg:order-1" : "lg:order-2"
-                    }`}
-                  >
-                    <p className="type-mono-label mb-2 text-[var(--text-muted)]">
-                      0{index + 1} · {project.category}
-                    </p>
-
-                    <h3 className="type-h3 mb-3 text-[var(--text)]">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project)}
-                        className="text-left transition-colors hover:text-[var(--accent)]"
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-5 mt-6">
+                    <Link
+                      href={`/projects/${study.slug}`}
+                      className="link text-[13px] text-[var(--accent-text)]"
+                    >
+                      Read case study
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    {study.liveUrl ? (
+                      <a
+                        href={study.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link text-[13px]"
                       >
-                        {project.title}
-                      </button>
-                    </h3>
-
-                    <p className="mb-5 text-[16px] leading-relaxed text-[var(--text-muted)]">
-                      {project.pitch}
-                    </p>
-
-                    {/* 3-4 compact non-interactive mono stack chips */}
-                    <ul className="mb-6 flex flex-wrap gap-2" aria-label="Technology stack">
-                      {chips.map((chip) => (
-                        <li
-                          key={chip}
-                          className="font-mono-data rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[12px] text-[var(--text-muted)]"
-                        >
-                          {chip}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Actions */}
-                    <div className="flex flex-wrap items-center gap-3">
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-secondary"
-                        >
-                          <span>Live Demo</span>
-                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => onSelectProject(project)}
-                          className="btn-secondary"
-                        >
-                          <span>Inspect Build</span>
-                          <Maximize2 className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      )}
-
-                      {caseStudy ? (
-                        <Link
-                          href={`/projects/${caseStudy.slug}`}
-                          className="btn-text"
-                          data-testid={`case-study-link-${caseStudy.slug}`}
-                        >
-                          <span className="btn-text-label">Case Study</span>
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      ) : (
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-text"
-                        >
-                          <span className="btn-text-label">GitHub</span>
-                          <Github className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      )}
-
-                      {caseStudy && (
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} source on GitHub`}
-                          className="btn-icon"
-                        >
-                          <Github className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
+                        Live
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    <a
+                      href={study.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link text-[13px]"
+                      aria-label={`${study.name} on GitHub`}
+                    >
+                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                      GitHub
+                    </a>
                   </div>
                 </div>
               </article>
-            );
-          })}
+            </Reveal>
+          ))}
         </div>
 
-        {/* Tier 2: More Builds */}
-        {moreBuilds.length > 0 && (
-          <div className="mt-14 lg:mt-16">
-            <h3 className="type-mono-label mb-4 text-[var(--text-muted)]">
-              More Builds
-            </h3>
-            <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-              {moreBuilds.map((project) => {
-                const chips = (
-                  project.techStack.length > 0
-                    ? project.techStack
-                    : project.languages.map((l) => l.name)
-                ).slice(0, 3);
+        <div className="mt-16">
+          <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border-strong)] pb-3">
+            <h3 className="type-mono-label text-[var(--text)]">Supporting builds</h3>
+            <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              Smaller, still real
+            </span>
+          </div>
 
-                return (
-                  <div
-                    key={project.id}
-                    data-testid={`more-build-row-${project.id}`}
-                    className="flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between"
-                  >
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => onSelectProject(project)}
-                          className="text-left text-[20px] font-semibold tracking-[-0.015em] text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-                        >
-                          {project.title}
-                        </button>
-                        <span className="font-mono-data text-[12px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                          {project.category}
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {SUPPORTING_BUILDS.map((build, idx) => (
+              <Reveal key={build.name} delay={idx * 0.05}>
+                <article className="card-interactive flex h-full flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent-text)]">
+                        {String(idx + 3).padStart(2, "0")} · {build.category}
+                      </span>
+                      {build.liveUrl ? (
+                        <span className="mono flex items-center gap-1.5 text-[10px] uppercase tracking-[0.1em] text-[var(--success)]">
+                          <span className="status-dot" aria-hidden="true" />
+                          Live
                         </span>
-                      </div>
-                      <p className="max-w-[66ch] text-[15px] text-[var(--text-muted)]">
-                        {project.pitch}
-                      </p>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {chips.map((chip) => (
-                          <span
-                            key={chip}
-                            className="font-mono-data rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--text-muted)]"
-                          >
-                            {chip}
-                          </span>
-                        ))}
-                      </div>
+                      ) : (
+                        <span className="mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                          Source
+                        </span>
+                      )}
                     </div>
 
-                    <div className="flex shrink-0 flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project)}
-                        className="btn-text"
-                      >
-                        <span className="btn-text-label">Details</span>
-                        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
+                    <h4 className="mt-3 font-display text-[20px] font-bold tracking-[-0.02em] text-[var(--text)]">
+                      {build.name}
+                    </h4>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                      {build.summary}
+                    </p>
+                  </div>
 
-                      {project.liveUrl && (
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {build.stack.map((tech) => (
+                        <span key={tech} className="chip !py-1 !text-[10px]">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                      {build.liveUrl ? (
                         <a
-                          href={project.liveUrl}
+                          href={build.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-text"
+                          className="link-underline text-[12px]"
                         >
-                          <span className="btn-text-label">Live</span>
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          Live
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                         </a>
-                      )}
-
+                      ) : null}
                       <a
-                        href={project.url}
+                        href={build.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-text"
+                        className="link-underline text-[12px]"
                       >
-                        <span className="btn-text-label">Code</span>
-                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                        GitHub
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                       </a>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

@@ -1,425 +1,571 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import {
-  Menu,
-  X,
   ArrowUpRight,
   FileDown,
-  Mail,
-  Sun,
-  Moon,
   Github,
   Linkedin,
+  Mail,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  X,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/src/config";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import {
-  activateAnchorOnSpace,
-  getFocusableElements,
-  getNextRovingIndex,
-} from "@/src/lib/keyboard";
-import { useLenisScroll, useTheme } from "./ShellProviders";
+import { getFocusableElements } from "@/src/lib/keyboard";
+import { useTheme } from "./ThemeProvider";
 
-const SECTION_LINKS = [
-  { index: "01", label: "Intro", href: "#top", id: "top" },
-  { index: "02", label: "About", href: "#about", id: "about" },
-  { index: "03", label: "What I Build", href: "#what-i-build", id: "what-i-build" },
-  { index: "04", label: "Skills & Open Source", href: "#open-source", id: "open-source" },
-  { index: "05", label: "Projects", href: "#projects", id: "projects" },
-  { index: "06", label: "GitHub Pulse", href: "#pulse", id: "pulse" },
-  { index: "07", label: "Education", href: "#education", id: "education" },
-  { index: "08", label: "Contact", href: "#contact", id: "contact" },
-];
+const SECTIONS = [
+  { index: "01", label: "About", href: "#about" },
+  { index: "02", label: "Skills", href: "#skills" },
+  { index: "03", label: "Open Source", href: "#open-source" },
+  { index: "04", label: "Projects", href: "#projects" },
+  { index: "05", label: "Education", href: "#education" },
+  { index: "06", label: "Contact", href: "#contact" },
+] as const;
 
-const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const CASE_STUDY_LINKS = [
+  { index: "CS01", label: "HackStack Case Study", href: "/projects/hackstack" },
+  { index: "CS02", label: "Slate Vision CLI Case Study", href: "/projects/slate-vision-cli" },
+] as const;
 
-export default function Navbar() {
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+interface NavbarProps {
+  isHome?: boolean;
+}
+
+export default function Navbar({ isHome = true }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  const [activeSectionId, setActiveSectionId] = useState<string>("top");
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState<string>("top");
+  const [progress, setProgress] = useState(0);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const pendingFocusTargetRef = useRef<"first" | "last" | null>(null);
-  const reducedMotion = useReducedMotion();
-  const { scrollToAnchor, scrollToTop } = useLenisScroll();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const reduced = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
 
-  // Track currently visible section via IntersectionObserver for active nav indicator
+  const hrefFor = useCallback(
+    (hash: string) => (isHome ? hash : `/${hash}`),
+    [isHome]
+  );
+
   useEffect(() => {
-    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
-    const observedIds = SECTION_LINKS.map((s) => s.id);
-    const elements = observedIds
+    let frame = 0;
+    const updateProgress = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      setProgress(ratio);
+      if (isHome && window.scrollY < 100) {
+        setActive("top");
+      }
+    };
+
+    const onScroll = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!isHome || typeof IntersectionObserver === "undefined") return;
+    const ids = ["top", ...SECTIONS.map((s) => s.href.slice(1))];
+    const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
-
     if (elements.length === 0) return;
 
     const visibility = new Map<string, number>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          visibility.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          visibility.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0
+          );
         }
-        let bestId = "top";
-        let bestScore = -1;
-        for (const id of observedIds) {
-          const score = visibility.get(id) ?? 0;
-          if (score > bestScore && score > 0) {
-            bestScore = score;
-            bestId = id;
+        if (window.scrollY < 100) {
+          setActive("top");
+          return;
+        }
+        let best = "top";
+        let score = -1;
+        for (const id of ids) {
+          const value = visibility.get(id) ?? 0;
+          if (value > score && value > 0) {
+            score = value;
+            best = id;
           }
         }
-        if (bestScore > 0) {
-          setActiveSectionId(bestId);
-        }
+        if (score > 0) setActive(best);
       },
-      {
-        rootMargin: "-18% 0px -48% 0px",
-        threshold: [0, 0.15, 0.35, 0.6],
-      }
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.2, 0.5] }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   const closeMenu = useCallback((restoreFocus = false) => {
     setOpen(false);
+    setQuery("");
     if (restoreFocus) {
-      requestAnimationFrame(() => {
-        triggerRef.current?.focus();
-      });
+      requestAnimationFrame(() => triggerRef.current?.focus());
     }
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-
-    const targetEdge = pendingFocusTargetRef.current;
-    pendingFocusTargetRef.current = null;
-    const rafId = requestAnimationFrame(() => {
-      const items = getFocusableElements(menuRef.current);
-      if (items.length === 0) return;
-      if (targetEdge === "last") {
-        items[items.length - 1].focus();
-      } else {
-        items[0].focus();
+    const onGlobalKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen((prev) => {
+          if (prev) {
+            setQuery("");
+            return false;
+          }
+          return true;
+        });
       }
+    };
+    window.addEventListener("keydown", onGlobalKey);
+    return () => window.removeEventListener("keydown", onGlobalKey);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const raf = requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
     });
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
         closeMenu(true);
         return;
       }
-
-      // Focus trap inside open menu panel
-      if (e.key === "Tab" && menuRef.current) {
-        const items = getFocusableElements(menuRef.current);
-        if (items.length === 0) return;
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+      if (event.key !== "Tab" || !menuRef.current) return;
+      const items = getFocusableElements(menuRef.current);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("keydown", handleKeyDown);
+      cancelAnimationFrame(raf);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [open, closeMenu]);
 
-  const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      if (!open) {
-        pendingFocusTargetRef.current = "first";
-        setOpen(true);
-      } else {
-        const items = getFocusableElements(menuRef.current);
-        items[0]?.focus();
-      }
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      if (!open) {
-        pendingFocusTargetRef.current = "last";
-        setOpen(true);
-      } else {
-        const items = getFocusableElements(menuRef.current);
-        items[items.length - 1]?.focus();
-      }
-    }
-  };
+  const filteredSections = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return SECTIONS;
+    return SECTIONS.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) || item.index.toLowerCase().includes(q)
+    );
+  }, [query]);
 
-  const handleMenuKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const items = getFocusableElements(menuRef.current);
-    if (items.length === 0) return;
-    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-    const nextIndex = getNextRovingIndex(currentIndex, items.length, e.key, "vertical");
-    if (nextIndex !== null) {
-      e.preventDefault();
-      items[nextIndex]?.focus();
-    }
-  };
-
-  const handleAnchorLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-    closeOverlay = false
-  ) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    if (closeOverlay) {
-      setOpen(false);
-    }
-    if (href === "#top") {
-      scrollToTop();
-      return;
-    }
-    scrollToAnchor(href, { focusTarget: true, updateHistory: true });
-  };
-
-  const activeSection = SECTION_LINKS.find((s) => s.id === activeSectionId) ?? SECTION_LINKS[0];
+  const filteredCaseStudies = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return CASE_STUDY_LINKS;
+    return CASE_STUDY_LINKS.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) || item.index.toLowerCase().includes(q)
+    );
+  }, [query]);
 
   return (
     <>
       <header
-        data-testid="site-navbar"
-        style={{ backgroundColor: "var(--bg)" }}
-        className="fixed top-0 right-0 left-0 z-[var(--z-nav)] h-[var(--nav-height)] border-b border-[var(--border)] transition-colors duration-200"
+        className="fixed inset-x-0 top-0 z-[var(--z-nav)] h-[var(--nav-height)]"
+        style={{
+          background: "var(--glass-header)",
+          backdropFilter: "blur(32px) saturate(195%)",
+          WebkitBackdropFilter: "blur(32px) saturate(195%)",
+          borderBottom: "1px solid var(--glass-border)",
+          boxShadow: "0 1px 0 var(--glass-highlight), 0 4px 24px -4px oklch(4% 0.025 320 / 0.18)",
+        }}
       >
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-[var(--space-edge)]">
-          {/* Left: Monogram + Active Section Indicator */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="#top"
-              onClick={(e) => handleAnchorLinkClick(e, "#top")}
-              onKeyDown={activateAnchorOnSpace}
-              className="font-mono-data inline-flex items-center gap-2 rounded-[var(--radius-sm)] text-sm font-semibold tracking-[var(--tracking-mono)] text-[var(--text)] transition-colors hover:text-[var(--accent)] whitespace-nowrap shrink-0"
-              aria-label="Back to top"
+        <div className="site-wrap flex h-full items-center justify-between gap-4">
+          <Link
+            href={hrefFor("#top")}
+            className="flex min-w-0 items-center gap-3"
+            aria-label="Heet Mehta — back to top"
+          >
+            <span className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center text-[11px] font-bold tracking-[0.08em] text-[var(--text)]"
+              style={{
+                borderRadius: "var(--radius-sm)",
+                border: "1px solid var(--glass-border-strong)",
+                background: "var(--glass-bg-strong)",
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
+                boxShadow: "inset 0 1px 0 var(--glass-highlight)",
+              }}
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] text-xs font-bold text-[var(--text)]">
-                H<span className="text-[var(--accent)]">M</span>
-              </span>
+              HM
+              <span className="absolute -right-[3px] -top-[3px] h-[6px] w-[6px] rounded-full bg-[var(--accent)]" />
+            </span>
+            <span className="font-display hidden truncate text-[17px] font-bold tracking-[-0.02em] text-[var(--text)] sm:block">
+              Heet Mehta
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-0.5 lg:flex"
+          >
+            {SECTIONS.map((item) => {
+              const target = hrefFor(item.href);
+              const isActive = isHome && active === item.href.slice(1);
+              const content = (
+                <>
+                  <span className="mono mr-1.5 text-[10px] text-[var(--text-muted)]">
+                    {item.index}
+                  </span>
+                  <span>{item.label}</span>
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
+                      aria-hidden="true"
+                      className="absolute bottom-[4px] left-[10px] right-[10px] h-[1.5px] bg-[var(--accent)]"
+                    />
+                  ) : null}
+                </>
+              );
+
+              return isHome ? (
+                <a
+                  key={item.href}
+                  href={target}
+                  className="nav-link"
+                  data-active={isActive}
+                >
+                  {content}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={target}
+                  className="nav-link"
+                  data-active={false}
+                >
+                  {content}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={SITE_CONFIG.resumePath}
+              download="Heet-Mehta-Resume.pdf"
+              className="btn btn-secondary hidden !min-h-[40px] !px-3.5 sm:inline-flex"
+            >
+              <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+              Resume
             </a>
 
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px bg-[var(--border)] md:inline-block"
-            />
-
-            <span
-              data-testid="nav-active-section"
-              className="font-mono-data hidden items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)] md:inline-flex"
-            >
-              <span className="text-[var(--accent)] tabular-nums">{activeSection.index}</span>
-              <span>{activeSection.label}</span>
-            </span>
-          </div>
-
-          {/* Center: Name */}
-          <a
-            href="#top"
-            onClick={(e) => handleAnchorLinkClick(e, "#top")}
-            onKeyDown={activateAnchorOnSpace}
-            className="font-display rounded-[var(--radius-sm)] px-1 text-base font-bold tracking-tight text-[var(--text)] whitespace-nowrap shrink-0 transition-colors hover:text-[var(--accent)] sm:text-lg"
-          >
-            {SITE_CONFIG.fullName}
-          </a>
-
-          {/* Right: Theme toggle + MENU button */}
-          <div className="relative flex items-center gap-2 shrink-0">
             <button
               type="button"
-              data-testid="theme-toggle"
               onClick={toggleTheme}
               aria-pressed={theme === "light"}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="font-mono-data inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium tracking-[var(--tracking-mono)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-2)] whitespace-nowrap shrink-0 cursor-pointer sm:px-3"
+              aria-label={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+              title={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+              className="btn-icon !h-[40px] !w-[40px] overflow-hidden"
             >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4 text-[var(--text)]" aria-hidden="true" />
-              ) : (
-                <Moon className="h-4 w-4 text-[var(--text)]" aria-hidden="true" />
-              )}
-              <span className="hidden sm:inline">{theme === "dark" ? "LIGHT" : "DARK"}</span>
+              <AnimatePresence mode="wait" initial={false}>
+                {theme === "dark" ? (
+                  <motion.span
+                    key="sun"
+                    initial={reduced ? { opacity: 1 } : { rotate: -45, opacity: 0, scale: 0.75 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={reduced ? { opacity: 0 } : { rotate: 45, opacity: 0, scale: 0.75 }}
+                    transition={{ duration: reduced ? 0 : 0.16, ease: EASE }}
+                    className="inline-flex"
+                  >
+                    <Sun className="h-4 w-4" aria-hidden="true" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="moon"
+                    initial={reduced ? { opacity: 1 } : { rotate: 45, opacity: 0, scale: 0.75 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={reduced ? { opacity: 0 } : { rotate: -45, opacity: 0, scale: 0.75 }}
+                    transition={{ duration: reduced ? 0 : 0.16, ease: EASE }}
+                    className="inline-flex"
+                  >
+                    <Moon className="h-4 w-4" aria-hidden="true" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
 
             <button
               ref={triggerRef}
               type="button"
-              data-testid="menu-toggle"
-              onClick={() => {
-                if (!open) {
-                  pendingFocusTargetRef.current = "first";
-                }
-                setOpen((prev) => !prev);
-              }}
-              onKeyDown={handleTriggerKeyDown}
+              onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-haspopup="dialog"
-              aria-controls="site-menu-dropdown"
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              className="font-mono-data inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium tracking-[var(--tracking-mono)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-2)] whitespace-nowrap shrink-0 cursor-pointer sm:px-4"
+              aria-controls="site-menu"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu (Cmd+K)"}
+              className="btn btn-secondary !min-h-[40px] !gap-2 !px-3"
             >
-              <span>{open ? "CLOSE" : "MENU"}</span>
-              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              <span className="hidden sm:inline">Index</span>
+              <kbd className="mono hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[9px] text-[var(--text-muted)] md:inline">
+                ⌘K
+              </kbd>
+              {open ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[var(--accent)]"
+          style={{
+            transform: `scaleX(${progress})`,
+            opacity: progress > 0.01 ? 0.9 : 0,
+          }}
+        />
       </header>
 
-      {/* Right-side overlay panel (full-screen on mobile) with staggered links + focus trap */}
       <AnimatePresence>
         {open && (
           <div className="fixed inset-0 z-[var(--z-menu)] flex justify-end">
-            {/* Backdrop */}
-            <motion.div
-              aria-hidden="true"
+            <motion.button
+              type="button"
+              aria-label="Close navigation menu"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.25 }}
+              transition={{ duration: reduced ? 0 : 0.2 }}
               onClick={() => closeMenu(true)}
-              className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
             />
 
-            {/* Slide-over panel */}
             <motion.div
-              id="site-menu-dropdown"
+              id="site-menu"
               ref={menuRef}
               role="dialog"
               aria-modal="true"
-              aria-label="Site navigation"
-              onKeyDown={handleMenuKeyDown}
-              initial={reducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 32 }}
-              transition={{ duration: reducedMotion ? 0 : 0.35, ease: EDITORIAL_EASE }}
-              style={{ backgroundColor: "var(--bg)" }}
-              className="relative z-10 flex h-full w-full flex-col justify-between overflow-y-auto border-l border-[var(--border-strong)] p-6 shadow-2xl sm:max-w-[420px] sm:p-8"
+              aria-label="Site index"
+              initial={reduced ? { opacity: 1 } : { x: 40, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={reduced ? { opacity: 0 } : { x: 32, opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.3, ease: EASE }}
+              className="relative z-10 flex h-full w-full max-w-[440px] flex-col justify-between overflow-y-auto p-6 shadow-2xl sm:p-8"
+              style={{
+                background: "var(--glass-bg-strong)",
+                backdropFilter: "blur(36px) saturate(200%)",
+                WebkitBackdropFilter: "blur(36px) saturate(200%)",
+                borderLeft: "1px solid var(--glass-border-strong)",
+                boxShadow: "inset 1px 0 0 var(--glass-highlight), -24px 0 60px -12px oklch(4% 0.025 320 / 0.3)",
+              }}
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-5">
-                  <span className="font-mono-data text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-                    PORTFOLIO INDEX
+                  <span className="eyebrow !text-[var(--accent-text)]">
+                    Portfolio index
                   </span>
                   <button
                     type="button"
                     onClick={() => closeMenu(true)}
-                    className="font-mono-data inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[var(--text)] transition-colors hover:border-[var(--accent)] cursor-pointer"
+                    className="btn-icon !h-[38px] !w-[38px]"
+                    aria-label="Close menu"
                   >
-                    <span>CLOSE</span>
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
 
-                <nav aria-label="Section navigation" className="mt-4 flex flex-col">
-                  {SECTION_LINKS.map((item, idx) => {
-                    const isActive = activeSectionId === item.id;
+                <div className="relative mt-4">
+                  <Search
+                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    ref={searchInputRef}
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Jump to section or case study…"
+                    aria-label="Filter sections and case studies"
+                    className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                  />
+                </div>
+
+                <nav aria-label="All sections" className="mt-4">
+                  {filteredSections.map((item, idx) => {
+                    const target = hrefFor(item.href);
+                    const rowClass =
+                      "group flex min-h-[54px] items-center justify-between gap-4 border-b border-[var(--border)] py-2.5 transition-colors hover:text-[var(--accent-text)]";
+                    const inner = (
+                      <>
+                        <span className="flex items-baseline gap-3">
+                          <span className="mono text-[11px] text-[var(--accent-text)]">
+                            {item.index}
+                          </span>
+                          <span className="font-display text-[24px] font-bold tracking-[-0.03em]">
+                            {item.label}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent-text)]"
+                          aria-hidden="true"
+                        />
+                      </>
+                    );
+
                     return (
-                      <motion.a
+                      <motion.div
                         key={item.href}
-                        href={item.href}
-                        aria-current={isActive ? "location" : undefined}
-                        onClick={(e) => handleAnchorLinkClick(e, item.href, true)}
-                        onKeyDown={activateAnchorOnSpace}
-                        initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={reduced ? false : { opacity: 0, x: 14 }}
+                        animate={{ opacity: 1, x: 0 }}
                         transition={{
-                          duration: reducedMotion ? 0 : 0.42,
-                          delay: reducedMotion ? 0 : idx * 0.06,
-                          ease: EDITORIAL_EASE,
+                          duration: reduced ? 0 : 0.24,
+                          delay: reduced ? 0 : idx * 0.03,
+                          ease: EASE,
                         }}
-                        className={`group flex min-h-[48px] items-center justify-between border-b border-[var(--border)] py-3 transition-colors ${
-                          isActive
-                            ? "text-[var(--accent)]"
-                            : "text-[var(--text)] hover:text-[var(--accent)]"
-                        }`}
                       >
-                        <span className="font-display text-xl font-semibold tracking-tight">
-                          {item.label}
-                        </span>
-                        <span
-                          className={`font-mono-data text-xs tabular-nums transition-transform duration-200 group-hover:translate-x-0.5 ${
-                            isActive ? "font-bold text-[var(--accent)]" : "text-[var(--text-muted)]"
-                          }`}
-                        >
-                          {item.index}
-                        </span>
-                      </motion.a>
+                        {isHome ? (
+                          <a
+                            href={target}
+                            onClick={() => closeMenu(false)}
+                            className={rowClass}
+                          >
+                            {inner}
+                          </a>
+                        ) : (
+                          <Link
+                            href={target}
+                            onClick={() => closeMenu(false)}
+                            className={rowClass}
+                          >
+                            {inner}
+                          </Link>
+                        )}
+                      </motion.div>
                     );
                   })}
+
+                  {filteredCaseStudies.length > 0 ? (
+                    <div className="mt-5">
+                      <p className="mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                        Documented case studies
+                      </p>
+                      <div className="mt-2">
+                        {filteredCaseStudies.map((study) => (
+                          <Link
+                            key={study.href}
+                            href={study.href}
+                            onClick={() => closeMenu(false)}
+                            className="group flex min-h-[44px] items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-[14px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="mono text-[10px] text-[var(--accent-text)]">
+                                {study.index}
+                              </span>
+                              <span>{study.label}</span>
+                            </span>
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-text)]"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {filteredSections.length === 0 && filteredCaseStudies.length === 0 ? (
+                    <p className="py-6 text-[13px] text-[var(--text-muted)]">
+                      No matching sections for &ldquo;{query}&rdquo;.
+                    </p>
+                  ) : null}
                 </nav>
               </div>
 
-              {/* Bottom fast-reach actions */}
-              <div className="mt-8 flex flex-col gap-3 border-t border-[var(--border)] pt-6">
-                <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                  Internships · GSoC · Hackathons
+              <div className="mt-8 border-t border-[var(--border)] pt-6">
+                <p className="mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  Direct line · {SITE_CONFIG.cityLabel}
                 </p>
-
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
                   <a
-                    href={SITE_CONFIG.gmailComposeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
-                    onClick={() => setOpen(false)}
-                    onKeyDown={activateAnchorOnSpace}
-                    data-testid="menu-gmail-btn"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] px-3 py-2.5 font-mono-data text-xs font-bold uppercase tracking-[0.12em] text-[var(--on-accent)] transition-opacity hover:opacity-90 whitespace-nowrap"
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="btn btn-primary !min-h-[44px] !px-3"
+                    onClick={() => closeMenu(false)}
                   >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Email</span>
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Email
                   </a>
                   <a
                     href={SITE_CONFIG.resumePath}
                     download="Heet-Mehta-Resume.pdf"
-                    onClick={() => setOpen(false)}
-                    onKeyDown={activateAnchorOnSpace}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2.5 font-mono-data text-xs font-bold uppercase tracking-[0.12em] text-[var(--text)] transition-colors hover:border-[var(--accent)] whitespace-nowrap"
+                    className="btn btn-secondary !min-h-[44px] !px-3"
+                    onClick={() => closeMenu(false)}
                   >
-                    <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Resume</span>
+                    <FileDown className="h-4 w-4" aria-hidden="true" />
+                    Resume
                   </a>
                 </div>
-
-                <div className="flex items-center justify-between pt-2 font-mono-data text-xs text-[var(--text-muted)]">
+                <div className="mt-4 flex items-center justify-between">
                   <a
                     href={SITE_CONFIG.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
-                    onKeyDown={activateAnchorOnSpace}
-                    className="inline-flex items-center gap-1.5 py-1 transition-colors hover:text-[var(--text)]"
+                    className="link text-[13px]"
+                    onClick={() => closeMenu(false)}
                   >
-                    <Github className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                    <span>GitHub</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Github className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
+                    GitHub
                   </a>
                   <a
                     href={SITE_CONFIG.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
-                    onKeyDown={activateAnchorOnSpace}
-                    data-testid="menu-linkedin-btn"
-                    className="inline-flex items-center gap-1.5 py-1 transition-colors hover:text-[var(--text)]"
+                    className="link text-[13px]"
+                    onClick={() => closeMenu(false)}
                   >
-                    <Linkedin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                    <span>LinkedIn</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Linkedin className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
+                    LinkedIn
                   </a>
                 </div>
               </div>

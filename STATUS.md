@@ -1,10 +1,16 @@
 # Portfolio Status
 
-## 2026-11-21 — Scroll-Driven Hero Story (Removed Initial Video Intro)
-- Removed `<IntroOverlay />` and all initial video autoplay on load so visitors arrive directly into the Hero section with zero blocking overlay and zero video downloads.
-- Upgraded `<HeroSection />` into a 4-chapter scroll-driven editorial story (`01. Arrival` -> `02. The Craft` -> `03. Under the Hood` -> `04. Next Chapter`) inside a CSS `sticky` viewport runway (`260vh` mobile / `340vh` desktop), driven by compositor-only rAF updates synced smoothly with Lenis.
-- Tied scroll progress to subtle portrait zoom/parallax, a scroll-reactive architectural wireframe reveal peaking in Chapter 03 ("Under the Hood"), and a vertical/horizontal chapter progress rail (`01`–`04`) with direct chapter jump controls and a `"Skip to work"` shortcut.
-- Preserved instant access to Contact and Resume CTAs on arrival, Light/Dark mode contrast, and a `prefers-reduced-motion: reduce` mode that collapses the runway into an interactive 4-chapter stepper with zero scroll parallax.
+## 2026-11-29 — Engineering Ledger Rebuild
+- Rebuilt the UI around a calm, editorial "engineering ledger" direction: one grid, one type system (Bricolage Grotesque / Plus Jakarta Sans / JetBrains Mono), one accent (Scarlet), Silver rules. Dark/light themes preserved with semantic tokens only.
+- Canonical IA: `00 Hero`, `01 About`, `02 Skills`, `03 Open Source`, `04 Projects`, `05 Education`, `06 Contact`.
+- Hero replaced the 4-chapter scroll story with a real portrait (`/public/img/hero/portrait-real.jpg`), positioning copy, two CTAs, four sourced metrics, and a "Currently" block.
+- Removed Lenis smooth-scroll, GSAP ScrollTrigger, the preloader, custom cursor, marquee, and all 3D/wireframe gimmicks. Native scrolling only; `motion` is used solely for the Navbar Index overlay.
+- About uses only the medium bio (bio switcher, sticky index, and duplicate timeline removed). Skills is an evidence matrix from `SKILL_CATEGORIES` (byte chart removed). Open Source is a `<details>` PR ledger plus accessible heatmap and the real merged PR card.
+- Projects curated to 2 documented case studies (HackStack, Slate Vision CLI) + 4 supporting builds; filters and modal duplication removed. No fabricated third case study.
+- Reveal animations are JS-safe: content is visible on the server / with no JS; only below-fold elements hide after mount. `prefers-reduced-motion` respected.
+- Deleted legacy systems and `/lab`; removed unused intro/aistudio assets, wireframe portraits, and picsum remote pattern.
+- GitHub data now uses a lean `getGitHubSummary()` (contributions, repo count, merged PRs, latest push) with a 2.8s timeout and `revalidate = 3600` ISR, snapshot fallback. Removed hardcoded PR/repo count fallbacks and the live client-side retry.
+- `npx tsc --noEmit`, `npm run lint`, and `npm run build` green (12 routes; home First Load JS 160 kB).
 
 ## 2026-11-25 — S&AI Project Portfolio Guidelines (Full 6-Section Alignment)
 - Structured the portfolio around all six required S&AI rubric sections: `01 · About Me` (`#about`), `02 · Skills` (`#skills`), `03 · S&AI Open-Source Contributions` (`#open-source`), `04 · Technical Projects` (`#projects`), `05 · Education & Achievements` (`#education`), and `06 · Contact` (`#contact`).

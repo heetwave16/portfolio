@@ -1,16 +1,20 @@
 {
   "meta": {
     "title": "Heet Mehta — CS (AI/ML) Student & Systems Builder",
-    "description": "Portfolio of Heet Mehta (heetwave16), 1st-year CS (AI/ML) student in Pune building AI developer tools, CLI utilities, and full-stack web apps."
+    "description": "Portfolio of Heet Mehta (heetwave16), a 1st-year CS (AI/ML) student in Pune building AI developer tools, CLI systems, and full-stack web apps."
   },
   "hero": {
-    "kicker": "1st-Year CS (AI/ML) · Pune, IN",
+    "eyebrow": "PUNE, IN · OPEN TO INTERNSHIPS",
     "firstName": "Heet",
     "lastName": "Mehta",
+    "positioning": "I build AI developer tools, terminal systems, and full-stack products.",
+    "context": "1st-year CS (AI/ML) at NST-ADYPU. Looking for software engineering and applied AI/ML internships, GSoC 2027, and hackathon teams.",
+    "primaryCta": "View selected work",
+    "secondaryCta": "Email me",
+    "resumeLabel": "Resume PDF",
+    "scrollCue": "Scroll to explore",
     "tagline": "Building AI-assisted developer tools, terminal CLIs, and full-stack web products.",
-    "primaryCta": "Email Heet",
-    "secondaryCta": "Resume",
-    "scrollCue": "Scroll to explore"
+    "availability": "Open to internships · GSoC 2027 · Hackathons"
   },
   "whatIBuild": {
     "eyebrow": "What I Build",
@@ -55,24 +59,29 @@
   },
   "projects": {
     "eyebrow": "04 · Technical Projects",
-    "heading": "Shipped systems & architecture.",
-    "subtitle": "Each project documents the problem statement, solution architecture, tech stack, individual contribution, and public GitHub documentation.",
-    "emptyState": "No repositories match the active category filter."
+    "heading": "Selected systems, shipped in public.",
+    "subtitle": "Two documented case studies with the problem, decisions, and outcome — plus four smaller builds. Every link points to running code or a live deployment.",
+    "emptyState": "No repositories match the active filter."
   },
   "openSource": {
-    "eyebrow": "03 · S&AI Open-Source Contributions",
-    "heading": "S-AI-Projects/awk pull requests.",
-    "subtitle": "All 10 Systems & AI course pull requests (R06-T051 to R06-T060) submitted under @heetwave16 with direct GitHub links, code modifications, and technical rationale.",
+    "eyebrow": "03 · Open Source",
+    "heading": "Ten structured PRs. One merged external contribution.",
+    "subtitle": "Every submission below is linked to the public pull request, changed files, and technical rationale. Status is reported exactly as it appears on GitHub.",
     "zeroStateTitle": "Building in public",
     "zeroStateBody": "No additional merged pull requests outside S-AI-Projects/awk yet."
   },
+  "skills": {
+    "eyebrow": "02 · Skills",
+    "heading": "A stack backed by code, not adjectives.",
+    "subtitle": "Each capability links to the repository or pull request where it was used. No percentages, no self-assessed ratings."
+  },
   "about": {
-    "eyebrow": "01 · About Me",
-    "heading": "1st-year B.Tech CS (AI/ML) at NST-ADYPU, shipping in public.",
+    "eyebrow": "01 · About",
+    "heading": "1st-year CS (AI/ML), shipping in public.",
     "bios": {
       "short": [
-        "I am a 1st-year B.Tech Computer Science (AI & Machine Learning) student at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU), Pune, building AI developer tooling, POSIX/AWK systems, and full-stack TypeScript web apps.",
-        "I am targeting software engineering or applied AI/ML internships, GSoC contributor roles, and high-velocity hackathons where I can own end-to-end architecture and verified tests."
+        "I am a 1st-year B.Tech Computer Science (AI & Machine Learning) student at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU), Pune. I learn systems engineering by building, testing, and deploying public tools across TypeScript, Python, PostgreSQL, and GNU AWK.",
+        "My focus is AI-assisted developer tooling, reproducible CLI verification, and schema-validated full-stack applications. I am looking for software engineering or applied AI/ML internships, GSoC contributor roles, and hackathon teams where I can own end-to-end features and automated tests."
       ],
       "medium": [
         "I am a 1st-year B.Tech Computer Science (Artificial Intelligence & Machine Learning) undergraduate at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU), Pune. My technical focus spans AI-assisted developer tooling, reproducible CLI/AWK verification systems, and schema-validated full-stack TypeScript and PostgreSQL applications.",
@@ -85,11 +94,28 @@
         "Right now, I am focused on software engineering and applied AI/ML internships, contributing to open-source communities toward GSoC, and partnering with engineering teams and hackathon squads where test-backed ownership matters."
       ]
     },
+    "now": {
+      "building": "WordCanvas3D — a browser tool for visualising text tokenisation and embeddings",
+      "learning": "Systems programming, applied ML, and open-source maintenance",
+      "seeking": "SWE / AI-ML internship · GSoC 2027 · hackathon team"
+    },
     "highlights": [
-      { "label": "Degree & Year", "value": "B.Tech CS (AI/ML) · 1st Year" },
-      { "label": "Base", "value": "Pune, India (IST) · NST-ADYPU" },
-      { "label": "Focus", "value": "AI Tooling · Full-Stack · CLIs" },
-      { "label": "Target", "value": "Internships · GSoC · Hackathons" }
+      {
+        "label": "Degree & Year",
+        "value": "B.Tech CS (AI/ML) · 1st Year"
+      },
+      {
+        "label": "Base",
+        "value": "Pune, India (IST) · NST-ADYPU"
+      },
+      {
+        "label": "Focus",
+        "value": "AI Tooling · Full-Stack · CLIs"
+      },
+      {
+        "label": "Target",
+        "value": "Internships · GSoC · Hackathons"
+      }
     ],
     "timeline": [
       {
@@ -109,44 +135,49 @@
       },
       {
         "date": "NOV 2026 · NOW",
-        "title": "10 Verified S&AI PRs & Open to Internships / GSoC",
+        "title": "10 S&AI PRs submitted & open to internships / GSoC",
         "summary": "Submitted R06-T051 through R06-T060 on S-AI-Projects/awk and actively seeking SWE / AI-ML internships, GSoC contributor roles, and hackathons."
       }
     ],
     "process": [
       {
         "index": "01",
-        "title": "Understand & Scope",
+        "title": "Understand the failure modes",
         "summary": "Break the problem down to explicit schemas, edge cases, and failure modes before writing UI or glue code."
       },
       {
         "index": "02",
-        "title": "Build in TypeScript & Python",
-        "summary": "Keep core logic pure and decoupled—typed contracts with Zod, clean CLI state machines, and deterministic data flows."
+        "title": "Keep the core pure",
+        "summary": "Build typed contracts, clean state machines, and deterministic data flows that can be tested without a browser."
       },
       {
         "index": "03",
-        "title": "Verify & Ship in Public",
-        "summary": "Back every feature with automated checks (Vitest, Python harnesses, Bats) and deploy live with readable source on GitHub."
+        "title": "Verify before shipping",
+        "summary": "Back every feature with automated checks—Vitest, Python harnesses, Bats—and deploy with readable source on GitHub."
       }
     ],
     "skillsHeading": "Languages by repository bytes",
     "skillsCaption": "Measured directly by byte volume across public github.com/heetwave16 repositories."
   },
+  "education": {
+    "eyebrow": "05 · Education & Achievements",
+    "heading": "Academic record and verifiable milestones.",
+    "subtitle": "Coursework, dates, and achievements with public links wherever a claim can be checked."
+  },
   "contact": {
     "eyebrow": "06 · Contact",
-    "heading": "Reach me directly.",
-    "lead": "Open to software engineering & AI/ML internships, GSoC, and hackathons.",
+    "heading": "Have a role, an OSS issue, or a build sprint in mind?",
+    "lead": "Open to software engineering and AI/ML internships, GSoC 2027, and hackathon teams. The fastest way to reach me is email.",
     "emailActionLabel": "Email Heet",
     "copyActionLabel": "Copy email",
     "copiedLabel": "Copied",
     "resumeActionLabel": "Download Resume (PDF)",
-    "availabilityNote": "Target: Internships · GSoC · Hackathons — GitHub handle @heetwave16 matches all S-AI-Projects/awk pull requests."
+    "availabilityNote": "Pune, India · IST · GitHub @heetwave16"
   },
   "footer": {
     "ctaHeading": "Have a role, OSS issue, or build sprint in mind?",
     "statusText": "Open to internships & GSoC",
     "backToTopLabel": "Back to top",
-    "credits": "Updated hourly from GitHub · Typeset in Bricolage Grotesque, Plus Jakarta Sans & JetBrains Mono"
+    "credits": "Updated from public GitHub data · Typeset in Bricolage Grotesque, Plus Jakarta Sans & JetBrains Mono"
   }
 }

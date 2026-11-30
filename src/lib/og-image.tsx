@@ -166,7 +166,7 @@ export function renderPortfolioOgImage(theme: ThemeMode = "dark") {
                 display: "flex",
               }}
             >
-              {content.hero.kicker}
+              {content.hero.eyebrow}
             </div>
           </div>
 

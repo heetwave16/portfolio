@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Mail } from "lucide-react";
+import Navbar from "@/src/components/Navbar";
+import SiteFooter from "@/src/components/SiteFooter";
+import { ThemeProvider } from "@/src/components/ThemeProvider";
 import { SITE_CONFIG } from "@/src/config";
 
 export const metadata: Metadata = {
@@ -8,130 +11,131 @@ export const metadata: Metadata = {
   description: "Site ownership, open-source licenses, and privacy policy for Heet Mehta's portfolio.",
 };
 
+const SECTIONS = [
+  {
+    id: "01",
+    title: "Site owner",
+    body: (
+      <>
+        <p>
+          This website is the personal engineering portfolio of{" "}
+          <strong className="font-semibold text-[var(--text)]">{SITE_CONFIG.fullName}</strong>, a
+          1st-year B.Tech Computer Science (AI/ML) student at Newton School of Technology — ADYPU,
+          Pune, India.
+        </p>
+        <p className="text-[13px] text-[var(--text-muted)]">
+          Direct inquiries:{" "}
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            className="link-underline font-mono text-[12px] text-[var(--text)]"
+          >
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            {SITE_CONFIG.email}
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "02",
+    title: "Privacy & data",
+    body: (
+      <>
+        <p>
+          This portfolio does not run third-party advertising trackers, behavioral profiling
+          cookies, or contact-form databases.
+        </p>
+        <p className="text-[13px] text-[var(--text-muted)]">
+          Your browser stores one local preference: your selected dark or light theme in{" "}
+          <code className="mono text-[12px]">localStorage</code>. Nothing else is persisted
+          client-side.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "03",
+    title: "Public GitHub telemetry",
+    body: (
+      <>
+        <p>
+          Repository statistics, language breakdowns, commit timestamps, and contribution activity
+          shown on this site are read from public GitHub APIs for{" "}
+          <a
+            href={SITE_CONFIG.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline font-mono text-[12px] text-[var(--text)]"
+          >
+            github.com/{SITE_CONFIG.githubUsername}
+          </a>
+          . The site shows a cached snapshot when the API is unavailable.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "04",
+    title: "Code & attribution",
+    body: (
+      <p>
+        Open-source projects linked from this site carry their respective repository licenses (such
+        as MIT) on GitHub. Editorial copy and custom artwork are © 2026 {SITE_CONFIG.fullName}.
+      </p>
+    ),
+  },
+];
+
 export default function LegalPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg)] px-[var(--space-edge)] py-10 text-[var(--text)]">
-      <div className="mx-auto max-w-4xl">
-        <header className="flex items-center justify-between border-b border-[var(--border)] pb-5">
-          <Link
-            href="/"
-            className="font-display text-lg font-extrabold tracking-tight text-[var(--text)] hover:text-[var(--accent)]"
-          >
-            HEET<span className="text-[var(--accent)]">.</span>MEHTA
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 font-mono-data text-xs uppercase tracking-[0.16em] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>Back to Portfolio</span>
-          </Link>
-        </header>
+    <ThemeProvider>
+      <span id="top" className="block scroll-mt-0" aria-hidden="true" />
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <Navbar isHome={false} />
 
-        <article className="py-16">
-          <span className="font-mono-data text-xs uppercase tracking-[0.22em] text-[var(--accent)]">
-            LEGAL · PRIVACY · LICENSING
-          </span>
-          <h1
-            className="mt-3 font-display font-extrabold leading-[0.95] tracking-[-0.03em] text-[var(--text)]"
-            style={{ fontSize: "clamp(2.4rem, 5.5vw, 4rem)" }}
+      <main id="main-content" className="min-h-screen pt-[var(--nav-height)]">
+        <div className="site-wrap py-12 sm:py-16">
+          <Link
+            href="/"
+            className="mono inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
           >
-            Legal &amp; Site Notice
-          </h1>
-          <p className="mt-4 font-mono-data text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
-            Last updated: 25 November 2026 · Pune, India
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Back to portfolio
+          </Link>
+
+          <p className="eyebrow mt-8">Legal · Privacy · Licensing</p>
+          <h1 className="h1 mt-4">Legal &amp; site notice</h1>
+          <p className="mono mt-3 text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+            Last updated 25 November 2026 · Pune, India
           </p>
 
-          <div className="mt-12 space-y-10 border-t border-[var(--border)] pt-10 text-base leading-relaxed text-[var(--text)]">
-            <section className="grid grid-cols-1 gap-4 border-b border-[var(--border)] pb-8 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <h2 className="font-mono-data text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-                  01 · Site Owner
-                </h2>
-              </div>
-              <div className="space-y-3 md:col-span-8">
-                <p>
-                  This website is the personal engineering portfolio of{" "}
-                  <strong>{SITE_CONFIG.fullName}</strong>, a 1st-year B.Tech Computer Science
-                  (AI/ML) student at Newton School of Technology — ADYPU, Pune, India.
-                </p>
-                <p className="text-sm text-[var(--text-muted)]">
-                  Direct inquiries:{" "}
-                  <a
-                    href={SITE_CONFIG.gmailComposeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
-                    className="hm-draw-underline inline-flex items-center gap-1.5 font-mono-data text-[var(--text)]"
+          <div className="mt-12 max-w-[900px] border-t border-[var(--border)]">
+            {SECTIONS.map((section) => (
+              <section
+                key={section.id}
+                className="grid gap-4 border-b border-[var(--border)] py-8 md:grid-cols-12"
+                aria-labelledby={`section-${section.id}`}
+              >
+                <div className="md:col-span-4">
+                  <h2
+                    id={`section-${section.id}`}
+                    className="type-mono-label text-[var(--accent-text)]"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                    <span>{SITE_CONFIG.email}</span>
-                  </a>
-                </p>
-              </div>
-            </section>
-
-            <section className="grid grid-cols-1 gap-4 border-b border-[var(--border)] pb-8 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <h2 className="font-mono-data text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-                  02 · Privacy &amp; Data
-                </h2>
-              </div>
-              <div className="space-y-3 md:col-span-8">
-                <p>
-                  This portfolio does not run third-party advertising trackers, behavioral
-                  profiling cookies, or contact-form databases.
-                </p>
-                <p className="text-sm text-[var(--text-muted)]">
-                  Your browser stores only two lightweight local preferences: your selected
-                  dark/light theme in <code className="font-mono-data">localStorage</code> and a
-                  one-time preloader flag in <code className="font-mono-data">sessionStorage</code>{" "}
-                  so repeat navigation stays instant.
-                </p>
-              </div>
-            </section>
-
-            <section className="grid grid-cols-1 gap-4 border-b border-[var(--border)] pb-8 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <h2 className="font-mono-data text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-                  03 · Public GitHub Telemetry
-                </h2>
-              </div>
-              <div className="space-y-3 md:col-span-8">
-                <p>
-                  Repository statistics, language breakdowns, commit timestamps, and contribution
-                  activity shown on this site are read from public GitHub APIs for{" "}
-                  <a
-                    href={SITE_CONFIG.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
-                    className="hm-draw-underline font-mono-data text-[var(--text)]"
-                  >
-                    github.com/{SITE_CONFIG.githubUsername}
-                  </a>
-                  .
-                </p>
-              </div>
-            </section>
-
-            <section className="grid grid-cols-1 gap-4 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <h2 className="font-mono-data text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-                  04 · Code &amp; Attribution
-                </h2>
-              </div>
-              <div className="space-y-3 md:col-span-8">
-                <p>
-                  Open-source projects linked from this site carry their respective repository
-                  licenses (such as MIT) on GitHub. Editorial copy and custom artwork are © 2026{" "}
-                  {SITE_CONFIG.fullName}.
-                </p>
-              </div>
-            </section>
+                    {section.id} · {section.title}
+                  </h2>
+                </div>
+                <div className="space-y-3 text-[15px] leading-relaxed text-[var(--text-secondary)] md:col-span-8">
+                  {section.body}
+                </div>
+              </section>
+            ))}
           </div>
-        </article>
-      </div>
-    </main>
+        </div>
+      </main>
+
+      <SiteFooter />
+    </ThemeProvider>
   );
 }

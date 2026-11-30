@@ -596,6 +596,122 @@ async function fetchViaPublicRest(
   };
 }
 
+/**
+ * Lean fetch for the home page: profile counts, contribution calendar, merged
+ * external PRs, and the latest push. Skips per-repo language, commit, README,
+ * and live-preview work the rebuilt UI never renders.
+ */
+export async function getGitHubSummary(): Promise<GitHubPayload> {
+  const username = SITE_CONFIG.githubUsername;
+  const token = process.env.GITHUB_TOKEN?.trim();
+  const headers: Record<string, string> = {
+    "User-Agent": "heet-portfolio-app",
+    Accept: "application/vnd.github+json",
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  try {
+    const [userRes, contribRes, prsRes, eventsRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${username}`, { headers, next: { revalidate: 3600 } }),
+      fetch(`https://github.com/users/${username}/contributions`, {
+        headers: { "User-Agent": "heet-portfolio-app" },
+        next: { revalidate: 3600 },
+      }),
+      fetch(
+        `https://api.github.com/search/issues?q=author:${username}+is:pr+is:merged+-user:${username}&per_page=10`,
+        { headers, next: { revalidate: 3600 } }
+      ),
+      fetch(`https://api.github.com/users/${username}/events/public?per_page=30`, {
+        headers,
+        next: { revalidate: 3600 },
+      }),
+    ]);
+
+    if (!userRes.ok) {
+      throw new Error(`GitHub user request failed: ${userRes.status}`);
+    }
+
+    const user = await userRes.json();
+    const contributions = contribRes.ok
+      ? parseGitHubContributionsHtml(await contribRes.text())
+      : { totalContributions: 0, weeks: [] };
+
+    const prsJson = prsRes.ok ? await prsRes.json() : { total_count: 0, items: [] };
+    const mergedItems: MergedPullRequest[] = (prsJson.items || []).slice(0, 10).map(
+      (item: {
+        title: string;
+        html_url: string;
+        repository_url: string;
+        closed_at?: string;
+        updated_at: string;
+        pull_request?: { merged_at?: string };
+      }) => {
+        const repoNameWithOwner = item.repository_url.replace(
+          "https://api.github.com/repos/",
+          ""
+        );
+        return {
+          title: item.title,
+          url: item.html_url,
+          repoNameWithOwner,
+          repoUrl: `https://github.com/${repoNameWithOwner}`,
+          mergedAt: item.pull_request?.merged_at || item.closed_at || item.updated_at,
+        };
+      }
+    );
+
+    let latestPush: GitHubPayload["latestPush"] = null;
+    if (eventsRes.ok) {
+      const events = (await eventsRes.json()) as Array<{
+        type?: string;
+        created_at?: string;
+        repo?: { name?: string; url?: string };
+        payload?: { head?: string; commits?: Array<{ message?: string }> };
+      }>;
+      const push = events.find(
+        (event) =>
+          event.type === "PushEvent" &&
+          event.repo?.name &&
+          !event.repo.name.toLowerCase().endsWith("/heetport")
+      );
+      if (push?.repo?.name && push.created_at) {
+        const message =
+          push.payload?.commits?.[push.payload.commits.length - 1]?.message?.split("\n")[0] ||
+          "Pushed commits";
+        latestPush = {
+          repo: push.repo.name.split("/").pop() || push.repo.name,
+          message,
+          date: push.created_at,
+          url: `https://github.com/${push.repo.name}`,
+        };
+      }
+    }
+
+    return {
+      source: "rest-public",
+      fetchedAt: new Date().toISOString(),
+      username: user.login,
+      profile: {
+        name: user.name || user.login,
+        bio: user.bio,
+        location: user.location,
+        followers: user.followers || 0,
+        publicRepos: user.public_repos || 0,
+        url: user.html_url,
+      },
+      contributions: reconcileContributions(contributions),
+      repos: [],
+      mergedPRs: {
+        totalCount: prsJson.total_count || mergedItems.length,
+        items: mergedItems,
+      },
+      latestPush,
+    };
+  } catch {
+    return readSnapshotFallback();
+  }
+}
+
 export async function getGitHubPortfolioData(options?: {
   forceFallback?: boolean;
   siteOrigin?: string | null;

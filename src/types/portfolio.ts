@@ -1,4 +1,4 @@
-import type { LivePreviewCheck, PreviewTier } from "@/src/lib/live-preview";
+import type { LivePreviewCheck, PreviewTier } from "../lib/live-preview";
 
 export type ContributionLevel = 0 | 1 | 2 | 3 | 4;
 
@@ -155,13 +155,17 @@ export interface PortfolioContent {
     description: string;
   };
   hero: {
-    kicker: string;
+    eyebrow: string;
     firstName: string;
     lastName: string;
-    tagline: string;
+    positioning: string;
+    context: string;
     primaryCta: string;
     secondaryCta: string;
+    resumeLabel: string;
     scrollCue: string;
+    tagline: string;
+    availability: string;
   };
   whatIBuild: {
     eyebrow: string;
@@ -194,10 +198,20 @@ export interface PortfolioContent {
     zeroStateTitle: string;
     zeroStateBody: string;
   };
+  skills: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+  };
   about: {
     eyebrow: string;
     heading: string;
     bios: Record<BioLength, string[]>;
+    now: {
+      building: string;
+      learning: string;
+      seeking: string;
+    };
     highlights: Array<{
       label: string;
       value: string;
@@ -214,6 +228,11 @@ export interface PortfolioContent {
     }>;
     skillsHeading: string;
     skillsCaption: string;
+  };
+  education: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
   };
   contact: {
     eyebrow: string;

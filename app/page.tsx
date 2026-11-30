@@ -1,6 +1,5 @@
 import PortfolioApp from "@/src/components/PortfolioApp";
-import { getGitHubPortfolioData, readSnapshotFallback } from "@/src/lib/github-service";
-import { getSiteUrl } from "@/src/lib/seo";
+import { getGitHubSummary, readSnapshotFallback } from "@/src/lib/github-service";
 
 export const revalidate = 3600;
 
@@ -8,7 +7,7 @@ export default async function HomePage() {
   let initialData = null;
   try {
     initialData = await Promise.race([
-      getGitHubPortfolioData({ siteOrigin: getSiteUrl() }),
+      getGitHubSummary(),
       new Promise<null>((resolve) => setTimeout(() => resolve(null), 2800)),
     ]);
   } catch {

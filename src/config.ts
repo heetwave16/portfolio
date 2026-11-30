@@ -11,5 +11,6 @@ export const SITE_CONFIG = {
   cityLabel: "Pune, IN",
   apiEndpoint: "/api/github",
   snapshotFallbackPath: "/data/github-snapshot.json",
+  rssPath: "/rss.xml",
   hoverPreviewDelayMs: 250,
 } as const;
