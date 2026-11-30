@@ -1,5 +1,10 @@
 # Portfolio Status
 
+## 2026-11-30 — Private GitHub Repo & Vercel Production Deployment
+- Created private GitHub repository `heetwave16/portfolio` and updated local `origin` remote from `heetwave16/heetport` to `https://github.com/heetwave16/portfolio.git`.
+- Removed unsupported `"toolbar": false` key from `vercel.json` (`{}`) so Vercel deployment validation succeeds.
+- Linked Vercel project `heet-portfolio` (`prj_wr6VljLtGDhWrb1as4AINRaaW8Up`) and deployed `main` to production (`dpl_6FSrE46r7TiENiZbir3K5P1ecTsS`, `READY`): `https://heet-portfolio-ebon.vercel.app`.
+
 ## 2026-11-29 — Engineering Ledger Rebuild
 - Rebuilt the UI around a calm, editorial "engineering ledger" direction: one grid, one type system (Bricolage Grotesque / Plus Jakarta Sans / JetBrains Mono), one accent (Scarlet), Silver rules. Dark/light themes preserved with semantic tokens only.
 - Canonical IA: `00 Hero`, `01 About`, `02 Skills`, `03 Open Source`, `04 Projects`, `05 Education`, `06 Contact`.
