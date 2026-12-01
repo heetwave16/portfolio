@@ -1,74 +1,66 @@
 /* ==========================================================================
-   Heet Mehta — design tokens
-   One source of truth for color, type, space, radii, motion, and layering.
+   Heet Mehta — Amber Terminal Design Tokens
+   Single source of truth for palette, typography, spacing, radii, grid,
+   motion, and layering. Governed by /DESIGN.md.
    ========================================================================== */
 
+/* Body typeface — Switzer 400 & 500 (Fontshare CDN) */
+@font-face {
+  font-family: "Switzer";
+  src:
+    url("https://cdn.fontshare.com/wf/BLNB4FAQFNK56DWWNF7PMGTCOTZHOEII/ST3WKSSDMBK2MIQQO3MAVYWLF4FTOLFV/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/BLNB4FAQFNK56DWWNF7PMGTCOTZHOEII/ST3WKSSDMBK2MIQQO3MAVYWLF4FTOLFV/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src:
+    url("https://cdn.fontshare.com/wf/OYB4CXKJQXKTNSLJMTDQOIVUL2V5EL7S/WYO2P7DQVV5RNXGMCUO2HL4RJP4VFUAS/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/OYB4CXKJQXKTNSLJMTDQOIVUL2V5EL7S/WYO2P7DQVV5RNXGMCUO2HL4RJP4VFUAS/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root,
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-theme="light"] {
   color-scheme: dark;
 
-  /* Core surfaces — deep midnight aubergine, never flat grey */
-  --bg: oklch(11.5% 0.025 322);
-  --bg-elevated: oklch(15% 0.024 322);
-  --surface: oklch(18% 0.022 322);
-  --surface-2: oklch(22% 0.021 322);
-  --surface-3: oklch(26% 0.02 322);
+  /* ------------------------------------------------------------------------
+     1. Palette — Amber Terminal (Locked)
+     Amber (#F5A623) <5% of viewport: ONLY for $ prompts, links, active nav,
+     focused wheel card, and cursor. Never warning, never large fill, never
+     body text.
+     ------------------------------------------------------------------------ */
+  --bg: #0A0B0D;
+  --surface: #111317;
+  --raised: #1C2027;
+  --text: #F4F4EE;
+  --muted: #9C9690;
+  --accent: #F5A623;
+  --border: #262B33;
 
-  /* macOS frosted glass surfaces */
-  --glass-bg: oklch(19% 0.024 322 / 0.56);
-  --glass-bg-hover: oklch(24% 0.024 322 / 0.68);
-  --glass-bg-strong: oklch(14.5% 0.026 322 / 0.78);
-  --glass-header: oklch(22% 0.022 322 / 0.5);
-  --glass-border: oklch(98% 0.005 320 / 0.11);
-  --glass-border-strong: oklch(98% 0.005 320 / 0.2);
-  --glass-highlight: oklch(100% 0 0 / 0.12);
-  --glass-shadow: 0 18px 44px -18px oklch(4% 0.025 320 / 0.65);
-
-  /* Text — warm parchment white & soft silver */
-  --text: oklch(95.5% 0.012 95);
-  --text-secondary: oklch(80% 0.014 330);
-  --text-muted: oklch(67% 0.014 330);
-
-  /* Rules */
-  --border: oklch(27% 0.02 326);
-  --border-strong: oklch(37% 0.022 326);
-
-  /* Signal — vermilion scarlet + subtle antique brass warmth */
-  --accent: oklch(63% 0.2 22);
-  --accent-hover: oklch(58% 0.2 22);
-  --accent-fill: #B81D2B;
-  --accent-fill-hover: #9E1724;
-  --accent-text: oklch(75% 0.16 22);
-  --accent-soft: oklch(63% 0.2 22 / 0.14);
-  --on-accent: oklch(99% 0.006 85);
-  --brass: oklch(78% 0.085 78);
-
-  /* Supporting tones */
-  --teal: oklch(31% 0.068 196);
-  --teal-text: oklch(79% 0.07 192);
-  --success: oklch(73% 0.14 152);
-  --warning: oklch(79% 0.12 78);
-
-  /* Inverse band (legacy support) */
-  --inverse-bg: oklch(95.5% 0.013 138);
-  --inverse-text: oklch(18% 0.015 330);
-  --inverse-text-muted: oklch(39% 0.014 330);
-  --inverse-border: oklch(80% 0.014 330);
-
-  /* Heatmap */
-  --heat-0: oklch(22% 0.014 330);
-  --heat-1: oklch(33% 0.065 16);
-  --heat-2: oklch(44% 0.115 18);
-  --heat-3: oklch(54% 0.16 20);
-  --heat-4: oklch(63% 0.19 22);
-
-  --shadow-color: oklch(8% 0.015 330 / 0.42);
-  --shadow-overlay: 0 32px 96px -24px oklch(4% 0.02 330 / 0.75);
-
-  /* Typography */
+  /* ------------------------------------------------------------------------
+     2. Typography (Locked)
+     Display: Bricolage Grotesque 700/800 strictly at >= 32px
+     Body:    Switzer 400/500
+     Mono:    JetBrains Mono 400/500 strictly for terminal/code/labels
+     ------------------------------------------------------------------------ */
   --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-body: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body: "Switzer", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+
+  --font-weight-display: 700;
+  --font-weight-display-heavy: 800;
+  --display-min-size: 32px;
+  --font-weight-body: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-mono: 400;
+  --font-weight-mono-medium: 500;
 
   --text-hero: clamp(64px, 9vw, 96px);
   --text-h2: clamp(36px, 5vw, 44px);
@@ -90,114 +82,147 @@
   --tracking-body: 0;
   --tracking-label: 0.08em;
 
-  /* Layout */
-  --container: 1240px;
-  --gutter: clamp(20px, 4vw, 40px);
-  --section-gap: clamp(80px, 10vw, 120px);
-  --nav-height: 68px;
+  /* ------------------------------------------------------------------------
+     3. Spacing — 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128
+     Section padding: 64px mobile, 96-128px desktop
+     ------------------------------------------------------------------------ */
+  --s-8: 8px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-64: 64px;
+  --s-96: 96px;
+  --s-128: 128px;
 
-  /* Space scale */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-  --space-10: 128px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
 
-  /* Legacy aliases */
-  --space-edge: var(--gutter);
+  --section-padding-y: 64px;
+  --section-gap: var(--section-padding-y);
 
-  /* Radii — smooth macOS squircle-inspired geometry */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  /* ------------------------------------------------------------------------
+     4. Border Radius — 12px cards / 8px inputs / pill buttons
+     ------------------------------------------------------------------------ */
+  --radius-card: 12px;
+  --radius-input: 8px;
   --radius-pill: 9999px;
 
-  /* Motion */
-  --dur-1: 120ms;
-  --dur-2: 240ms;
-  --dur-3: 480ms;
+  /* ------------------------------------------------------------------------
+     5. Layout Grid — max 1280px, 12 cols, 24px gap
+     Outer padding: 24px mobile / 32px tablet / 64px desktop
+     ------------------------------------------------------------------------ */
+  --grid-max-width: 1280px;
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --grid-padding-x: 24px;
+
+  --container: var(--grid-max-width);
+  --gutter: var(--grid-padding-x);
+  --nav-height: 64px;
+
+  /* ------------------------------------------------------------------------
+     6. Motion — cubic-bezier(0.16, 1, 0.3, 1)
+     Durations: 0.25s micro / 0.6s reveal / 0.9s large / 1.4s hero max
+     Stagger:   0.018s chars / 0.045s words / 0.10s cards
+     ------------------------------------------------------------------------ */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Legacy motion aliases */
-  --duration-fast: var(--dur-1);
-  --duration-base: var(--dur-2);
-  --duration-slow: var(--dur-3);
-  --duration-press: var(--dur-1);
-  --duration-panel: var(--dur-2);
-  --duration-exit: 180ms;
-  --ease-out-expo: var(--ease-out);
+  --dur-micro: 0.25s;
+  --dur-reveal: 0.6s;
+  --dur-large: 0.9s;
+  --dur-hero-max: 1.4s;
 
-  /* Layers */
+  --stagger-chars: 0.018s;
+  --stagger-words: 0.045s;
+  --stagger-cards: 0.10s;
+
+  /* ------------------------------------------------------------------------
+     7. Z-Index Layers
+     ------------------------------------------------------------------------ */
   --z-base: 0;
+  --z-content: 1;
+  --z-grain: 5;
   --z-sticky: 20;
   --z-nav: 40;
   --z-overlay: 60;
   --z-menu: 70;
   --z-modal: 80;
   --z-toast: 100;
-  --z-grain: 5;
-  --z-content: 1;
+
+  /* ------------------------------------------------------------------------
+     8. Component Compatibility Aliases (strictly mapped to Amber Terminal;
+     zero off-palette colours, zero large amber fill, zero amber warning)
+     ------------------------------------------------------------------------ */
+  --bg-elevated: var(--surface);
+  --surface-2: var(--raised);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --border-strong: var(--border);
+
+  --accent-text: var(--accent);
+  --accent-hover: var(--accent);
+  --accent-soft: rgb(245 166 35 / 0.12);
+
+  /* Primary solid controls use Text-on-Bg so Amber is never a large fill */
+  --accent-fill: var(--text);
+  --accent-fill-hover: rgb(244 244 238 / 0.88);
+  --on-accent: var(--bg);
+
+  /* Semantic & legacy aliases without off-palette hues or amber warnings */
+  --warning: var(--muted);
+  --success: var(--text);
+  --brass: var(--muted);
+  --teal: transparent;
+
+  /* Solid surface mappings replacing legacy frosted-glass tokens */
+  --glass-bg: var(--surface);
+  --glass-bg-hover: var(--raised);
+  --glass-bg-strong: var(--surface);
+  --glass-header: rgb(10 11 13 / 0.92);
+  --glass-border: var(--border);
+  --glass-border-strong: var(--border);
+  --glass-highlight: transparent;
+  --glass-shadow: none;
+  --shadow-color: rgb(10 11 13 / 0.6);
+
+  /* Contribution activity scale within locked Amber Terminal palette */
+  --heat-0: var(--surface);
+  --heat-1: var(--raised);
+  --heat-2: var(--border);
+  --heat-3: var(--muted);
+  --heat-4: var(--accent);
+
+  /* Role-mapped radius & motion aliases */
+  --radius-xs: var(--radius-input);
+  --radius-sm: var(--radius-input);
+  --radius-md: var(--radius-card);
+  --radius-lg: var(--radius-card);
+
+  --dur-1: var(--dur-micro);
+  --dur-2: var(--dur-reveal);
+  --dur-3: var(--dur-large);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
+@media (min-width: 768px) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --grid-padding-x: 32px;
+  }
+}
 
-  /* Warm alabaster paper, deep aubergine ink */
-  --bg: oklch(96% 0.014 96);
-  --bg-elevated: oklch(98.5% 0.008 96);
-  --surface: oklch(93.5% 0.014 96);
-  --surface-2: oklch(90% 0.014 96);
-  --surface-3: oklch(86% 0.015 96);
-
-  /* macOS light frosted glass */
-  --glass-bg: oklch(99% 0.006 96 / 0.68);
-  --glass-bg-hover: oklch(99.5% 0.004 96 / 0.84);
-  --glass-bg-strong: oklch(98% 0.008 96 / 0.84);
-  --glass-header: oklch(95% 0.01 96 / 0.58);
-  --glass-border: oklch(20% 0.025 322 / 0.1);
-  --glass-border-strong: oklch(20% 0.025 322 / 0.18);
-  --glass-highlight: oklch(100% 0 0 / 0.82);
-  --glass-shadow: 0 18px 42px -18px oklch(22% 0.025 322 / 0.14);
-
-  --text: oklch(19% 0.028 326);
-  --text-secondary: oklch(34% 0.02 326);
-  --text-muted: oklch(45% 0.016 326);
-
-  --border: oklch(83% 0.016 96);
-  --border-strong: oklch(69% 0.018 326);
-
-  --accent: oklch(51% 0.22 22);
-  --accent-hover: oklch(45% 0.22 22);
-  --accent-fill: var(--accent);
-  --accent-fill-hover: var(--accent-hover);
-  --accent-text: oklch(46% 0.21 22);
-  --accent-soft: oklch(51% 0.22 22 / 0.1);
-  --on-accent: oklch(99% 0.005 85);
-  --brass: oklch(48% 0.09 72);
-
-  --teal: oklch(90% 0.028 195);
-  --teal-text: oklch(36% 0.07 196);
-  --success: oklch(47% 0.13 150);
-  --warning: oklch(46% 0.12 75);
-
-  --inverse-bg: oklch(13.5% 0.018 330);
-  --inverse-text: oklch(95% 0.008 340);
-  --inverse-text-muted: oklch(72% 0.012 330);
-  --inverse-border: oklch(32% 0.015 330);
-
-  --heat-0: oklch(88% 0.012 120);
-  --heat-1: oklch(78% 0.075 20);
-  --heat-2: oklch(68% 0.14 21);
-  --heat-3: oklch(58% 0.195 22);
-  --heat-4: oklch(48% 0.22 22);
-
-  --shadow-color: oklch(22% 0.015 330 / 0.1);
-  --shadow-overlay: 0 32px 96px -24px oklch(22% 0.02 330 / 0.22);
+@media (min-width: 1024px) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --grid-padding-x: 64px;
+    --section-padding-y: clamp(96px, 9vw, 128px);
+  }
 }
