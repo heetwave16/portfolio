@@ -11,7 +11,9 @@ interface HeroSectionProps {
 export default function HeroSection({ payload: _payload }: HeroSectionProps) {
   return (
     <section id="top" className="hero-shell">
-      {/* Status Bar: 48-56px height (52px), JetBrains Mono 11-12px */}
+      {/* Status Bar: 52px, JetBrains Mono 11-12px, Pune coords + live IST clock.
+          A full-width bar ABOVE the hero split — the wheel and its backdrop
+          begin below it, so no thumbnail or card can ever cross the status bar. */}
       <div className="hero-status-bar flex items-center">
         <div className="site-wrap flex w-full flex-col justify-center gap-1 py-2 md:h-full md:flex-row md:items-center md:justify-between md:gap-4 md:py-0">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 md:contents">
@@ -37,11 +39,19 @@ export default function HeroSection({ payload: _payload }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Main Hero Split: Desktop 5/12 Left + 7/12 Right Wheel; Mobile <768px Single Column */}
+      {/* Main Hero Split: Desktop 5/12 Left headline column + 7/12 Right wheel.
+
+          CENTER EXCLUSION ZONE (Aceternity infinite-scroll-cards + SaaS Hero
+          Collage safe-zone): the left 5/12 headline column and the status bar
+          are a plain field — no card or thumbnail may render over them. The
+          ProjectWheel (and its overflow-hidden backdrop of floating
+          thumbnails) is confined to the right 7/12 column. The headline sits
+          entirely on the plain field and never crosses a card. */}
       <div className="hero-main">
         <div className="site-wrap w-full">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
-            {/* Left 5/12: Name + Role + 1-line positioning + 2 CTAs */}
+            {/* Left 5/12: Name + Role + 1-line positioning + 2 CTAs.
+                These render in the first paint with no image dependency. */}
             <div className="lg:col-span-5">
               <p className="hero-enter-eyebrow font-mono text-[12px] font-normal text-[var(--muted)]">
                 <span className="mr-2 text-[var(--accent)]" aria-hidden="true">
@@ -84,7 +94,10 @@ export default function HeroSection({ payload: _payload }: HeroSectionProps) {
               </div>
             </div>
 
-            {/* Right 7/12: Interactive Project Wheel (Desktop) / Vertical Swipe Stack (<768px) */}
+            {/* Right 7/12: Interactive Project Wheel (Desktop) /
+                Vertical Swipe Stack (<768px). The wheel's floating thumbnails
+                are clipped to THIS column by the wheel-backdrop's overflow
+                hidden — they can never cross into the left headline column. */}
             <div className="lg:col-span-7">
               <ProjectWheel />
             </div>

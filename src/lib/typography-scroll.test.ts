@@ -154,6 +154,75 @@ test("ProjectWheel enforces HackStack -> Slate -> Snugg order, 0.7s wheel geomet
   assert.ok(!wheelHtml.includes("snugg-xi.vercel.app"));
 });
 
+test("Hero remake: center exclusion zone, fixed-slot footer, visible side cards, lazy first paint", () => {
+  const globalsCss = readProjectFile("app/globals.css");
+  const heroSrc = readProjectFile("src/components/HeroSection.tsx");
+  const wheelSrc = readProjectFile("src/components/ProjectWheel.tsx");
+
+  // --- Defect 1: CENTER EXCLUSION ZONE (Aceternity + SaaS Hero Collage) ---
+  // Thumbnails live ONLY inside .wheel-backdrop, which is overflow: hidden.
+  assert.match(globalsCss, /\.wheel-backdrop\s*\{[^}]*overflow:\s*hidden;/);
+  assert.match(globalsCss, /\.wheel-backdrop\s*\{[^}]*pointer-events:\s*none;/);
+  // The backdrop is the only thumbnail container; thumbnails are .wheel-thumb.
+  assert.match(globalsCss, /\.wheel-thumb\s*\{/);
+  // Status bar is a full-width bar ABOVE the hero split (separate element),
+  // so no thumbnail/card can cross it.
+  assert.match(heroSrc, /hero-status-bar/);
+  // HeroSection renders the wheel only inside the right 7/12 column.
+  assert.match(heroSrc, /lg:col-span-7/);
+  assert.match(heroSrc, /lg:col-span-5/);
+  // ProjectWheel renders thumbnails inside .wheel-backdrop only.
+  assert.match(wheelSrc, /className="wheel-backdrop"/);
+  assert.match(wheelSrc, /wheel-thumb \$\{thumb\.positionClass\}/);
+
+  // --- Defect 2: fixed-slot footer (repeated-component-alignment) ---
+  // Footer uses min-height (never fixed height), title wraps and is never
+  // ellipsised, meta wraps, Demo/Source pinned to bottom with margin-top: auto.
+  assert.match(globalsCss, /\.wheel-card-footer\s*\{[^}]*min-height:\s*\d+px;/);
+  assert.match(globalsCss, /\.wheel-card-title\s*\{[^}]*white-space:\s*normal;/);
+  assert.match(globalsCss, /\.wheel-card-title\s*\{[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(globalsCss, /\.wheel-card-meta-text\s*\{[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(globalsCss, /\.wheel-card-actions\s*\{[^}]*margin-top:\s*auto;/);
+  // No truncate on the wheel card title.
+  assert.ok(!globalsCss.includes(".wheel-card-title.truncate"));
+  // Footer rendered with the fixed-slot classes.
+  assert.match(wheelSrc, /className="wheel-card-footer"/);
+  assert.match(wheelSrc, /className="wheel-card-title"/);
+  assert.match(wheelSrc, /className="wheel-card-actions"/);
+
+  // --- Defect 3: side cards CLEARLY visible (carterogunsola wheel + Hero734 arc) ---
+  // scale 0.82, rotate +-10deg, opacity 0.45, +-30% X.
+  assert.match(globalsCss, /scale\(0\.82\)\s+rotate\(-10deg\)/);
+  assert.match(globalsCss, /scale\(0\.82\)\s+rotate\(10deg\)/);
+  assert.match(globalsCss, /opacity:\s*0\.45;/);
+  assert.match(globalsCss, /calc\(-50%\s*-\s*30%\)/);
+  assert.match(globalsCss, /calc\(-50%\s*\+\s*30%\)/);
+  // Focused card is 568x398 with the amber 1px border.
+  assert.match(globalsCss, /width:\s*568px;\s*height:\s*398px;/);
+  assert.match(globalsCss, /\.wheel-card\[data-slot="focused"\][^}]*border-color:\s*var\(--accent\);/);
+
+  // --- Defect 4: first paint — headline/status bar/CTAs render without waiting
+  // for images; wheel images load lazy/async; no blank black area.
+  // HeroSection copy + CTAs are plain text (no image dependency).
+  assert.match(heroSrc, /hero-name/);
+  assert.match(heroSrc, /View Work/);
+  assert.match(heroSrc, /Contact/);
+  // Wheel images are lazy + async (no priority on any wheel image).
+  assert.match(wheelSrc, /loading="lazy"/);
+  assert.match(wheelSrc, /decoding="async"/);
+  assert.ok(!/priority=\{/.test(wheelSrc), "No priority image blocking first paint");
+  // Thumbnail images also lazy/async.
+  assert.match(wheelSrc, /loading="lazy"\s+decoding="async"/);
+
+  // Rendered markup: backdrop present, 3 cards, footer titles wrap (full text).
+  const wheelHtml = renderToStaticMarkup(React.createElement(ProjectWheel));
+  assert.ok(wheelHtml.includes("wheel-backdrop"));
+  assert.ok(wheelHtml.includes("wheel-thumb"));
+  assert.ok(wheelHtml.includes("Slate Vision CLI"), "Full title never truncated");
+  assert.ok(wheelHtml.includes("wheel-card-footer"));
+  assert.ok(wheelHtml.includes("wheel-card-actions"));
+});
+
 test("SectionHeader and Reveal remain clean and SSR-visible", () => {
   const html = renderToStaticMarkup(
     React.createElement(SectionHeader, {

@@ -58,39 +58,48 @@ interface FloatingThumbnail {
   depthY: number;
 }
 
+/**
+ * Floating background thumbnails.
+ *
+ * CENTER EXCLUSION ZONE (Aceternity "Hero Section With Infinite Scroll Cards"
+ * + SaaS Hero Collage safe-zone): these thumbnails live ONLY inside the right
+ * 7/12 `.wheel-backdrop`, which is `overflow: hidden`. They never render over
+ * the left 5/12 headline column, the status bar or the CTAs — the headline sits
+ * entirely on the plain field and never crosses a card.
+ */
 export const FLOATING_THUMBNAILS: readonly FloatingThumbnail[] = [
   {
     id: "thumb-hackstack",
     src: "/img/projects/hackstack.png",
-    positionClass: "top-[-18px] left-[4%] w-[108px]",
+    positionClass: "top-[5%] left-[3%] w-[104px]",
     depthX: 0.75,
     depthY: 0.65,
   },
   {
     id: "thumb-slate",
     src: "/img/projects/slate_vision-cli.png",
-    positionClass: "top-[-22px] right-[4%] w-[112px]",
+    positionClass: "top-[3%] right-[3%] w-[110px]",
     depthX: -0.85,
     depthY: 0.7,
   },
   {
     id: "thumb-wordcanvas",
     src: "/img/projects/wordcanvas3d.png",
-    positionClass: "bottom-[42px] left-[2%] w-[104px]",
+    positionClass: "bottom-[8%] left-[2%] w-[100px]",
     depthX: 0.65,
     depthY: -0.8,
   },
   {
     id: "thumb-pygame",
     src: "/img/projects/py_game_vault.png",
-    positionClass: "bottom-[38px] right-[3%] w-[108px]",
+    positionClass: "bottom-[6%] right-[2%] w-[104px]",
     depthX: -0.7,
     depthY: -0.75,
   },
   {
     id: "thumb-snugg",
     src: "/img/projects/snugg.png",
-    positionClass: "top-[14%] right-[0%] w-[96px]",
+    positionClass: "top-[40%] right-[1%] w-[92px]",
     depthX: 1,
     depthY: -0.6,
   },
@@ -179,7 +188,9 @@ export default function ProjectWheel() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [goNext, goPrev]);
 
-  // Subtle background thumbnail parallax strictly bounded to +-12px on >=768px
+  // Subtle background thumbnail parallax strictly bounded to +-12px on >=768px.
+  // Applied INSIDE the .wheel-backdrop (overflow hidden), so the parallax can
+  // never push a thumbnail out of the right 7/12 column.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -311,13 +322,15 @@ export default function ProjectWheel() {
       aria-roledescription="carousel"
       aria-label="Featured projects wheel"
       tabIndex={0}
-      className="wheel-root hero-enter-wheel outline-none"
+      className="wheel-root"
     >
-      {/* Max 5 floating background thumbnails — strictly inside right 7/12 backdrop,
-          opacity 0.35, parallax +-12px max, never over focused text */}
+      {/* Backdrop — the ONLY container that holds floating thumbnails.
+          overflow: hidden is the hard exclusion-zone boundary: thumbnails can
+          never escape the right 7/12 column, so they never cross the left
+          headline column, the status bar or the CTAs. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 hidden md:block"
+        className="wheel-backdrop"
       >
         {FLOATING_THUMBNAILS.map((thumb) => {
           const tx = clampParallaxOffset(parallax.x * thumb.depthX);
@@ -325,7 +338,7 @@ export default function ProjectWheel() {
           return (
             <div
               key={thumb.id}
-              className={`absolute aspect-[16/10] overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--surface)] opacity-[0.35] ${thumb.positionClass}`}
+              className={`wheel-thumb ${thumb.positionClass}`}
               style={{
                 transform: `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`,
                 transition: "transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -336,6 +349,8 @@ export default function ProjectWheel() {
                 alt=""
                 fill
                 sizes="120px"
+                loading="lazy"
+                decoding="async"
                 className="object-cover"
               />
             </div>
@@ -343,17 +358,20 @@ export default function ProjectWheel() {
         })}
       </div>
 
-      {/* Wheel / Mobile Vertical Swipe Stage */}
-        <div
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerCancel}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          data-cursor="drag"
-          className="wheel-stage relative z-10"
-        >
+      {/* Wheel / Mobile Vertical Swipe Stage.
+          Entrance animation lives on the STAGE only — the backdrop above is
+          visible in the very first paint, so the right side is never blank
+          black while images decode (all wheel images load lazy/async). */}
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        data-cursor="drag"
+        className="wheel-stage hero-enter-wheel"
+      >
         {WHEEL_PROJECTS.map((project, index) => {
           const slot = getWheelSlot(index, activeIndex);
           const isFocused = slot === "focused";
@@ -374,38 +392,40 @@ export default function ProjectWheel() {
               }}
               className="wheel-card"
             >
-              {/* 16:10 Project Viewport */}
-              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]">
+              {/* 16:10 Project Viewport — fixed aspect ratio, surface bg so the
+                  card chrome renders before the image decodes (no blank black). */}
+              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
                   fill
-                  priority={index === 0}
-                  sizes="(max-width: 767px) 92vw, 580px"
+                  sizes="(max-width: 767px) 92vw, 568px"
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className="object-cover object-top wheel-card-image"
                 />
               </div>
 
-              {/* Card Footer — ONLY focused card renders Demo + Source */}
-              <div className="flex min-h-[43px] flex-1 items-center justify-between gap-3 bg-[var(--surface)] px-4 py-2">
-                <div className="flex min-w-0 items-center gap-2">
+              {/* Card Footer — fixed-slot model (repeated-component-alignment):
+                  min-height (never fixed height), title WRAPS and is never
+                  ellipsised, meta wraps, Demo/Source pinned to the bottom with
+                  margin-top: auto. Cards grow with the text; the last line stays
+                  in view. */}
+              <div className="wheel-card-footer">
+                <div className="wheel-card-meta">
                   <span
-                    className="font-mono text-[12px] font-medium text-[var(--accent)]"
+                    className="wheel-card-dollar"
                     aria-hidden="true"
                   >
                     $
                   </span>
-                  <h2 className="truncate font-body text-[15px] font-medium text-[var(--text)]">
-                    {project.label}
-                  </h2>
-                  <span className="hidden truncate font-mono text-[11px] text-[var(--muted)] sm:inline">
-                    · {project.meta}
-                  </span>
+                  <h2 className="wheel-card-title">{project.label}</h2>
+                  <span className="wheel-card-meta-text">· {project.meta}</span>
                 </div>
 
                 {isFocused ? (
-                  <div className="flex shrink-0 items-center gap-3.5 font-mono text-[12px] font-medium">
+                  <div className="wheel-card-actions">
                     {project.demoUrl ? (
                       <a
                         href={project.demoUrl}
@@ -441,7 +461,7 @@ export default function ProjectWheel() {
       </div>
 
       {/* Prev / Next Controls + Active Project Indicator */}
-      <div className="relative z-20 mt-4 flex items-center justify-between gap-3">
+      <div className="wheel-controls relative z-20 mt-4 flex items-center justify-between gap-3">
         <div
           className="flex items-center gap-2 font-mono text-[12px] text-[var(--muted)]"
           aria-live="polite"
