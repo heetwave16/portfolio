@@ -31,9 +31,12 @@ export default function PortfolioApp({ initialData }: PortfolioAppProps) {
       <main id="main-content">
         <HeroSection payload={initialData} />
         <AboutSection />
+        <span id="lab" className="block scroll-mt-24" aria-hidden="true" />
         <SkillsSection />
         <OpenSourceSection payload={initialData} />
+        <span id="work" className="block scroll-mt-24" aria-hidden="true" />
         <SelectedWorkSection />
+        <span id="writing" className="block scroll-mt-24" aria-hidden="true" />
         <EducationAchievementsSection />
         <ContactSection />
       </main>

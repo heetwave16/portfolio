@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { buildPortfolioJsonLd, buildPortfolioMetadata } from "@/src/lib/seo";
 import { getThemeInitScript, THEME_COLORS } from "@/src/lib/theme";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["700", "800"],
   variable: "--font-bricolage",
   display: "swap",
   preload: true,
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jakarta",
-  display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -36,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`dark ${bricolage.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`dark ${bricolage.variable} ${jetbrains.variable}`}
     >
       <head>
         <meta name="theme-color" content={THEME_COLORS.dark} />

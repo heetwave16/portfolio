@@ -3,8 +3,8 @@ export type ThemeMode = "dark" | "light";
 export const THEME_STORAGE_KEY = "hm-portfolio-theme";
 export const DEFAULT_THEME: ThemeMode = "dark";
 export const THEME_COLORS: Record<ThemeMode, string> = {
-  dark: "#180E1A",
-  light: "#EEF4E6",
+  dark: "#0A0B0D",
+  light: "#0A0B0D",
 };
 
 export function parseThemeMode(value: unknown): ThemeMode | null {
