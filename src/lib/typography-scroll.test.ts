@@ -17,6 +17,13 @@ import ProjectWheel, {
 import Reveal from "../components/Reveal";
 import SectionHeader from "../components/SectionHeader";
 import SiteFooter from "../components/SiteFooter";
+import LabSection, { LAB_ITEMS } from "../components/LabSection";
+import WritingSection, { WRITING_POSTS } from "../components/WritingSection";
+import SelectedWorkSection, {
+  SELECTED_WORK_CARDS,
+} from "../components/SelectedWorkSection";
+import AboutSection from "../components/AboutSection";
+import ContactSection from "../components/ContactSection";
 
 const ROOT = process.cwd();
 
@@ -171,4 +178,103 @@ test("SectionHeader and Reveal remain clean and SSR-visible", () => {
   );
   assert.ok(revealHtml.includes('class="reveal"'));
   assert.ok(!revealHtml.includes("reveal-pending"));
+});
+
+test("Prompt 5: section order Home -> Selected Work -> Lab -> Writing -> About -> Open Source -> Contact", () => {
+  const appSource = readProjectFile("src/components/PortfolioApp.tsx");
+  const order = [
+    "<HeroSection",
+    "<SelectedWorkSection",
+    "<LabSection",
+    "<WritingSection",
+    "<AboutSection",
+    "<OpenSourceSection",
+    "<ContactSection",
+  ];
+  let lastIndex = -1;
+  for (const marker of order) {
+    const index = appSource.indexOf(marker);
+    assert.ok(index > lastIndex, `Expected ${marker} in PortfolioApp order`);
+    lastIndex = index;
+  }
+  // Skills and Education sections are gone from the page
+  assert.ok(!appSource.includes("SkillsSection"));
+  assert.ok(!appSource.includes("EducationAchievementsSection"));
+});
+
+test("Prompt 5: type scale hero clamp(56px,8vw,96px), H2 clamp(32px,4vw,48px), body 16-18px / 1.6", () => {
+  const tokensCss = readProjectFile("src/styles/tokens.css");
+  const globalsCss = readProjectFile("app/globals.css");
+
+  assert.match(tokensCss, /--text-hero:\s*clamp\(56px,\s*8vw,\s*96px\);/);
+  assert.match(tokensCss, /--text-h2:\s*clamp\(32px,\s*4vw,\s*48px\);/);
+  assert.match(tokensCss, /--leading-body:\s*1\.6;/);
+  assert.match(globalsCss, /\.hero-name\s*\{[^}]*font-size:\s*clamp\(56px,\s*8vw,\s*96px\);/);
+  // Contact end-card headline is the largest type after the hero
+  assert.match(
+    globalsCss,
+    /\.contact-endcard-title\s*\{[^}]*font-size:\s*clamp\(40px,\s*5\.5vw,\s*64px\);/
+  );
+});
+
+test("Prompt 5: Selected Work has exactly 3 wheel cards; Lab 3-6 items with Snake + Tetris; Writing <= 3 real posts", () => {
+  assert.equal(SELECTED_WORK_CARDS.length, 3);
+  assert.deepEqual(
+    SELECTED_WORK_CARDS.map((c) => c.title),
+    ["HackStack", "Slate Vision CLI", "Snugg"]
+  );
+  for (const card of SELECTED_WORK_CARDS) {
+    assert.ok(card.tags.length <= 3, `${card.title} must have at most 3 tags`);
+    assert.ok(card.sourceUrl.startsWith("https://github.com/"));
+  }
+  // Snugg ships Source only
+  const snugg = SELECTED_WORK_CARDS.find((c) => c.title === "Snugg");
+  assert.ok(snugg);
+  assert.equal(snugg.demoUrl, null);
+
+  // Lab: 3-6 items, Snake and Tetris present and playable, honest statuses
+  assert.ok(LAB_ITEMS.length >= 3 && LAB_ITEMS.length <= 6);
+  const labNames = LAB_ITEMS.map((i) => i.name);
+  assert.ok(labNames.some((n) => n.includes("Snake")));
+  assert.ok(labNames.some((n) => n.includes("Tetris")));
+  for (const item of LAB_ITEMS) {
+    assert.ok(
+      ["ongoing", "failed", "shipped"].includes(item.status),
+      `${item.name} must carry an honest status`
+    );
+    assert.ok(item.url.startsWith("https://github.com/"));
+  }
+  const labHtml = renderToStaticMarkup(React.createElement(LabSection));
+  assert.match(labHtml, /Shipped|Ongoing|Failed/);
+
+  // Writing: only real posts, max 3
+  assert.ok(WRITING_POSTS.length <= 3);
+  const writingHtml = renderToStaticMarkup(
+    React.createElement(WritingSection)
+  );
+  assert.ok(writingHtml.includes("No published writing yet"));
+
+  // About renders exactly one paragraph with the required facts
+  const aboutHtml = renderToStaticMarkup(React.createElement(AboutSection));
+  const aboutText = aboutHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(aboutText, /B\.Tech Computer Science \(AI &amp; Machine Learning\)/);
+  assert.match(aboutText, /2026–2030/);
+  assert.match(aboutText, /NST-ADYPU/);
+  assert.match(aboutText, /Pune/);
+  assert.match(aboutText, /AI tooling, full-stack systems, and terminal CLIs/);
+  assert.match(aboutText, /Internships|internships/);
+  assert.match(aboutText, /GSoC/);
+  assert.match(aboutText, /hackathon/i);
+  // No fake stats / percentages / invented achievements
+  assert.ok(!/\d+%/.test(aboutText));
+  assert.ok(!/achievement/i.test(aboutText));
+
+  // Contact end-card: functional mailto + real profile links, zero href="#"
+  const contactHtml = renderToStaticMarkup(
+    React.createElement(ContactSection)
+  );
+  assert.ok(contactHtml.includes("mailto:heetmehta16@gmail.com"));
+  assert.ok(contactHtml.includes("https://www.linkedin.com/in/heet-mehta-aab5a2417/"));
+  assert.ok(contactHtml.includes("https://github.com/heetwave16"));
+  assert.ok(!contactHtml.includes('href="#"'));
 });

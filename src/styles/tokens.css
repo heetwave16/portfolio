@@ -62,8 +62,8 @@
   --font-weight-mono: 400;
   --font-weight-mono-medium: 500;
 
-  --text-hero: clamp(64px, 9vw, 96px);
-  --text-h2: clamp(36px, 5vw, 44px);
+  --text-hero: clamp(56px, 8vw, 96px);
+  --text-h2: clamp(32px, 4vw, 48px);
   --text-h3: 22px;
   --text-lead: 19px;
   --text-body: 17px;
@@ -73,7 +73,7 @@
   --leading-hero: 0.98;
   --leading-h2: 1.05;
   --leading-h3: 1.2;
-  --leading-body: 1.65;
+  --leading-body: 1.6;
   --leading-label: 1.4;
 
   --tracking-hero: -0.02em;

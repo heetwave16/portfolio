@@ -58,114 +58,37 @@
     "snapshotNotice": "Showing cached snapshot (GitHub API unavailable or fallback mode)"
   },
   "projects": {
-    "eyebrow": "04 · Technical Projects",
-    "heading": "Selected systems, shipped in public.",
-    "subtitle": "Two documented case studies with the problem, decisions, and outcome — plus three smaller builds and one archived code-study fork. Every link points to running code or a verified repository.",
+    "eyebrow": "Selected Work",
+    "heading": "Three systems, shipped in public.",
+    "subtitle": "The three projects behind the wheel above — each with a live demo where one exists and a verified repository link. Snugg ships source only.",
     "emptyState": "No repositories match the active filter."
   },
+  "lab": {
+    "eyebrow": "Lab",
+    "heading": "Experiments, playable and in the wild.",
+    "subtitle": "Scratch builds and Slate experiments, each labelled with its real status — no completion claims beyond what is verified."
+  },
+  "writing": {
+    "eyebrow": "Writing",
+    "heading": "Notes, when they exist.",
+    "subtitle": "Only real, published writing appears here. Nothing is invented to fill the section.",
+    "emptyTitle": "No published writing yet.",
+    "emptyBody": "When I publish an article or write-up, it will appear here with its date. Until then, this section stays empty by design."
+  },
   "openSource": {
-    "eyebrow": "03 · Open Source",
+    "eyebrow": "Open Source",
     "heading": "Ten structured PRs. One merged external contribution.",
     "subtitle": "Every submission below is linked to the public pull request, changed files, and technical rationale. Status is reported exactly as it appears on GitHub.",
     "zeroStateTitle": "Building in public",
     "zeroStateBody": "No additional external merged pull requests beyond parvshah8002-design/Blue10.1 PR #1 yet."
   },
-  "skills": {
-    "eyebrow": "02 · Skills",
-    "heading": "A stack backed by code, not adjectives.",
-    "subtitle": "Each capability links to the repository or pull request where it was used. No percentages, no self-assessed ratings."
-  },
   "about": {
-    "eyebrow": "01 · About",
-    "heading": "1st-year CS (AI/ML), shipping in public.",
-    "bios": {
-      "short": [
-        "I am a 1st-year B.Tech Computer Science (AI & Machine Learning) student at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU), Pune. I learn systems engineering by building, testing, and deploying public tools across TypeScript, Python, PostgreSQL, and GNU AWK.",
-        "My focus is AI-assisted developer tooling, reproducible CLI verification, and schema-validated full-stack applications. I am looking for software engineering or applied AI/ML internships, GSoC contributor roles, and hackathon teams where I can own end-to-end features and automated tests."
-      ],
-      "medium": [
-        "I am a 1st-year B.Tech Computer Science (Artificial Intelligence & Machine Learning) undergraduate at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU), Pune. My technical focus spans AI-assisted developer tooling, reproducible CLI/AWK verification systems, and schema-validated full-stack TypeScript and PostgreSQL applications.",
-        "Across public repositories and Systems & AI (S&AI) open-source contributions, I have built HackStack for hackathon teams, engineered the browser-native Slate Vision POSIX visualizer, and submitted 10 verified pull requests to S-AI-Projects/awk. My objective is to secure a software engineering or applied AI/ML internship, participate as a GSoC contributor, and ship maintainable, test-backed production code."
-      ],
-      "detailed": [
-        "I am a 1st-year B.Tech Computer Science (AI & Machine Learning) undergraduate at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU) in Pune, India. Instead of keeping coursework in private folders, I learn systems engineering by building, testing, and deploying public tools across TypeScript, Python, PostgreSQL, and GNU AWK.",
-        "On the AI developer tooling side, I led engineering for HackStack (68 authored of 69 total commits, 18 merged PRs) at the CoNSTruct Hackathon—designing a provider-neutral AI gateway with deterministic JSON repair before Zod validation, Supabase autosave, and a 4-tab studio that turns a 2–3 sentence idea into a starter repo, live preview, and pitch deck. Alongside that, I built Slate Vision CLI from scratch across 14 commits with 50+ virtual POSIX commands, a 60 FPS force-directed filesystem graph, and 39/39 checks in an automated terminal verification suite.",
-        "Beyond personal tools, I overhauled the mobile-first design system and Supabase integration for Snugg, implemented Snake and Tetris from scratch in Py Game Vault to master state machines and collision math, and merged PR #1 on parvshah8002-design/Blue10.1 delivering a 3-pane citizen workstation dashboard. Most recently, I authored 10 structured S&AI open-source pull requests (R06-T051 to R06-T060) on S-AI-Projects/awk covering Bats reproducibility, mutation testing, O(1) complexity profiling, and SHA-256 sandboxed verification.",
-        "Right now, I am focused on software engineering and applied AI/ML internships, contributing to open-source communities toward GSoC, and partnering with engineering teams and hackathon squads where test-backed ownership matters."
-      ]
-    },
-    "now": {
-      "building": "WordCanvas3D — a browser tool for visualising text tokenisation and embeddings",
-      "learning": "Systems programming, applied ML, and open-source maintenance",
-      "seeking": "SWE / AI-ML internship · GSoC 2027 · hackathon team"
-    },
-    "highlights": [
-      {
-        "label": "Degree & Year",
-        "value": "B.Tech CS (AI/ML) · 1st Year"
-      },
-      {
-        "label": "Base",
-        "value": "Pune, India (IST) · NST-ADYPU"
-      },
-      {
-        "label": "Focus",
-        "value": "AI Tooling · Full-Stack · CLIs"
-      },
-      {
-        "label": "Target",
-        "value": "Internships · GSoC · Hackathons"
-      }
-    ],
-    "timeline": [
-      {
-        "date": "AUG 2026",
-        "title": "Started B.Tech CS (AI/ML) at NST-ADYPU, Pune",
-        "summary": "Began undergraduate studies in Computer Science & AI/ML with a focus on systems, data structures, and shipping public code."
-      },
-      {
-        "date": "SEP – OCT 2026",
-        "title": "Shipped Slate Vision CLI, Snugg & Py Game Vault",
-        "summary": "Built a 50+ command browser POSIX terminal visualizer with 39/39 automated checks, a mobile-first TanStack + Supabase app, and scratch Python arcade loops."
-      },
-      {
-        "date": "OCT – NOV 2026",
-        "title": "Merged Blue10.1 PR #1 & Built HackStack at CoNSTruct",
-        "summary": "Merged a 3-pane Next.js workstation dashboard PR externally (24 Oct 2026), then led HackStack engineering (68 authored of 69 total commits, 18 merged PRs) for student hackathon teams."
-      },
-      {
-        "date": "NOV 2026 · NOW",
-        "title": "10 S&AI PRs submitted & open to internships / GSoC",
-        "summary": "Submitted R06-T051 through R06-T060 on S-AI-Projects/awk and actively seeking SWE / AI-ML internships, GSoC contributor roles, and hackathons."
-      }
-    ],
-    "process": [
-      {
-        "index": "01",
-        "title": "Understand the failure modes",
-        "summary": "Break the problem down to explicit schemas, edge cases, and failure modes before writing UI or glue code."
-      },
-      {
-        "index": "02",
-        "title": "Keep the core pure",
-        "summary": "Build typed contracts, clean state machines, and deterministic data flows that can be tested without a browser."
-      },
-      {
-        "index": "03",
-        "title": "Verify before shipping",
-        "summary": "Back every feature with automated checks—Vitest, Python harnesses, Bats—and deploy with readable source on GitHub."
-      }
-    ],
-    "skillsHeading": "Languages by repository bytes",
-    "skillsCaption": "Measured directly by byte volume across public github.com/heetwave16 repositories."
-  },
-  "education": {
-    "eyebrow": "05 · Education & Achievements",
-    "heading": "Academic record and verifiable milestones.",
-    "subtitle": "Coursework, dates, and achievements with public links wherever a claim can be checked."
+    "eyebrow": "About",
+    "heading": "Building in public, one system at a time.",
+    "paragraph": "I am a first-year B.Tech Computer Science (AI & Machine Learning) student at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU) in Pune, studying 2026–2030. My focus is AI tooling, full-stack systems, and terminal CLIs — I learn by building, testing, and shipping public tools rather than collecting tutorials. I am targeting software engineering and applied AI/ML internships, GSoC contributor roles, and hackathon teams where I can own end-to-end features."
   },
   "contact": {
-    "eyebrow": "06 · Contact",
+    "eyebrow": "Contact",
     "heading": "Have a role, an OSS issue, or a build sprint in mind?",
     "lead": "Open to software engineering and AI/ML internships, GSoC 2027, and hackathon teams. The fastest way to reach me is email.",
     "emailActionLabel": "Email Heet",

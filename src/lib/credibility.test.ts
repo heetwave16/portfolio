@@ -52,28 +52,35 @@ test("HackStack and Slate Vision CLI case studies match exact verified commits, 
   ]);
 });
 
-test("SelectedWorkSection enforces WordCanvas3D live URL, Filee fork/study honesty, and Snugg Source-only", () => {
+test("SelectedWorkSection renders exactly 3 wheel cards with verified Demo/Source links and Snugg Source-only", () => {
   const html = renderToStaticMarkup(React.createElement(SelectedWorkSection));
+  const plainText = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
-  // WordCanvas3D repointed to tokens-app-six.vercel.app + repo
-  assert.ok(html.includes("WordCanvas3D"));
-  assert.ok(html.includes("https://tokens-app-six.vercel.app"));
-  assert.ok(html.includes("https://github.com/heetwave16/WordCanvas3D"));
-  assert.ok(!html.includes("wordcanvas3d.vercel.app"));
-
-  // Filee: honest archived C# fork of KnifeLemon/Filee, no Live link, no Python/Streamlit claim
-  assert.ok(html.includes("KnifeLemon/Filee"));
-  assert.ok(html.includes("C#"));
-  assert.ok(html.includes("Archived fork"));
-  assert.ok(!html.includes("filee.sh"));
-  assert.ok(!/streamlit/i.test(html));
-
-  // Snugg: 6 commits, exact stack, Source only (no Live link)
-  assert.ok(html.includes("6 commits"));
-  for (const tech of ["TanStack Start", "TypeScript", "React", "Tailwind", "Supabase"]) {
-    assert.ok(html.includes(tech), `Expected Snugg stack to include ${tech}`);
+  // Exactly the three wheel projects, no 4th card
+  for (const title of ["HackStack", "Slate Vision CLI", "Snugg"]) {
+    assert.ok(html.includes(title), `Expected Selected Work card ${title}`);
   }
+  assert.ok(!html.includes("WordCanvas3D"));
+  assert.ok(!html.includes("Filee"));
+  assert.ok(!html.includes("Py Game Vault"));
+
+  // Each card carries year, role, and at most 3 tags
+  assert.match(plainText, /2026/);
+  assert.match(plainText, /Lead Engineer/);
+  assert.match(plainText, /Solo Creator/);
+  assert.match(plainText, /Co-Creator/);
+
+  // Verified Demo + Source links
+  assert.ok(html.includes("https://hack-stack-sooty.vercel.app"));
+  assert.ok(html.includes("https://github.com/heetwave16/HackStack"));
+  assert.ok(html.includes("https://slatevision-cli.vercel.app"));
+  assert.ok(html.includes("https://github.com/heetwave16/slate_vision-cli"));
+  assert.ok(html.includes("https://github.com/heetwave16/Snugg"));
+
+  // Snugg: Source only — no Live/Demo link, no banned snugg-xi deployment
+  assert.ok(plainText.includes("Source only"));
   assert.ok(!html.includes("snugg-xi.vercel.app"));
+  assert.ok(!html.includes('href="#"'));
 });
 
 test("Open Source renders '148 contributions, as of 1 Dec 2026', S&AI PRs #75-84 Submitted, and Blue10.1 PR #1 Merged 24 Oct 2026", () => {

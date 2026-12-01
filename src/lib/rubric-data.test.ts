@@ -14,21 +14,33 @@ import {
   VERIFIED_ACHIEVEMENTS,
 } from "./rubric-data";
 
-test("Section 1 (About Me): concise 3-5 sentence original bio without generic filler or placeholders", () => {
-  const defaultBio = content.about.bios.medium.join(" ");
-  const sentences = defaultBio
+test("Section 1 (About): single original paragraph stating degree, focus, and targets without filler or placeholders", () => {
+  const paragraph = content.about.paragraph;
+  const sentences = paragraph
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.trim())
     .filter(Boolean);
 
-  assert.ok(
-    sentences.length >= 3 && sentences.length <= 5,
-    `Expected 3-5 sentences in default About bio, got ${sentences.length}`
+  // Prompt 5: About is one paragraph only
+  assert.equal(
+    typeof paragraph,
+    "string",
+    "Expected About to be a single paragraph string"
   );
-  assert.equal(findPlaceholderViolations([defaultBio]).length, 0);
-  assert.match(defaultBio, /B\.Tech|Computer Science/i);
-  assert.match(defaultBio, /1st-year|first-year/i);
-  assert.match(defaultBio, /internship|GSoC/i);
+  assert.ok(
+    sentences.length >= 2 && sentences.length <= 5,
+    `Expected a concise 2-5 sentence paragraph, got ${sentences.length}`
+  );
+  assert.equal(findPlaceholderViolations([paragraph]).length, 0);
+  assert.match(paragraph, /B\.Tech Computer Science \(AI & Machine Learning\)/);
+  assert.match(paragraph, /2026–2030/);
+  assert.match(paragraph, /NST-ADYPU/);
+  assert.match(paragraph, /Pune/);
+  assert.match(paragraph, /AI tooling, full-stack systems, and terminal CLIs/);
+  assert.match(paragraph, /internship|GSoC/i);
+  // No fake stats, percentages, or invented achievements
+  assert.ok(!/\d+%/.test(paragraph));
+  assert.ok(!/achievement/i.test(paragraph));
 });
 
 test("Section 2 (Skills): categorized skills with at least one valid HTTPS code/PR evidence link per skill", () => {
