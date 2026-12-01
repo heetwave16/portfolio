@@ -41,7 +41,7 @@ export default function AboutSection() {
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] to-transparent opacity-70"
+                        className="absolute inset-x-0 top-0 h-[2px] bg-[var(--accent)] opacity-70"
                       />
                       <span className="font-body text-[length:var(--text-small)] font-medium tabular-nums text-[var(--brass)]">
                         {principle.index}

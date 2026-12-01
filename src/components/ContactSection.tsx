@@ -4,6 +4,7 @@ import content from "@/src/content/content.json";
 import { SITE_CONFIG } from "@/src/config";
 import CopyEmailButton from "./CopyEmailButton";
 import LocalTime from "./LocalTime";
+import MagneticButton from "./MagneticButton";
 
 export default function ContactSection() {
   const { contact, footer } = content;
@@ -46,18 +47,23 @@ export default function ContactSection() {
             </a>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${SITE_CONFIG.email}`} className="btn btn-primary">
+              <MagneticButton
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="btn btn-primary"
+                dataCursor="view"
+              >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {contact.emailActionLabel}
-              </a>
-              <a
+              </MagneticButton>
+              <MagneticButton
                 href={SITE_CONFIG.resumePath}
                 download="Heet-Mehta-Resume.pdf"
                 className="btn btn-secondary"
+                dataCursor="view"
               >
                 <FileDown className="h-4 w-4" aria-hidden="true" />
                 {contact.resumeActionLabel}
-              </a>
+              </MagneticButton>
               <CopyEmailButton
                 email={SITE_CONFIG.email}
                 label={contact.copyActionLabel}

@@ -344,15 +344,16 @@ export default function ProjectWheel() {
       </div>
 
       {/* Wheel / Mobile Vertical Swipe Stage */}
-      <div
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="wheel-stage relative z-10"
-      >
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          data-cursor="drag"
+          className="wheel-stage relative z-10"
+        >
         {WHEEL_PROJECTS.map((project, index) => {
           const slot = getWheelSlot(index, activeIndex);
           const isFocused = slot === "focused";
@@ -382,7 +383,7 @@ export default function ProjectWheel() {
                   priority={index === 0}
                   sizes="(max-width: 767px) 92vw, 580px"
                   draggable={false}
-                  className="object-cover object-top"
+                  className="object-cover object-top wheel-card-image"
                 />
               </div>
 
@@ -410,6 +411,7 @@ export default function ProjectWheel() {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-cursor="play"
                         className="wheel-action-link inline-flex items-center gap-1 text-[var(--accent)]"
                       >
                         <span>Demo</span>
@@ -424,6 +426,7 @@ export default function ProjectWheel() {
                       href={project.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-cursor="view"
                       className="wheel-action-link inline-flex items-center gap-1 text-[var(--text)]"
                     >
                       <span>Source</span>

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import Navbar from "@/src/components/Navbar";
 import SiteFooter from "@/src/components/SiteFooter";
+import MagneticButton from "@/src/components/MagneticButton";
 import { ThemeProvider } from "@/src/components/ThemeProvider";
 import {
   getAllCaseStudySlugs,
@@ -82,25 +83,27 @@ export default async function CaseStudyPage({
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 {study.liveUrl ? (
-                  <a
+                  <MagneticButton
                     href={study.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary"
+                    dataCursor="play"
                   >
                     Live deployment
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  </MagneticButton>
                 ) : null}
-                <a
+                <MagneticButton
                   href={study.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-secondary"
+                  dataCursor="view"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   Source
-                </a>
+                </MagneticButton>
               </div>
 
               <div className="frame-corners mt-10">

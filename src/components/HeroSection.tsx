@@ -2,6 +2,7 @@ import React from "react";
 import type { GitHubPayload } from "@/src/types/portfolio";
 import LocalTime from "./LocalTime";
 import ProjectWheel from "./ProjectWheel";
+import MagneticButton from "./MagneticButton";
 
 interface HeroSectionProps {
   payload?: GitHubPayload | null;
@@ -66,12 +67,20 @@ export default function HeroSection({ payload: _payload }: HeroSectionProps) {
               </p>
 
               <div className="hero-enter-ctas mt-8 flex flex-wrap items-center gap-3">
-                <a href="#work" className="hero-cta-primary">
+                <MagneticButton
+                  href="#work"
+                  className="hero-cta-primary"
+                  dataCursor="view"
+                >
                   View Work
-                </a>
-                <a href="#contact" className="hero-cta-secondary">
+                </MagneticButton>
+                <MagneticButton
+                  href="#contact"
+                  className="hero-cta-secondary"
+                  dataCursor="view"
+                >
                   Contact
-                </a>
+                </MagneticButton>
               </div>
             </div>
 

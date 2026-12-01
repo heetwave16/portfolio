@@ -1,6 +1,14 @@
 "use client";
 
 import React, { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import {
+  EASE_OUT,
+  REVEAL_DURATION_S,
+  REVEAL_TRIGGER_TOP,
+  REVEAL_Y_START_PX,
+  registerMotionPlugins,
+} from "@/src/lib/motion";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -11,9 +19,10 @@ interface RevealProps {
 }
 
 /**
- * Reveals content once on first view (opacity 0 -> 1, translateY 8px -> 0,
- * 200ms ease-out, no delay/stagger). Content renders visible on SSR and stays
- * visible if JavaScript is disabled or reduced motion is preferred.
+ * GSAP ScrollTrigger reveal: fires once when the element top reaches 85% of
+ * the viewport, animating autoAlpha 0 -> 1 and y 32px -> 0 over 0.7s with the
+ * single locked easing. Transform/opacity only. Content renders visible on SSR
+ * and stays visible if JavaScript is disabled or reduced motion is preferred.
  */
 export default function Reveal({
   children,
@@ -21,87 +30,72 @@ export default function Reveal({
   as = "div",
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
-  const revealedRef = useRef(false);
 
   useLayoutEffect(() => {
     const element = ref.current;
-    if (!element || revealedRef.current) return;
+    if (!element) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      revealedRef.current = true;
+    if (typeof window === "undefined" || typeof gsap === "undefined") {
       element.classList.remove("reveal-pending");
       return;
     }
 
     const reducedQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     if (reducedQuery?.matches) {
-      revealedRef.current = true;
       element.classList.remove("reveal-pending");
       return;
     }
 
-    const rect = element.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
-      revealedRef.current = true;
-      element.classList.remove("reveal-pending");
+    registerMotionPlugins();
+
+    // Already past the trigger line on load: reveal immediately, no ScrollTrigger.
+    const inViewNow =
+      element.getBoundingClientRect().top <
+      window.innerHeight * REVEAL_TRIGGER_TOP;
+
+    if (inViewNow) {
+      gsap.fromTo(
+        element,
+        { autoAlpha: 0, y: REVEAL_Y_START_PX },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: REVEAL_DURATION_S,
+          ease: EASE_OUT,
+        }
+      );
       return;
     }
 
     element.classList.add("reveal-pending");
 
-    let observer: IntersectionObserver | null = null;
-
-    const reveal = () => {
-      if (revealedRef.current) return;
-      revealedRef.current = true;
-      element.classList.remove("reveal-pending");
-      observer?.disconnect();
-      window.removeEventListener("hashchange", checkPosition);
-      window.removeEventListener("scrollend", checkPosition);
-      reducedQuery?.removeEventListener("change", onReducedChange);
-    };
-
-    const checkPosition = () => {
-      if (revealedRef.current) return;
-      if (element.getBoundingClientRect().top < window.innerHeight) {
-        reveal();
+    const tween = gsap.fromTo(
+      element,
+      { autoAlpha: 0, y: REVEAL_Y_START_PX },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: REVEAL_DURATION_S,
+        ease: EASE_OUT,
+        scrollTrigger: {
+          trigger: element,
+          start: `top ${Math.round(REVEAL_TRIGGER_TOP * 100)}%`,
+          once: true,
+        },
       }
-    };
-
-    const onReducedChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        reveal();
-      }
-    };
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-            reveal();
-            break;
-          }
-        }
-      },
-      { threshold: 0 }
     );
 
-    observer.observe(element);
-    window.addEventListener("hashchange", checkPosition);
-    window.addEventListener("scrollend", checkPosition);
-    reducedQuery?.addEventListener("change", onReducedChange);
-
     return () => {
-      observer?.disconnect();
-      window.removeEventListener("hashchange", checkPosition);
-      window.removeEventListener("scrollend", checkPosition);
-      reducedQuery?.removeEventListener("change", onReducedChange);
+      tween.scrollTrigger?.kill();
+      tween.kill();
       element.classList.remove("reveal-pending");
     };
   }, [className]);
 
   const Tag = as as "div";
-  const mergedClassName = ["reveal", className ?? ""].filter(Boolean).join(" ");
+  const mergedClassName = ["reveal", className ?? ""]
+    .filter(Boolean)
+    .join(" ");
 
   return React.createElement(
     Tag,

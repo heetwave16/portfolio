@@ -87,7 +87,7 @@ export default function EducationAchievementsSection() {
             <ul className="mt-4 space-y-4">
               {VERIFIED_ACHIEVEMENTS.map((achievement) => (
                 <Reveal as="li" key={achievement.id}>
-                  <article className="card-interactive p-5">
+                  <article className="card-interactive p-5" data-cursor="view">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h4 className="max-w-[52ch] font-body text-[length:var(--text-body)] font-semibold leading-[1.4] text-[var(--text)]">
                         {achievement.title}

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { buildPortfolioJsonLd, buildPortfolioMetadata } from "@/src/lib/seo";
 import { getThemeInitScript, THEME_COLORS } from "@/src/lib/theme";
+import SmoothScroll from "@/src/components/SmoothScroll";
+import CustomCursor from "@/src/components/CustomCursor";
+import PageTransition from "@/src/components/PageTransition";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -40,7 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning className="min-h-screen antialiased">
-        {children}
+        <SmoothScroll />
+        <CustomCursor />
+        <PageTransition>{children}</PageTransition>
       </body>
     </html>
   );

@@ -80,7 +80,10 @@ export default function SelectedWorkSection() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {CASE_STUDIES.map((study, index) => (
             <Reveal key={study.slug}>
-              <article className="group card-interactive relative flex h-full flex-col overflow-hidden">
+              <article
+                className="group card-interactive relative flex h-full flex-col overflow-hidden"
+                data-cursor="view"
+              >
                 <div
                   className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
                   style={{
@@ -116,7 +119,7 @@ export default function SelectedWorkSection() {
                       alt={study.screenshotAlt}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover object-top transition-transform duration-200 ease-out group-hover:scale-[1.02]"
+                      className="object-cover object-top card-zoom-image"
                     />
                   </div>
                 </Link>
@@ -189,7 +192,10 @@ export default function SelectedWorkSection() {
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
             {SUPPORTING_BUILDS.map((build, idx) => (
               <Reveal key={build.name}>
-                <article className="card-interactive flex h-full flex-col justify-between p-5">
+                <article
+                  className="card-interactive flex h-full flex-col justify-between p-5"
+                  data-cursor="view"
+                >
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-[length:var(--text-small)] font-medium text-[var(--accent-text)]">

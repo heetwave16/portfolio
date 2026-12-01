@@ -113,7 +113,7 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
               </div>
             </Reveal>
 
-            <div className="card-interactive mt-4 p-5">
+            <div className="card-interactive mt-4 p-5" data-cursor="view">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="type-mono-label text-[var(--accent-text)]">
                   Merged external contribution
@@ -162,6 +162,7 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="card-interactive mt-4 flex items-center justify-between gap-2 px-4 py-3 font-body text-[length:var(--text-small)] font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
+              data-cursor="view"
             >
               <span className="flex items-center gap-2">
                 <Github className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
