@@ -16,7 +16,7 @@ export default function NotFound() {
       <main id="main-content" className="flex min-h-[calc(100vh-140px)] flex-col pt-[var(--nav-height)]">
         <div className="site-wrap flex flex-1 flex-col justify-center py-20">
           <p className="eyebrow">Status 404 · Route not found</p>
-          <h1 className="display mt-6">
+          <h1 className="h1 mt-6">
             404<span className="text-[var(--accent)]">.</span>
           </h1>
           <p className="lead measure mt-4 text-[var(--text-secondary)]">

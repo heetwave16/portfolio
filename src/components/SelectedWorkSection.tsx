@@ -68,38 +68,37 @@ export default function SelectedWorkSection() {
               href={`${SITE_CONFIG.githubUrl}?tab=repositories`}
               target="_blank"
               rel="noopener noreferrer"
-              className="link text-[12px]"
+              className="link text-[length:var(--text-small)]"
             >
               All repositories
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           }
         />
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {CASE_STUDIES.map((study, index) => (
-            <Reveal key={study.slug} delay={index * 0.06}>
+            <Reveal key={study.slug}>
               <article className="group card-interactive relative flex h-full flex-col overflow-hidden">
-                <div className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
+                <div
+                  className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
                   style={{
                     borderColor: "var(--glass-border-strong)",
                     background: "var(--glass-bg-strong)",
-                    backdropFilter: "blur(16px) saturate(165%)",
-                    WebkitBackdropFilter: "blur(16px) saturate(165%)",
                   }}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="flex items-center gap-1" aria-hidden="true">
-                      <span className="h-2.5 w-2.5 rounded-full transition-opacity group-hover:opacity-100 opacity-70" style={{ background: "#FF5F57" }} />
-                      <span className="h-2.5 w-2.5 rounded-full transition-opacity group-hover:opacity-100 opacity-70" style={{ background: "#FFBD2E" }} />
-                      <span className="h-2.5 w-2.5 rounded-full transition-opacity group-hover:opacity-100 opacity-70" style={{ background: "#28C840" }} />
+                      <span className="h-2.5 w-2.5 rounded-full opacity-70 transition-opacity group-hover:opacity-100" style={{ background: "#FF5F57" }} />
+                      <span className="h-2.5 w-2.5 rounded-full opacity-70 transition-opacity group-hover:opacity-100" style={{ background: "#FFBD2E" }} />
+                      <span className="h-2.5 w-2.5 rounded-full opacity-70 transition-opacity group-hover:opacity-100" style={{ background: "#28C840" }} />
                     </span>
-                    <span className="mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-text)]">
+                    <span className="text-[length:var(--text-small)] font-medium text-[var(--accent-text)]">
                       Case study {String(index + 1).padStart(2, "0")} · {study.repoName}
                     </span>
                   </div>
                   {study.liveUrl ? (
-                    <span className="mono flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[var(--success)]">
+                    <span className="flex items-center gap-1.5 text-[length:var(--text-small)] font-medium text-[var(--success)]">
                       <span className="status-dot" aria-hidden="true" />
                       Live
                     </span>
@@ -116,13 +115,13 @@ export default function SelectedWorkSection() {
                       alt={study.screenshotAlt}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      className="object-cover object-top transition-transform duration-200 ease-out group-hover:scale-[1.02]"
                     />
                   </div>
                 </Link>
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--text)]">
+                  <h3 className="h3 text-[var(--text)]">
                     <Link
                       href={`/projects/${study.slug}`}
                       className="transition-colors hover:text-[var(--accent-text)]"
@@ -130,11 +129,11 @@ export default function SelectedWorkSection() {
                       {study.name}
                     </Link>
                   </h3>
-                  <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+                  <p className="body-copy mt-2.5">
                     {study.oneLiner}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mb-6 mt-4 flex flex-wrap gap-1.5">
                     {study.stack.map((item) => (
                       <span key={item} className="chip">
                         {item}
@@ -142,10 +141,10 @@ export default function SelectedWorkSection() {
                     ))}
                   </div>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-5 mt-6">
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-5">
                     <Link
                       href={`/projects/${study.slug}`}
-                      className="link text-[13px] text-[var(--accent-text)]"
+                      className="link text-[length:var(--text-small)] text-[var(--accent-text)]"
                     >
                       Read case study
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -155,7 +154,7 @@ export default function SelectedWorkSection() {
                         href={study.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link text-[13px]"
+                        className="link text-[length:var(--text-small)]"
                       >
                         Live
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -165,7 +164,7 @@ export default function SelectedWorkSection() {
                       href={study.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link text-[13px]"
+                      className="link text-[length:var(--text-small)]"
                       aria-label={`${study.name} on GitHub`}
                     >
                       <Github className="h-3.5 w-3.5" aria-hidden="true" />
@@ -181,36 +180,36 @@ export default function SelectedWorkSection() {
         <div className="mt-16">
           <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border-strong)] pb-3">
             <h3 className="type-mono-label text-[var(--text)]">Supporting builds</h3>
-            <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            <span className="text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
               Smaller, still real
             </span>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
             {SUPPORTING_BUILDS.map((build, idx) => (
-              <Reveal key={build.name} delay={idx * 0.05}>
+              <Reveal key={build.name}>
                 <article className="card-interactive flex h-full flex-col justify-between p-5">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent-text)]">
+                      <span className="text-[length:var(--text-small)] font-medium text-[var(--accent-text)]">
                         {String(idx + 3).padStart(2, "0")} · {build.category}
                       </span>
                       {build.liveUrl ? (
-                        <span className="mono flex items-center gap-1.5 text-[10px] uppercase tracking-[0.1em] text-[var(--success)]">
+                        <span className="flex items-center gap-1.5 text-[length:var(--text-small)] font-medium text-[var(--success)]">
                           <span className="status-dot" aria-hidden="true" />
                           Live
                         </span>
                       ) : (
-                        <span className="mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                        <span className="text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
                           Source
                         </span>
                       )}
                     </div>
 
-                    <h4 className="mt-3 font-display text-[20px] font-bold tracking-[-0.02em] text-[var(--text)]">
+                    <h4 className="h3 mt-3 text-[var(--text)]">
                       {build.name}
                     </h4>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                    <p className="body-copy mt-2">
                       {build.summary}
                     </p>
                   </div>
@@ -218,7 +217,7 @@ export default function SelectedWorkSection() {
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
                     <div className="flex flex-wrap gap-1.5">
                       {build.stack.map((tech) => (
-                        <span key={tech} className="chip !py-1 !text-[10px]">
+                        <span key={tech} className="chip">
                           {tech}
                         </span>
                       ))}
@@ -230,20 +229,20 @@ export default function SelectedWorkSection() {
                           href={build.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-underline text-[12px]"
+                          className="link-underline text-[length:var(--text-small)]"
                         >
                           Live
-                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ) : null}
                       <a
                         href={build.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-underline text-[12px]"
+                        className="link-underline text-[length:var(--text-small)]"
                       >
                         GitHub
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>
                   </div>

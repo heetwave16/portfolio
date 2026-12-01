@@ -55,7 +55,7 @@ export default function ContributionHeatmap({
           <p className="type-mono-label text-[var(--text-muted)]">Contributions</p>
           <p className="metric-value mt-2">{total}</p>
         </div>
-        <p className="mono text-[11px] text-[var(--text-muted)]">{span}</p>
+        <p className="mono-data text-[var(--text-muted)]">{span}</p>
       </div>
 
       <div
@@ -74,7 +74,7 @@ export default function ContributionHeatmap({
           {DAY_LABELS.map((label, index) => (
             <span
               key={`label-${index}`}
-              className="mono flex items-center pr-1 text-[9px] leading-none text-[var(--text-muted)]"
+              className="font-body flex items-center pr-1.5 text-[length:var(--text-small)] font-medium leading-none text-[var(--text-muted)]"
               style={{ gridColumn: 1, gridRow: index + 1 }}
               aria-hidden="true"
             >
@@ -107,7 +107,7 @@ export default function ContributionHeatmap({
                   onMouseEnter={() => setReadout({ date: day.date, count: day.contributionCount })}
                   onFocus={() => setReadout({ date: day.date, count: day.contributionCount })}
                   onClick={() => setReadout({ date: day.date, count: day.contributionCount })}
-                  className={`aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-100 hover:scale-110 focus-visible:scale-110 ${
+                  className={`aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-100 ease-out hover:scale-110 focus-visible:scale-110 ${
                     isSelected ? "ring-1 ring-[var(--text)] ring-offset-1 ring-offset-[var(--surface)]" : ""
                   }`}
                   style={{
@@ -123,23 +123,35 @@ export default function ContributionHeatmap({
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="mono min-h-[16px] text-[11px] text-[var(--text-muted)]">
-          {readout
-            ? `${formatDate(readout.date)} · ${readout.count} contribution${readout.count === 1 ? "" : "s"}`
-            : "Hover or tap a cell for the daily count"}
+        <p
+          aria-live="polite"
+          className="font-body min-h-[20px] text-[length:var(--text-small)] font-medium text-[var(--text-muted)]"
+        >
+          {readout ? (
+            <>
+              <time dateTime={readout.date} className="mono-data text-[var(--text-secondary)]">
+                {formatDate(readout.date)}
+              </time>
+              {" · "}
+              <span className="mono-data text-[var(--text-secondary)]">{readout.count}</span>{" "}
+              contribution{readout.count === 1 ? "" : "s"}
+            </>
+          ) : (
+            "Hover or tap a cell for the daily count"
+          )}
         </p>
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="mono text-[9px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+          <span className="font-body text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
             Less
           </span>
           {HEAT.map((color) => (
             <span
               key={color}
-              className="h-[9px] w-[9px] rounded-[1px]"
+              className="h-[10px] w-[10px] rounded-[2px]"
               style={{ backgroundColor: color }}
             />
           ))}
-          <span className="mono text-[9px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+          <span className="font-body text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
             More
           </span>
         </div>
