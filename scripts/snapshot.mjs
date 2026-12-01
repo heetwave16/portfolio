@@ -387,7 +387,9 @@ async function fetchPublicSnapshot() {
       }
 
       const override = findOverride(reposConfig.overrides, repo.name);
-      const rawCandidate = override?.liveUrl || repo.homepage || null;
+      const rawCandidate = override?.disableLiveUrl
+        ? null
+        : override?.liveUrl || repo.homepage || null;
       let liveUrl = null;
       if (rawCandidate && typeof rawCandidate === "string") {
         try {
@@ -450,7 +452,12 @@ async function fetchPublicSnapshot() {
   };
 
   const nonForkSorted = enrichedRepos
-    .filter((r) => !r.isFork && r.latestCommitMessage)
+    .filter(
+      (r) =>
+        !r.isFork &&
+        r.latestCommitMessage &&
+        !["heetport", "portfolio"].includes(r.name.toLowerCase())
+    )
     .sort((a, b) => Date.parse(b.latestCommitDate || b.pushedAt) - Date.parse(a.latestCommitDate || a.pushedAt));
 
   const topPush = nonForkSorted[0];

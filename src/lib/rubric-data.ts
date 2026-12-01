@@ -24,7 +24,7 @@ export interface SaiPullRequestEntry {
   title: string;
   url: string;
   submittedAt: string;
-  status: "Open" | "Merged";
+  status: "Submitted" | "Merged";
   category: SaiPrCategory;
   filesChanged: string[];
   codeModifications: string;
@@ -316,7 +316,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Explain canonical case decisions for difference of squares",
     url: "https://github.com/S-AI-Projects/awk/pull/75",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Docs & Analysis",
     filesChanged: [
       "exercises/practice/difference-of-squares/.meta/tests.toml",
@@ -334,7 +334,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Make beer song test generation path reproducible",
     url: "https://github.com/S-AI-Projects/awk/pull/76",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Tooling & Checks",
     filesChanged: [
       "docs/maintenance/beer-song.md",
@@ -352,7 +352,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Find a test that distinguishes a wrong wordy implementation",
     url: "https://github.com/S-AI-Projects/awk/pull/77",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Tooling & Checks",
     filesChanged: [
       "exercises/practice/wordy/.docs/hints.md",
@@ -370,7 +370,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Clarify the reference implementation in rna transcription",
     url: "https://github.com/S-AI-Projects/awk/pull/78",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Docs & Analysis",
     filesChanged: [
       "exercises/practice/rna-transcription/.meta/example.awk",
@@ -388,7 +388,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Measure the scaling of the leap reference",
     url: "https://github.com/S-AI-Projects/awk/pull/79",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Tooling & Checks",
     filesChanged: [
       "exercises/practice/leap/.meta/example.awk",
@@ -406,7 +406,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Explain two approaches to crypto square in AWK",
     url: "https://github.com/S-AI-Projects/awk/pull/80",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Docs & Analysis",
     filesChanged: [
       "exercises/practice/crypto-square/.docs/hints.md",
@@ -425,7 +425,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Add AWK-specific guidance for armstrong-numbers",
     url: "https://github.com/S-AI-Projects/awk/pull/81",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Docs & Analysis",
     filesChanged: [
       "exercises/practice/armstrong-numbers/.docs/hints.md",
@@ -443,7 +443,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Map the maintained files for knapsack",
     url: "https://github.com/S-AI-Projects/awk/pull/82",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Tooling & Checks",
     filesChanged: [
       "docs/maintenance/knapsack.md",
@@ -461,7 +461,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Run isogram without altering its learner files",
     url: "https://github.com/S-AI-Projects/awk/pull/83",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Tooling & Checks",
     filesChanged: [
       "docs/maintenance/isogram.md",
@@ -479,7 +479,7 @@ export const SAI_PULL_REQUESTS: SaiPullRequestEntry[] = [
     title: "Explain the subtle contract cases in pangram",
     url: "https://github.com/S-AI-Projects/awk/pull/84",
     submittedAt: "2026-11-18",
-    status: "Open",
+    status: "Submitted",
     category: "Docs & Analysis",
     filesChanged: [
       "exercises/practice/pangram/.docs/hints.md",
@@ -533,7 +533,7 @@ export const VERIFIED_ACHIEVEMENTS: VerifiedAchievement[] = [
     organization: "Team Blue10.1 · Newton School of Technology (NST-ADYPU)",
     date: "November 2026",
     summary:
-      "Led full-stack and AI-pipeline engineering (68 commits, 18 merged pull requests) to ship a schema-validated hackathon codebase, live preview, 10-slide pitch deck, and demo kit generator.",
+      "Led full-stack and AI-pipeline engineering (68 authored of 69 total commits, 18 merged PRs) to ship a schema-validated hackathon codebase, live preview, 10-slide pitch deck, and demo kit generator.",
     verificationLinks: [
       {
         label: "Live Deployment",
@@ -549,7 +549,7 @@ export const VERIFIED_ACHIEVEMENTS: VerifiedAchievement[] = [
     id: "blue10-workstation-pr",
     title: "Team Blue10.1 — Merged 3-Pane Citizen Workstation Dashboard (Yojana Saathi)",
     organization: "parvshah8002-design/Blue10.1 · Collaborative Build",
-    date: "October 24, 2026",
+    date: "24 Oct 2026",
     summary:
       "Engineered and merged PR #1 delivering a 3-pane intake, live scheme-eligibility matrix, inspector drawer, printable slip modal, and unit-tested workstation engine in Next.js.",
     verificationLinks: [
@@ -561,11 +561,11 @@ export const VERIFIED_ACHIEVEMENTS: VerifiedAchievement[] = [
   },
   {
     id: "slate-vision-mit-release",
-    title: "Slate Vision CLI — Open-Source MIT Release (39/39 Automated Suite Checks)",
+    title: "Slate Vision CLI — Open-Source MIT Release (39/39 Checks)",
     organization: "Independent Open-Source Project · MIT License",
     date: "2026",
     summary:
-      "Architected an interactive browser-native POSIX terminal emulator with 50+ Unix commands, a 60 FPS force-directed filesystem graph, and a 39-assertion automated terminal verification script.",
+      "Architected an interactive browser-native POSIX terminal emulator across 14 commits with 50+ commands, a 60 FPS force-directed filesystem graph, and 39/39 checks in an automated verification suite.",
     verificationLinks: [
       {
         label: "Live Demo",
@@ -594,6 +594,8 @@ const BANNED_PLACEHOLDER_PATTERNS = [
   /\bpassionate\s+learner\b/i,
   /\bexample\.com\b/i,
   /\bsnugg-xi\.vercel\.app\b/i,
+  /\bwordcanvas3d\.vercel\.app\b/i,
+  /\bfilee\.sh\b/i,
   /\bTODO\b/,
   /\bTBD\b/,
 ];

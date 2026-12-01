@@ -8,6 +8,7 @@ export interface CaseStudy {
   repoName: string;
   name: string;
   oneLiner: string;
+  metricsSummary: string;
   seoTitle: string;
   seoDescription: string;
   ogImage: string;
@@ -29,10 +30,11 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     repoName: "HackStack",
     name: "HackStack",
     oneLiner:
-      "Turns a 2–3 sentence hackathon brief into a Zod-validated Next.js codebase, live preview, 10-slide pitch deck, and 60-second demo script.",
+      "Turns a 2–3 sentence hackathon brief into a Zod-validated Next.js codebase, live preview, 10-slide pitch deck, and 60-second demo script — 68 authored of 69 total commits, 18 merged PRs.",
+    metricsSummary: "68 authored of 69 total commits, 18 merged PRs",
     seoTitle: "HackStack Case Study — Heet Mehta",
     seoDescription:
-      "Engineering case study on HackStack: deterministic JSON repair before Zod validation, provider-neutral AI routing, and 68 commits shipped for hackathon teams.",
+      "Engineering case study on HackStack: deterministic JSON repair before Zod validation, provider-neutral AI routing, and 68 authored of 69 total commits, 18 merged PRs.",
     ogImage: "/og/hackstack.png",
     screenshot: "/img/projects/hackstack.png",
     screenshotAlt: "HackStack Studio workspace showing brief input, Zod schema contract, and slide deck output",
@@ -52,7 +54,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       },
     ],
     outcome:
-      "Shipped and deployed live at the CoNSTruct Hackathon (NST-ADYPU) with 68 of 69 repository commits and 18 merged pull requests across Team Blue10.1. Today the live studio accepts any hackathon brief, routes requests across an allowlisted OpenRouter/Gemini/OpenAI-compatible gateway, generates schema-validated multi-file starter trees, renders an in-browser preview, builds a 10-slide pitch deck paired with a 60-second demo script, and packages the complete project as a clean JSZip download.",
+      "Shipped and deployed live at the CoNSTruct Hackathon (NST-ADYPU) with 68 authored of 69 total commits, 18 merged PRs across Team Blue10.1. Today the live studio accepts any hackathon brief, routes requests across an allowlisted OpenRouter/Gemini/OpenAI-compatible gateway, generates schema-validated multi-file starter trees, renders an in-browser preview, builds a 10-slide pitch deck paired with a 60-second demo script, and packages the complete project as a clean JSZip download.",
     nextSlug: "slate-vision-cli",
     nextName: "Slate Vision CLI",
   },
@@ -61,14 +63,15 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     repoName: "slate_vision-cli",
     name: "Slate Vision CLI",
     oneLiner:
-      "Browser-native POSIX terminal emulator pairing 50+ Unix commands with a 60 FPS force-directed filesystem graph and 39 automated checks.",
+      "Browser-native POSIX terminal emulator with 50+ commands, a 60 FPS force-directed filesystem graph, 14 commits, and 39/39 checks.",
+    metricsSummary: "14 commits · 50+ commands · 39/39 checks",
     seoTitle: "Slate Vision CLI Case Study — Heet Mehta",
     seoDescription:
-      "Engineering case study on Slate Vision CLI: pure virtual POSIX kernel, 39-assertion verification harness, and a 60 FPS force-directed filesystem graph.",
+      "Engineering case study on Slate Vision CLI: pure virtual POSIX kernel, 50+ commands, 14 commits, 39/39 checks, and a 60 FPS force-directed filesystem graph.",
     ogImage: "/og/slate-vision-cli.png",
     screenshot: "/img/projects/slate_vision-cli.png",
     screenshotAlt: "Slate Vision CLI browser POSIX terminal paired with a force-directed filesystem graph",
-    stack: ["TypeScript", "React 19", "xterm.js", "Vite"],
+    stack: ["React 19", "Vite 7", "TypeScript", "Tailwind 4", "Framer Motion"],
     liveUrl: "https://slatevision-cli.vercel.app",
     githubUrl: "https://github.com/heetwave16/slate_vision-cli",
     whatItSolves:
@@ -84,7 +87,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       },
     ],
     outcome:
-      "Published as an open-source MIT project and deployed live on Vercel. Every documented capability—50+ POSIX commands, pipes, chaining and redirection, virtual Homebrew package installs, dual physics and DAG graph modes, interactive node inspection, and all 39 of 39 automated terminal verification assertions—passes cleanly against the live repository without requiring any backend server. New students can open the URL, run real Unix pipelines immediately, and inspect every filesystem edge visually.",
+      "Published as an open-source MIT project across 14 commits and deployed live on Vercel. Every documented capability—50+ commands, pipes, chaining and redirection, virtual Homebrew package installs, dual physics and DAG graph modes, interactive node inspection, and 39/39 checks in the automated terminal verification suite—passes cleanly against the live repository without requiring any backend server. New students can open the URL, run real Unix pipelines immediately, and inspect every filesystem edge visually.",
     nextSlug: "hackstack",
     nextName: "HackStack",
   },

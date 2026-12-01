@@ -11,6 +11,7 @@ import SectionHeader from "./SectionHeader";
 interface SupportingBuild {
   name: string;
   category: string;
+  statusLabel?: string;
   summary: string;
   stack: readonly string[];
   githubUrl: string;
@@ -22,8 +23,8 @@ const SUPPORTING_BUILDS: SupportingBuild[] = [
     name: "Snugg",
     category: "Full-Stack Web",
     summary:
-      "Full-stack TanStack Start and Supabase app. Rebuilt the mobile design system and navigation; authored 5 of 6 commits.",
-    stack: ["TanStack Start", "Supabase", "Radix UI"],
+      "Full-stack TanStack Start and Supabase web app across 6 commits (5 authored). Rebuilt the mobile-first design system and responsive navigation.",
+    stack: ["TanStack Start", "TypeScript", "React", "Tailwind", "Supabase"],
     githubUrl: "https://github.com/heetwave16/Snugg",
   },
   {
@@ -31,18 +32,18 @@ const SUPPORTING_BUILDS: SupportingBuild[] = [
     category: "AI Visualization",
     summary:
       "Browser tool that visualises how text is tokenised and mapped into 2D and 3D embedding space.",
-    stack: ["JavaScript", "Embeddings", "Canvas"],
+    stack: ["Next.js", "Three.js", "JavaScript", "Python"],
     githubUrl: "https://github.com/heetwave16/WordCanvas3D",
-    liveUrl: "https://wordcanvas3d.vercel.app",
+    liveUrl: "https://tokens-app-six.vercel.app",
   },
   {
     name: "Filee",
-    category: "Local Utility",
+    category: "Fork · Code Study",
+    statusLabel: "Archived fork",
     summary:
-      "Offline-first file converter covering 255 formats through drag and drop, with no upload step.",
-    stack: ["Web", "File APIs"],
+      "Archived fork of KnifeLemon/Filee, an offline C# desktop file converter across 255 formats — kept as a code study, not an original build.",
+    stack: ["C#", "Fork of KnifeLemon/Filee", "Archived"],
     githubUrl: "https://github.com/heetwave16/Filee",
-    liveUrl: "https://filee.sh",
   },
   {
     name: "Py Game Vault",
@@ -179,9 +180,9 @@ export default function SelectedWorkSection() {
 
         <div className="mt-16">
           <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border-strong)] pb-3">
-            <h3 className="type-mono-label text-[var(--text)]">Supporting builds</h3>
+            <h3 className="type-mono-label text-[var(--text)]">Supporting builds &amp; studies</h3>
             <span className="text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
-              Smaller, still real
+              Verified repositories
             </span>
           </div>
 
@@ -201,7 +202,7 @@ export default function SelectedWorkSection() {
                         </span>
                       ) : (
                         <span className="text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
-                          Source
+                          {build.statusLabel ?? "Source"}
                         </span>
                       )}
                     </div>
@@ -241,7 +242,7 @@ export default function SelectedWorkSection() {
                         rel="noopener noreferrer"
                         className="link-underline text-[length:var(--text-small)]"
                       >
-                        GitHub
+                        {build.liveUrl ? "GitHub" : "Source"}
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>

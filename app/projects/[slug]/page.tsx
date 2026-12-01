@@ -192,6 +192,12 @@ export default async function CaseStudyPage({
                     </dd>
                   </div>
                   <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
+                    <dt className="type-mono-label text-[var(--text-muted)]">Verified</dt>
+                    <dd className="text-[length:var(--text-small)] leading-[var(--leading-body)] text-[var(--text-secondary)]">
+                      {study.metricsSummary}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 border-t border-[var(--border)] py-3">
                     <dt className="type-mono-label text-[var(--text-muted)]">Status</dt>
                     <dd className="flex items-center gap-2 text-[length:var(--text-small)] font-medium text-[var(--success)]">
                       <span className="status-dot" aria-hidden="true" />

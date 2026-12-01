@@ -60,7 +60,7 @@
   "projects": {
     "eyebrow": "04 · Technical Projects",
     "heading": "Selected systems, shipped in public.",
-    "subtitle": "Two documented case studies with the problem, decisions, and outcome — plus four smaller builds. Every link points to running code or a live deployment.",
+    "subtitle": "Two documented case studies with the problem, decisions, and outcome — plus three smaller builds and one archived code-study fork. Every link points to running code or a verified repository.",
     "emptyState": "No repositories match the active filter."
   },
   "openSource": {
@@ -68,7 +68,7 @@
     "heading": "Ten structured PRs. One merged external contribution.",
     "subtitle": "Every submission below is linked to the public pull request, changed files, and technical rationale. Status is reported exactly as it appears on GitHub.",
     "zeroStateTitle": "Building in public",
-    "zeroStateBody": "No additional merged pull requests outside S-AI-Projects/awk yet."
+    "zeroStateBody": "No additional external merged pull requests beyond parvshah8002-design/Blue10.1 PR #1 yet."
   },
   "skills": {
     "eyebrow": "02 · Skills",
@@ -89,7 +89,7 @@
       ],
       "detailed": [
         "I am a 1st-year B.Tech Computer Science (AI & Machine Learning) undergraduate at Newton School of Technology, Ajeenkya DY Patil University (NST-ADYPU) in Pune, India. Instead of keeping coursework in private folders, I learn systems engineering by building, testing, and deploying public tools across TypeScript, Python, PostgreSQL, and GNU AWK.",
-        "On the AI developer tooling side, I led engineering for HackStack (68 of 69 commits, 18 merged PRs) at the CoNSTruct Hackathon—designing a provider-neutral AI gateway with deterministic JSON repair before Zod validation, Supabase autosave, and a 4-tab studio that turns a 2–3 sentence idea into a starter repo, live preview, and pitch deck. Alongside that, I built Slate Vision CLI from scratch with 50+ virtual POSIX commands, a 60 FPS force-directed filesystem graph, and a 39/39 automated terminal verification suite.",
+        "On the AI developer tooling side, I led engineering for HackStack (68 authored of 69 total commits, 18 merged PRs) at the CoNSTruct Hackathon—designing a provider-neutral AI gateway with deterministic JSON repair before Zod validation, Supabase autosave, and a 4-tab studio that turns a 2–3 sentence idea into a starter repo, live preview, and pitch deck. Alongside that, I built Slate Vision CLI from scratch across 14 commits with 50+ virtual POSIX commands, a 60 FPS force-directed filesystem graph, and 39/39 checks in an automated terminal verification suite.",
         "Beyond personal tools, I overhauled the mobile-first design system and Supabase integration for Snugg, implemented Snake and Tetris from scratch in Py Game Vault to master state machines and collision math, and merged PR #1 on parvshah8002-design/Blue10.1 delivering a 3-pane citizen workstation dashboard. Most recently, I authored 10 structured S&AI open-source pull requests (R06-T051 to R06-T060) on S-AI-Projects/awk covering Bats reproducibility, mutation testing, O(1) complexity profiling, and SHA-256 sandboxed verification.",
         "Right now, I am focused on software engineering and applied AI/ML internships, contributing to open-source communities toward GSoC, and partnering with engineering teams and hackathon squads where test-backed ownership matters."
       ]
@@ -131,7 +131,7 @@
       {
         "date": "OCT – NOV 2026",
         "title": "Merged Blue10.1 PR #1 & Built HackStack at CoNSTruct",
-        "summary": "Merged a 3-pane Next.js workstation dashboard PR externally, then led HackStack engineering (68 commits, 18 merged PRs) for student hackathon teams."
+        "summary": "Merged a 3-pane Next.js workstation dashboard PR externally (24 Oct 2026), then led HackStack engineering (68 authored of 69 total commits, 18 merged PRs) for student hackathon teams."
       },
       {
         "date": "NOV 2026 · NOW",

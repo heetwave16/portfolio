@@ -72,11 +72,13 @@ async function enrichReposWithLivePreview(
   return Promise.all(
     repos.map(async (repo) => {
       const override = findRepoOverride(repo.name);
-      const resolvedLiveUrl = resolveRepoLiveUrl({
-        overrideLiveUrl: override?.liveUrl,
-        homepageUrl: repo.homepageUrl,
-        productionDeploymentUrl: repo.productionDeploymentUrl,
-      });
+      const resolvedLiveUrl = override?.disableLiveUrl
+        ? null
+        : resolveRepoLiveUrl({
+            overrideLiveUrl: override?.liveUrl,
+            homepageUrl: repo.homepageUrl,
+            productionDeploymentUrl: repo.productionDeploymentUrl,
+          });
 
       let livePreview: LivePreviewCheck | null = null;
       if (resolvedLiveUrl) {
@@ -382,7 +384,12 @@ async function fetchViaGraphQL(
     );
 
   const nonForkLatest = repos
-    .filter((r) => !r.isFork && r.latestCommitMessage)
+    .filter(
+      (r) =>
+        !r.isFork &&
+        r.latestCommitMessage &&
+        !["heetport", "portfolio"].includes(r.name.toLowerCase())
+    )
     .sort((a, b) => Date.parse(b.latestCommitDate || b.pushedAt) - Date.parse(a.latestCommitDate || a.pushedAt))[0];
 
   return {
@@ -564,7 +571,12 @@ async function fetchViaPublicRest(
   );
 
   const nonForkLatest = enrichedRepos
-    .filter((r) => !r.isFork && r.latestCommitMessage)
+    .filter(
+      (r) =>
+        !r.isFork &&
+        r.latestCommitMessage &&
+        !["heetport", "portfolio"].includes(r.name.toLowerCase())
+    )
     .sort((a, b) => Date.parse(b.latestCommitDate || b.pushedAt) - Date.parse(a.latestCommitDate || a.pushedAt))[0];
 
   return {
@@ -636,29 +648,39 @@ export async function getGitHubSummary(): Promise<GitHubPayload> {
       ? parseGitHubContributionsHtml(await contribRes.text())
       : { totalContributions: 0, weeks: [] };
 
-    const prsJson = prsRes.ok ? await prsRes.json() : { total_count: 0, items: [] };
-    const mergedItems: MergedPullRequest[] = (prsJson.items || []).slice(0, 10).map(
-      (item: {
-        title: string;
-        html_url: string;
-        repository_url: string;
-        closed_at?: string;
-        updated_at: string;
-        pull_request?: { merged_at?: string };
-      }) => {
-        const repoNameWithOwner = item.repository_url.replace(
-          "https://api.github.com/repos/",
-          ""
-        );
-        return {
-          title: item.title,
-          url: item.html_url,
-          repoNameWithOwner,
-          repoUrl: `https://github.com/${repoNameWithOwner}`,
-          mergedAt: item.pull_request?.merged_at || item.closed_at || item.updated_at,
-        };
-      }
-    );
+    const prsJson = prsRes.ok ? await prsRes.json() : null;
+    let mergedPRs: GitHubPayload["mergedPRs"];
+    if (prsJson) {
+      const mergedItems: MergedPullRequest[] = (prsJson.items || []).slice(0, 10).map(
+        (item: {
+          title: string;
+          html_url: string;
+          repository_url: string;
+          closed_at?: string;
+          updated_at: string;
+          pull_request?: { merged_at?: string };
+        }) => {
+          const repoNameWithOwner = item.repository_url.replace(
+            "https://api.github.com/repos/",
+            ""
+          );
+          return {
+            title: item.title,
+            url: item.html_url,
+            repoNameWithOwner,
+            repoUrl: `https://github.com/${repoNameWithOwner}`,
+            mergedAt: item.pull_request?.merged_at || item.closed_at || item.updated_at,
+          };
+        }
+      );
+      mergedPRs = {
+        totalCount: prsJson.total_count || mergedItems.length,
+        items: mergedItems,
+      };
+    } else {
+      const snap = await readSnapshotFallback();
+      mergedPRs = snap.mergedPRs;
+    }
 
     let latestPush: GitHubPayload["latestPush"] = null;
     if (eventsRes.ok) {
@@ -672,7 +694,8 @@ export async function getGitHubSummary(): Promise<GitHubPayload> {
         (event) =>
           event.type === "PushEvent" &&
           event.repo?.name &&
-          !event.repo.name.toLowerCase().endsWith("/heetport")
+          !event.repo.name.toLowerCase().endsWith("/heetport") &&
+          !event.repo.name.toLowerCase().endsWith("/portfolio")
       );
       if (push?.repo?.name && push.created_at) {
         const message =
@@ -701,10 +724,7 @@ export async function getGitHubSummary(): Promise<GitHubPayload> {
       },
       contributions: reconcileContributions(contributions),
       repos: [],
-      mergedPRs: {
-        totalCount: prsJson.total_count || mergedItems.length,
-        items: mergedItems,
-      },
+      mergedPRs,
       latestPush,
     };
   } catch {

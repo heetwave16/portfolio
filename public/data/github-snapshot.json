@@ -1,6 +1,6 @@
 {
   "source": "snapshot",
-  "fetchedAt": "2026-11-20T03:39:44.310Z",
+  "fetchedAt": "2026-12-01T00:00:00.000Z",
   "username": "heetwave16",
   "profile": {
     "name": "Heet Mehta",
@@ -11,86 +11,8 @@
     "url": "https://github.com/heetwave16"
   },
   "contributions": {
-    "totalContributions": 131,
+    "totalContributions": 148,
     "weeks": [
-      {
-        "contributionDays": [
-          {
-            "date": "2025-11-16",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-17",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-18",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-19",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-20",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-21",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-22",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          }
-        ]
-      },
-      {
-        "contributionDays": [
-          {
-            "date": "2025-11-23",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-24",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-25",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-26",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-27",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-28",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          },
-          {
-            "date": "2025-11-29",
-            "contributionCount": 0,
-            "contributionLevel": 0
-          }
-        ]
-      },
       {
         "contributionDays": [
           {
@@ -1720,7 +1642,7 @@
           {
             "date": "2026-09-18",
             "contributionCount": 7,
-            "contributionLevel": 3
+            "contributionLevel": 2
           },
           {
             "date": "2026-09-19",
@@ -1744,7 +1666,7 @@
           {
             "date": "2026-09-22",
             "contributionCount": 3,
-            "contributionLevel": 2
+            "contributionLevel": 1
           },
           {
             "date": "2026-09-23",
@@ -1777,8 +1699,8 @@
           },
           {
             "date": "2026-09-28",
-            "contributionCount": 1,
-            "contributionLevel": 1
+            "contributionCount": 0,
+            "contributionLevel": 0
           },
           {
             "date": "2026-09-29",
@@ -1871,7 +1793,7 @@
           {
             "date": "2026-10-15",
             "contributionCount": 3,
-            "contributionLevel": 2
+            "contributionLevel": 1
           },
           {
             "date": "2026-10-16",
@@ -1920,7 +1842,7 @@
           {
             "date": "2026-10-24",
             "contributionCount": 3,
-            "contributionLevel": 2
+            "contributionLevel": 1
           }
         ]
       },
@@ -1988,7 +1910,7 @@
           {
             "date": "2026-11-05",
             "contributionCount": 10,
-            "contributionLevel": 4
+            "contributionLevel": 3
           },
           {
             "date": "2026-11-06",
@@ -2066,18 +1988,164 @@
           {
             "date": "2026-11-19",
             "contributionCount": 3,
-            "contributionLevel": 2
+            "contributionLevel": 1
           },
           {
             "date": "2026-11-20",
             "contributionCount": 0,
             "contributionLevel": 0
+          },
+          {
+            "date": "2026-11-21",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-11-22",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          },
+          {
+            "date": "2026-11-23",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          },
+          {
+            "date": "2026-11-24",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          },
+          {
+            "date": "2026-11-25",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          },
+          {
+            "date": "2026-11-26",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          },
+          {
+            "date": "2026-11-27",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          },
+          {
+            "date": "2026-11-28",
+            "contributionCount": 0,
+            "contributionLevel": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-11-29",
+            "contributionCount": 2,
+            "contributionLevel": 1
+          },
+          {
+            "date": "2026-11-30",
+            "contributionCount": 14,
+            "contributionLevel": 4
+          },
+          {
+            "date": "2026-12-01",
+            "contributionCount": 2,
+            "contributionLevel": 1
           }
         ]
       }
     ]
   },
   "repos": [
+    {
+      "name": "portfolio",
+      "description": "Personal engineering portfolio (Next.js App Router + Tailwind CSS v4)",
+      "stargazerCount": 0,
+      "primaryLanguage": {
+        "name": "TypeScript",
+        "color": "#3178C6"
+      },
+      "pushedAt": "2026-12-01T08:03:35Z",
+      "url": "https://github.com/heetwave16/portfolio",
+      "homepageUrl": "https://heet-portfolio-ebon.vercel.app",
+      "liveUrl": "https://heet-portfolio-ebon.vercel.app/",
+      "livePreview": {
+        "liveUrl": "https://heet-portfolio-ebon.vercel.app/",
+        "status": null,
+        "embeddable": false,
+        "checkedAt": "2026-12-01T08:44:00.348Z"
+      },
+      "screenshotAvailable": true,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "size": 273060,
+          "color": "#3178C6"
+        },
+        {
+          "name": "CSS",
+          "size": 32633,
+          "color": "#563D7C"
+        },
+        {
+          "name": "JavaScript",
+          "size": 19378,
+          "color": "#F1E05A"
+        }
+      ],
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "latestCommitMessage": "Merge pull request #1 from heetwave16/polish",
+      "latestCommitDate": "2026-12-01T08:02:15Z",
+      "weeklyCommitCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        14
+      ],
+      "readmeExcerpt": "Heet Mehta — Portfolio ( heetwave16 ) Personal engineering portfolio for a 1st-year CS (AI/ML) student, built with Next.js App Router, Tailwind CSS v4, and live GitHub data. The UI follows an \"engineering ledge"
+    },
+    {
+      "name": "Filee",
+      "description": "Free, open-source file converter. Convert 255 formats offline by drag & drop — images, PDF, Word, Excel, PowerPoint, HWP/HWPX, video, audio, e-books and archives. No upload, no Office needed.",
+      "stargazerCount": 0,
+      "primaryLanguage": {
+        "name": "C#",
+        "color": "#B3B6B7"
+      },
+      "pushedAt": "2026-11-30T09:00:04Z",
+      "url": "https://github.com/heetwave16/Filee",
+      "homepageUrl": null,
+      "liveUrl": null,
+      "livePreview": null,
+      "screenshotAvailable": false,
+      "languages": [],
+      "isFork": true,
+      "isArchived": true,
+      "topics": [],
+      "latestCommitMessage": null,
+      "latestCommitDate": "2026-11-30T09:00:04Z",
+      "weeklyCommitCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "readmeExcerpt": null
+    },
     {
       "name": "WordCanvas3D",
       "description": "A web-based tool that visualizes how text is tokenized and mapped into 2D/3D embedding space, built with Nextjs, Three.js, and Python preprocessing.",
@@ -2088,13 +2156,13 @@
       },
       "pushedAt": "2026-11-19T17:38:49Z",
       "url": "https://github.com/heetwave16/WordCanvas3D",
-      "homepageUrl": "https://wordcanvas3d.vercel.app",
-      "liveUrl": "https://wordcanvas3d.vercel.app/",
+      "homepageUrl": "https://tokens-app-six.vercel.app",
+      "liveUrl": "https://tokens-app-six.vercel.app/",
       "livePreview": {
-        "liveUrl": "https://wordcanvas3d.vercel.app/",
-        "status": 200,
-        "embeddable": true,
-        "checkedAt": "2026-11-20T03:39:42.173Z"
+        "liveUrl": "https://tokens-app-six.vercel.app/",
+        "status": null,
+        "embeddable": false,
+        "checkedAt": "2026-12-01T08:44:00.011Z"
       },
       "screenshotAvailable": false,
       "languages": [],
@@ -2125,9 +2193,9 @@
       "liveUrl": "https://exercism.org/tracks/awk",
       "livePreview": {
         "liveUrl": "https://exercism.org/tracks/awk",
-        "status": 200,
+        "status": null,
         "embeddable": false,
-        "checkedAt": "2026-11-20T03:39:42.176Z"
+        "checkedAt": "2026-12-01T08:44:00.012Z"
       },
       "screenshotAvailable": false,
       "languages": [],
@@ -2161,9 +2229,9 @@
       "liveUrl": "https://hack-stack-sooty.vercel.app/",
       "livePreview": {
         "liveUrl": "https://hack-stack-sooty.vercel.app/",
-        "status": 200,
-        "embeddable": true,
-        "checkedAt": "2026-11-20T03:39:42.642Z"
+        "status": null,
+        "embeddable": false,
+        "checkedAt": "2026-12-01T08:44:00.414Z"
       },
       "screenshotAvailable": true,
       "languages": [
@@ -2198,11 +2266,11 @@
         0,
         0,
         0,
-        5,
+        0,
         0,
         0
       ],
-      "readmeExcerpt": "HackStack (Team Blue10.1 — NST-ADYPU) — for 2nd–3rd year engineering students on 2–3 person hackathon teams, HackStack turns a 2–3 sentence idea into a complete, schema-validated full-stack codebase plus an auto-generated pitch deck."
+      "readmeExcerpt": "HackStack (Team Blue10.1 — NST-ADYPU) For 2nd–3rd year engineering students on 2–3 person hackathon teams, HackStack turns a 2–3 sentence idea into a complete, schema-validated full-stack codebase plus an auto-"
     },
     {
       "name": "Blue10.1.",
@@ -2221,39 +2289,6 @@
       "topics": [],
       "latestCommitMessage": null,
       "latestCommitDate": "2026-10-24T20:41:20Z",
-      "weeklyCommitCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "readmeExcerpt": null
-    },
-    {
-      "name": "Filee",
-      "description": "Free, open-source file converter. Convert 255 formats offline by drag & drop — images, PDF, Word, Excel, PowerPoint, HWP/HWPX, video, audio, e-books and archives. No upload, no Office needed.",
-      "stargazerCount": 0,
-      "primaryLanguage": null,
-      "pushedAt": "2026-10-23T12:10:42Z",
-      "url": "https://github.com/heetwave16/Filee",
-      "homepageUrl": "https://filee.sh",
-      "liveUrl": "https://filee.sh/",
-      "livePreview": {
-        "liveUrl": "https://filee.sh/",
-        "status": 200,
-        "embeddable": false,
-        "checkedAt": "2026-11-20T03:39:42.183Z"
-      },
-      "screenshotAvailable": false,
-      "languages": [],
-      "isFork": true,
-      "isArchived": false,
-      "topics": [],
-      "latestCommitMessage": null,
-      "latestCommitDate": "2026-10-23T12:10:42Z",
       "weeklyCommitCounts": [
         0,
         0,
@@ -2303,37 +2338,6 @@
       "readmeExcerpt": "Py Game Vault A personal stash of retro arcade mini-games built in Python. I started this project to mess around with Python basics—mainly game loops, coordinate systems, and basic collision handling without re"
     },
     {
-      "name": "forking_and_PR",
-      "description": null,
-      "stargazerCount": 0,
-      "primaryLanguage": {
-        "name": "Python",
-        "color": "#3572A5"
-      },
-      "pushedAt": "2026-09-28T07:35:36Z",
-      "url": "https://github.com/heetwave16/forking_and_PR",
-      "homepageUrl": null,
-      "liveUrl": null,
-      "livePreview": null,
-      "screenshotAvailable": false,
-      "languages": [],
-      "isFork": true,
-      "isArchived": false,
-      "topics": [],
-      "latestCommitMessage": null,
-      "latestCommitDate": "2026-09-28T07:35:36Z",
-      "weeklyCommitCounts": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "readmeExcerpt": null
-    },
-    {
       "name": "Snugg",
       "description": null,
       "stargazerCount": 0,
@@ -2343,14 +2347,9 @@
       },
       "pushedAt": "2026-09-23T01:52:51Z",
       "url": "https://github.com/heetwave16/Snugg",
-      "homepageUrl": "https://snugg-xi.vercel.app",
-      "liveUrl": "https://snugg-xi.vercel.app/",
-      "livePreview": {
-        "liveUrl": "https://snugg-xi.vercel.app/",
-        "status": 404,
-        "embeddable": false,
-        "checkedAt": "2026-11-20T03:39:42.676Z"
-      },
+      "homepageUrl": null,
+      "liveUrl": null,
+      "livePreview": null,
       "screenshotAvailable": true,
       "languages": [
         {
@@ -2404,9 +2403,9 @@
       "liveUrl": "https://slatevision-cli.vercel.app/",
       "livePreview": {
         "liveUrl": "https://slatevision-cli.vercel.app/",
-        "status": 200,
-        "embeddable": true,
-        "checkedAt": "2026-11-20T03:39:42.697Z"
+        "status": null,
+        "embeddable": false,
+        "checkedAt": "2026-12-01T08:44:00.458Z"
       },
       "screenshotAvailable": true,
       "languages": [
@@ -2440,54 +2439,7 @@
         0,
         0
       ],
-      "readmeExcerpt": "Slate (slate_vision-cli) — interactive POSIX terminal visualizer with 50+ built-in commands, a 60 FPS force-directed physics filesystem graph, and 39 automated test assertions."
-    },
-    {
-      "name": "Portfolio",
-      "description": "Personal engineering portfolio built with Next.js App Router, TypeScript, Tailwind CSS, and live GitHub telemetry.",
-      "stargazerCount": 0,
-      "primaryLanguage": {
-        "name": "TypeScript",
-        "color": "#3178C6"
-      },
-      "pushedAt": "2026-11-25T08:00:00Z",
-      "url": "https://github.com/heetwave16/Portfolio",
-      "homepageUrl": "https://portfolio-12-pi.vercel.app",
-      "liveUrl": "https://portfolio-12-pi.vercel.app/",
-      "livePreview": {
-        "liveUrl": "https://portfolio-12-pi.vercel.app/",
-        "status": 200,
-        "embeddable": false,
-        "checkedAt": "2026-11-25T08:00:00.000Z"
-      },
-      "screenshotAvailable": true,
-      "languages": [
-        {
-          "name": "TypeScript",
-          "size": 192400,
-          "color": "#3178C6"
-        },
-        {
-          "name": "CSS",
-          "size": 8420,
-          "color": "#563D7C"
-        }
-      ],
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "latestCommitMessage": "feat(portfolio): reconcile GitHub Pulse, editorial chapters, and project showcase",
-      "latestCommitDate": "2026-11-25T08:00:00Z",
-      "weeklyCommitCounts": [
-        1,
-        2,
-        0,
-        3,
-        4,
-        2,
-        1
-      ],
-      "readmeExcerpt": "Architectural Next.js engineering portfolio pairing scroll-driven chapters, a live GitHub Pulse heatmap, an interactive repository workbench, and dual dark/light themes."
+      "readmeExcerpt": "🔮 Slate ( slate_vision-cli ) [](LICENSE) [](https://heetwave16.github.io/slate_vision-cli/) [](scripts/verify-terminal-suite.ts) [](https://react.dev/) [](https://www.typescriptlang.org/) [](https://vitejs.dev"
     }
   ],
   "mergedPRs": {

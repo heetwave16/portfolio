@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowUpRight, GitPullRequest, Github } from "lucide-react";
 import content from "@/src/content/content.json";
 import { SAI_PULL_REQUESTS, SAI_REPOSITORY } from "@/src/lib/rubric-data";
-import type { GitHubPayload } from "@/src/types/portfolio";
+import type { GitHubPayload, MergedPullRequest } from "@/src/types/portfolio";
 import ContributionHeatmap from "./ContributionHeatmap";
 import Reveal from "./Reveal";
 import SaiPrLedger from "./SaiPrLedger";
@@ -11,6 +11,14 @@ import SectionHeader from "./SectionHeader";
 interface OpenSourceSectionProps {
   payload: GitHubPayload | null;
 }
+
+const VERIFIED_EXTERNAL_MERGED_PR: MergedPullRequest = {
+  title: "feat: working 3-pane workstation dashboard",
+  url: "https://github.com/parvshah8002-design/Blue10.1/pull/1",
+  repoNameWithOwner: "parvshah8002-design/Blue10.1",
+  repoUrl: "https://github.com/parvshah8002-design/Blue10.1",
+  mergedAt: "2026-10-24T16:33:34Z",
+};
 
 function formatDate(iso: string): string {
   const date = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
@@ -23,10 +31,19 @@ function formatDate(iso: string): string {
   }).format(date);
 }
 
+function formatExternalPrHeading(pr: MergedPullRequest): string {
+  const shortRepo = pr.repoNameWithOwner.split("/").pop() || pr.repoNameWithOwner;
+  const numMatch = pr.url.match(/\/pull\/(\d+)(?:\/|$)/);
+  if (numMatch) {
+    return `${shortRepo} PR #${numMatch[1]}`;
+  }
+  return shortRepo;
+}
+
 export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
-  const merged = payload?.mergedPRs.items[0] ?? null;
-  const mergedCount = payload?.mergedPRs.totalCount ?? 0;
-  const openCount = SAI_PULL_REQUESTS.filter((pr) => pr.status === "Open").length;
+  const merged = payload?.mergedPRs.items[0] ?? VERIFIED_EXTERNAL_MERGED_PR;
+  const mergedCount = Math.max(payload?.mergedPRs.totalCount ?? 0, merged ? 1 : 0);
+  const submittedCount = SAI_PULL_REQUESTS.filter((pr) => pr.status === "Submitted").length;
 
   return (
     <section id="open-source" className="section">
@@ -40,7 +57,7 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="pill pill-open">
                 <span className="status-dot" aria-hidden="true" />
-                {openCount} open
+                {submittedCount} submitted
               </span>
               <span className="pill pill-merged">
                 <span className="status-dot" aria-hidden="true" />
@@ -80,22 +97,34 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
                 )}
                 {payload ? (
                   <p className="mt-4 border-t border-[var(--border)] pt-3 font-body text-[length:var(--text-small)] font-medium text-[var(--text-muted)]">
-                    Source · GitHub · as of{" "}
+                    <span className="mono-data text-[var(--text-secondary)]">
+                      {payload.contributions.totalContributions}
+                    </span>{" "}
+                    contributions, as of{" "}
                     <time
                       dateTime={payload.fetchedAt}
                       className="mono-data text-[var(--text-secondary)]"
                     >
                       {formatDate(payload.fetchedAt)}
                     </time>
+                    {" · "}GitHub snapshot
                   </p>
                 ) : null}
               </div>
             </Reveal>
 
             <div className="card-interactive mt-4 p-5">
-              <p className="type-mono-label text-[var(--accent-text)]">
-                Merged external contribution
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="type-mono-label text-[var(--accent-text)]">
+                  Merged external contribution
+                </p>
+                {merged ? (
+                  <span className="pill pill-merged">
+                    <span className="status-dot" aria-hidden="true" />
+                    Merged <time dateTime={merged.mergedAt}>{formatDate(merged.mergedAt)}</time>
+                  </span>
+                ) : null}
+              </div>
               {merged ? (
                 <a
                   href={merged.url}
@@ -104,10 +133,10 @@ export default function OpenSourceSection({ payload }: OpenSourceSectionProps) {
                   className="group mt-3 block"
                 >
                   <p className="font-body text-[length:var(--text-body)] font-semibold leading-[1.35] text-[var(--text)] transition-colors group-hover:text-[var(--accent-text)]">
-                    {merged.title}
+                    {formatExternalPrHeading(merged)} · {merged.title}
                   </p>
                   <p className="small-copy mt-1.5">
-                    {merged.repoNameWithOwner} · merged{" "}
+                    {merged.repoNameWithOwner} · Merged{" "}
                     <time
                       dateTime={merged.mergedAt}
                       className="mono-data text-[var(--text-secondary)]"
